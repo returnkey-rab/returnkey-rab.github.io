@@ -1237,7 +1237,11 @@
     html += '<div class="doc-title">제목: ' + esc(d.title) + '</div>';
     d.sections.forEach(function (s) {
       html += '<div class="doc-h2">' + esc(s.h) + '</div>';
-      s.lines.forEach(function (l) { html += '<p>' + esc(l) + '</p>'; });
+      s.lines.forEach(function (l) {
+        var lead = (l.match(/^ */) || [''])[0].length;
+        var style = lead ? ' style="padding-left:' + lead + 'ch;text-indent:-' + lead + 'ch"' : '';
+        html += '<p' + style + '>' + esc(l) + '</p>';
+      });
     });
     html += '<div class="doc-date">' + esc(d.date) + '</div>';
     html += '<div class="doc-sig">' + d.sig.map(esc).join('<br>') + '</div>';
