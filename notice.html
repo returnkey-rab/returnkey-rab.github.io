@@ -1,0 +1,1408 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>내용증명 자동 작성기 | 리턴키 ReturnKey</title>
+<meta name="description" content="임대차 보증금 반환, 가계약금 반환, 미수금·대여금 지급 최고, 하자 보수 요구까지. 상황을 고르고 당사자·금액·기한만 넣으면 우체국 내용증명 서면 초안이 바로 완성됩니다. 무료·서버 전송 없음.">
+<meta name="author" content="리턴키 ReturnKey">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://returnkey-rab.github.io/notice.html">
+<meta name="theme-color" content="#0F172A">
+
+<!-- Open Graph -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="리턴키 ReturnKey">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="내용증명 자동 작성기 | 리턴키">
+<meta property="og:description" content="상황만 고르면 우체국 내용증명 서면 초안이 완성됩니다. A4 인쇄·전체 복사 지원, 입력 정보는 브라우저 밖으로 나가지 않습니다.">
+<meta property="og:url" content="https://returnkey-rab.github.io/notice.html">
+<meta property="og:image" content="https://returnkey-rab.github.io/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="리턴키 내용증명 자동 작성기">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="내용증명 자동 작성기 | 리턴키">
+<meta name="twitter:description" content="보증금 반환·가계약금·미수금·하자 보수 요구 내용증명을 3분 만에 완성합니다.">
+<meta name="twitter:image" content="https://returnkey-rab.github.io/og-image.png">
+
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230F172A'/%3E%3Cpath d='M14 46V18h7c6 0 10 3.4 10 9 0 4-2.2 7-5.9 8.2L32 46h-8l-5-9.4V46h-5zm5-14h2.2c3 0 4.8-1.5 4.8-4.2s-1.8-4.2-4.8-4.2H19V32z' fill='%235EEAD4'/%3E%3Cpath d='M37 46V18h5v11l9-11h6.4L46.6 30.2 57.8 46h-6.6l-7.8-11.2-1.4 1.7V46h-5z' fill='%23FFFFFF'/%3E%3C/svg%3E">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "내용증명 자동 작성기",
+  "url": "https://returnkey-rab.github.io/notice.html",
+  "applicationCategory": "BusinessApplication",
+  "operatingSystem": "All",
+  "inLanguage": "ko",
+  "description": "임대차 보증금·가계약금 반환, 미수금·대여금 지급 최고, 하자 보수 요구 등의 상황에서 우체국 내용증명 표준 양식에 맞춘 서면 초안을 조립하는 참고용 도구입니다.",
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "KRW" },
+  "publisher": { "@type": "Organization", "name": "리턴키 ReturnKey", "url": "https://returnkey.tistory.com/" }
+}
+</script>
+
+<style>
+  :root {
+    --bg: #F4F6F9;
+    --surface: #FFFFFF;
+    --surface-2: #F8FAFC;
+    --border: #E2E8F0;
+    --text: #0F172A;
+    --text-muted: #64748B;
+    --navy: #1E293B;
+    --accent: #0F766E;
+    --accent-soft: #CCFBF1;
+    --warn: #B45309;
+    --warn-bg: #FEF3C7;
+    --danger: #B91C1C;
+    --danger-bg: #FEE2E2;
+    --radius: 16px;
+    --shadow: 0 4px 20px rgba(15, 23, 42, 0.06);
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #0B1120;
+      --surface: #151E32;
+      --surface-2: #1E293B;
+      --border: #334155;
+      --text: #F1F5F9;
+      --text-muted: #94A3B8;
+      --navy: #0F172A;
+      --accent: #2DD4BF;
+      --accent-soft: rgba(45, 212, 191, 0.14);
+      --warn: #FBBF24;
+      --warn-bg: rgba(251, 191, 36, 0.14);
+      --danger: #F87171;
+      --danger-bg: rgba(248, 113, 113, 0.14);
+      --shadow: 0 4px 24px rgba(0, 0, 0, 0.35);
+    }
+  }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html, body {
+    margin: 0; padding: 0;
+    background: var(--bg); color: var(--text);
+    font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Malgun Gothic', 'Apple SD Gothic Neo', sans-serif;
+    line-height: 1.5;
+    -webkit-text-size-adjust: 100%;
+  }
+  a { color: var(--accent); }
+
+  /* ---------- 브랜드 상단바 ---------- */
+  .topbar {
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+  }
+  .topbar-inner {
+    max-width: 960px;
+    margin: 0 auto;
+    padding: 12px 16px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+  }
+  .brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    text-decoration: none;
+    color: var(--text);
+  }
+  .brand-mark {
+    width: 34px; height: 34px;
+    flex: 0 0 34px;
+    border-radius: 10px;
+    background: linear-gradient(135deg, #0F172A 0%, #1E3A5F 100%);
+    color: #5EEAD4;
+    font-weight: 900;
+    font-size: 13px;
+    letter-spacing: -0.03em;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .brand-name {
+    display: flex;
+    flex-direction: column;
+    line-height: 1.15;
+  }
+  .brand-name b {
+    font-size: 15px;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+  }
+  .brand-name span {
+    font-size: 10.5px;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+  }
+  .topnav {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+  }
+  .topnav a {
+    font-size: 12.5px;
+    font-weight: 600;
+    color: var(--text-muted);
+    text-decoration: none;
+    white-space: nowrap;
+  }
+  .topnav a:hover, .topnav a:focus { color: var(--accent); }
+  .topnav a.active { color: var(--accent); font-weight: 800; }
+  .topnav a.nav-cta {
+    color: var(--accent);
+    border: 1px solid var(--accent);
+    border-radius: 999px;
+    padding: 5px 11px;
+  }
+
+  .wrap {
+    max-width: 960px;
+    margin: 0 auto;
+    padding: 16px 16px calc(32px + env(safe-area-inset-bottom));
+  }
+  header.hero {
+    background: linear-gradient(135deg, #0F172A 0%, #1E3A5F 100%);
+    color: #FFFFFF;
+    border-radius: var(--radius);
+    padding: 20px 20px 18px;
+    margin-bottom: 16px;
+    box-shadow: var(--shadow);
+  }
+  .badge {
+    display: inline-block;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.02em;
+    padding: 4px 10px;
+    border-radius: 999px;
+    background: rgba(45, 212, 191, 0.2);
+    color: #5EEAD4;
+    margin-bottom: 10px;
+  }
+  header.hero h1 {
+    margin: 0 0 6px;
+    font-size: 20px;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+  }
+  header.hero p {
+    margin: 0;
+    font-size: 13px;
+    color: #CBD5E1;
+  }
+
+  .grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+  @media (min-width: 860px) {
+    .grid { grid-template-columns: 1fr 1fr; align-items: start; }
+  }
+  .stack {
+    display: grid;
+    gap: 16px;
+    min-width: 0;
+  }
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 18px;
+    box-shadow: var(--shadow);
+  }
+  .card-title {
+    font-size: 15px;
+    font-weight: 700;
+    margin: 0 0 14px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+  }
+  .sub-lbl {
+    font-size: 12px;
+    color: var(--text-muted);
+    font-weight: 400;
+  }
+  .field { margin-bottom: 16px; }
+  .field:last-child { margin-bottom: 0; }
+  label.lbl {
+    display: block;
+    font-size: 13px;
+    font-weight: 600;
+    margin-bottom: 6px;
+    color: var(--text);
+  }
+  input[type="text"], input[type="date"], input[type="number"], select, textarea {
+    width: 100%;
+    padding: 11px 12px;
+    border-radius: 10px;
+    border: 1px solid var(--border);
+    background: var(--surface-2);
+    color: var(--text);
+    font-size: 14px;
+    font-family: inherit;
+    outline: none;
+  }
+  textarea {
+    min-height: 92px;
+    resize: vertical;
+    line-height: 1.6;
+  }
+  input:focus, select:focus, textarea:focus { border-color: var(--accent); }
+  input::placeholder, textarea::placeholder { color: var(--text-muted); opacity: 0.8; }
+  @media (prefers-color-scheme: dark) {
+    input, select, textarea { color-scheme: dark; }
+  }
+  .two-col {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+  }
+  .seg {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 6px;
+  }
+  .seg-2 { grid-template-columns: repeat(2, 1fr); }
+  .seg button {
+    padding: 9px 6px;
+    border-radius: 10px;
+    border: 1px solid var(--border);
+    background: var(--surface-2);
+    color: var(--text-muted);
+    font-size: 12.5px;
+    font-weight: 600;
+    font-family: inherit;
+    cursor: pointer;
+    transition: all 0.15s ease;
+  }
+  .seg button.active {
+    background: var(--accent-soft);
+    border-color: var(--accent);
+    color: var(--accent);
+  }
+
+  /* ---------- 상황 템플릿 ---------- */
+  .tpl-seg {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 8px;
+  }
+  @media (min-width: 440px) {
+    .tpl-seg { grid-template-columns: 1fr 1fr; }
+  }
+  .tpl {
+    text-align: left;
+    padding: 11px 12px;
+    border-radius: 12px;
+    border: 1px solid var(--border);
+    background: var(--surface-2);
+    cursor: pointer;
+    font-family: inherit;
+    transition: all 0.15s ease;
+  }
+  .tpl b { display: block; font-size: 13px; font-weight: 700; color: var(--text); }
+  .tpl span { display: block; font-size: 11px; color: var(--text-muted); margin-top: 2px; line-height: 1.35; }
+  .tpl.active { border-color: var(--accent); background: var(--accent-soft); }
+  .tpl.active b { color: var(--accent); }
+  .tpl.active span { color: var(--text); opacity: 0.85; }
+
+  .hint-line {
+    margin: 8px 0 0;
+    font-size: 11.5px;
+    color: var(--text-muted);
+    line-height: 1.5;
+  }
+
+  /* ---------- 서면 미리보기 ---------- */
+  .doc-toolbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-bottom: 12px;
+  }
+  .doc-caption {
+    font-size: 11.5px;
+    color: var(--text-muted);
+    font-weight: 600;
+  }
+  .copy-tools { display: flex; align-items: center; gap: 8px; }
+  .copy-status { font-size: 11.5px; color: var(--accent); font-weight: 600; }
+  .btn-copy, .btn-ghost {
+    padding: 8px 13px;
+    border-radius: 999px;
+    font-size: 12.5px;
+    font-weight: 700;
+    font-family: inherit;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: all 0.15s ease;
+  }
+  .btn-copy {
+    border: 1px solid var(--accent);
+    background: var(--accent);
+    color: #FFFFFF;
+  }
+  .btn-ghost {
+    border: 1px solid var(--border);
+    background: var(--surface-2);
+    color: var(--text);
+  }
+  .btn-copy:active, .btn-ghost:active { transform: translateY(1px); }
+
+  .doc-paper {
+    background: #FFFFFF;
+    color: #111827;
+    border: 1px solid #E5E7EB;
+    border-radius: 8px;
+    padding: 26px 22px;
+    font-family: 'Batang', '바탕', 'Nanum Myeongjo', 'Apple SD Gothic Neo', serif;
+    font-size: 13.5px;
+    line-height: 1.85;
+    box-shadow: 0 2px 10px rgba(15, 23, 42, 0.08);
+    word-break: keep-all;
+    overflow-wrap: anywhere;
+  }
+  .doc-paper .doc-h1 {
+    margin: 0 0 22px;
+    text-align: center;
+    font-size: 19px;
+    font-weight: 700;
+    letter-spacing: 0.38em;
+    padding-left: 0.38em;
+  }
+  .doc-parties { margin: 0 0 18px; font-size: 12.8px; }
+  .doc-parties div { display: flex; gap: 8px; margin-bottom: 2px; }
+  .doc-parties dt {
+    flex: 0 0 48px;
+    color: #374151;
+    margin: 0;
+  }
+  .doc-parties dd { margin: 0; flex: 1; }
+  .doc-title { font-weight: 700; margin: 0 0 16px; }
+  .doc-h2 { font-weight: 700; margin: 16px 0 6px; }
+  .doc-paper p { margin: 0 0 6px; white-space: pre-wrap; }
+  .doc-date { margin-top: 26px; text-align: right; }
+  .doc-sig {
+    margin-top: 16px;
+    padding-top: 12px;
+    border-top: 1px solid #E5E7EB;
+    font-size: 12.8px;
+    line-height: 1.9;
+  }
+  #copyFallback {
+    display: none;
+    margin-top: 10px;
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 12px;
+  }
+  #copyFallback.show { display: block; }
+
+  /* ---------- 체크리스트 ---------- */
+  .checklist { list-style: none; margin: 0; padding: 0; }
+  .checklist li {
+    display: grid;
+    grid-template-columns: 20px 1fr;
+    gap: 10px;
+    padding: 10px 0;
+    border-bottom: 1px dashed var(--border);
+    font-size: 12.5px;
+    line-height: 1.55;
+  }
+  .checklist li:last-child { border-bottom: none; padding-bottom: 0; }
+  .checklist .num {
+    width: 20px; height: 20px;
+    border-radius: 6px;
+    background: var(--accent-soft);
+    color: var(--accent);
+    font-size: 11px;
+    font-weight: 800;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .checklist b { display: block; font-size: 12.8px; font-weight: 700; margin-bottom: 2px; }
+  .checklist span.d { color: var(--text-muted); }
+
+  .callout {
+    border-radius: 12px;
+    padding: 12px 14px;
+    font-size: 12.5px;
+    margin-bottom: 14px;
+    line-height: 1.55;
+  }
+  .callout-warn { background: var(--warn-bg); color: var(--warn); }
+  .callout strong { display: block; margin-bottom: 3px; font-size: 13px; }
+  .callout:last-child { margin-bottom: 0; }
+
+  .cta-box {
+    border: 1.5px dashed var(--accent);
+    background: var(--accent-soft);
+    border-radius: 14px;
+    padding: 14px;
+  }
+  .cta-box .cta-title {
+    font-size: 13.5px;
+    font-weight: 700;
+    color: var(--accent);
+    margin-bottom: 4px;
+  }
+  .cta-box p {
+    margin: 0 0 10px;
+    font-size: 12.5px;
+    color: var(--text);
+  }
+  .cta-btn {
+    display: block;
+    width: 100%;
+    text-align: center;
+    padding: 11px 14px;
+    border-radius: 10px;
+    background: var(--accent);
+    color: #FFFFFF;
+    font-weight: 700;
+    font-size: 13.5px;
+    text-decoration: none;
+  }
+  .cta-sub {
+    display: block;
+    margin-top: 8px;
+    font-size: 12px;
+    font-weight: 600;
+    text-align: center;
+    text-decoration: none;
+  }
+  .disclaimer {
+    margin: 0;
+    font-size: 11.5px;
+    color: var(--text-muted);
+    line-height: 1.6;
+  }
+
+  /* ---------- 푸터 ---------- */
+  .site-footer {
+    margin-top: 20px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 18px;
+  }
+  .footer-brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 10px;
+  }
+  .footer-brand .brand-mark {
+    width: 30px; height: 30px; flex-basis: 30px;
+    font-size: 12px; border-radius: 9px;
+    color: #5EEAD4; letter-spacing: -0.03em;
+  }
+  .footer-brand b { font-size: 14px; font-weight: 800; letter-spacing: -0.01em; }
+  .footer-brand em {
+    font-style: normal;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+  }
+  .footer-desc {
+    margin: 0 0 12px;
+    font-size: 12.5px;
+    color: var(--text-muted);
+    line-height: 1.55;
+  }
+  .footer-tools {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 14px;
+  }
+  .footer-tools a, .footer-tools span {
+    font-size: 11.5px;
+    font-weight: 600;
+    color: var(--text-muted);
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    padding: 5px 10px;
+    text-decoration: none;
+  }
+  .footer-tools a:hover { color: var(--accent); border-color: var(--accent); }
+  .footer-tools .now {
+    color: var(--accent);
+    border-color: var(--accent);
+    background: var(--accent-soft);
+  }
+  .footer-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px;
+    padding: 12px 0;
+    border-top: 1px solid var(--border);
+  }
+  .footer-links a {
+    font-size: 12.5px;
+    font-weight: 600;
+    text-decoration: none;
+  }
+  .footer-note {
+    margin: 0 0 10px;
+    padding-top: 12px;
+    border-top: 1px solid var(--border);
+    font-size: 11.5px;
+    color: var(--text-muted);
+    line-height: 1.55;
+  }
+  .footer-copy {
+    margin: 0;
+    font-size: 11px;
+    color: var(--text-muted);
+    letter-spacing: 0.02em;
+  }
+
+  @media (max-width: 600px) {
+    .topbar-inner { flex-wrap: wrap; padding: 10px 14px; }
+    .topnav { width: 100%; justify-content: space-between; gap: 6px; }
+    .topnav a { font-size: 11px; }
+    .topnav a.nav-cta { display: none; }
+  }
+
+  /* ---------- 인쇄: 내용증명 서면만 A4로 ---------- */
+  @media print {
+    @page { size: A4; margin: 18mm 16mm; }
+    html, body {
+      background: #FFFFFF !important;
+      color: #000000 !important;
+    }
+    .print-hide { display: none !important; }
+    .wrap { max-width: none; margin: 0; padding: 0; }
+    .grid, .stack { display: block !important; }
+    .card {
+      border: 0 !important;
+      box-shadow: none !important;
+      padding: 0 !important;
+      margin: 0 !important;
+      background: #FFFFFF !important;
+    }
+    .doc-paper {
+      border: 0 !important;
+      box-shadow: none !important;
+      border-radius: 0 !important;
+      padding: 0 !important;
+      margin: 0 !important;
+      font-size: 11pt;
+      line-height: 1.75;
+      color: #000 !important;
+      background: #FFFFFF !important;
+    }
+    .doc-paper .doc-h1 { font-size: 16pt; }
+    .doc-h2 { page-break-after: avoid; }
+    .doc-date, .doc-sig { page-break-inside: avoid; }
+  }
+</style>
+</head>
+<body>
+
+<div class="topbar print-hide">
+  <div class="topbar-inner">
+    <a class="brand" href="/" aria-label="리턴키 홈">
+      <span class="brand-mark">RK</span>
+      <span class="brand-name">
+        <b>리턴키</b>
+        <span>ReturnKey</span>
+      </span>
+    </a>
+    <nav class="topnav" aria-label="주요 메뉴">
+      <a href="/">합의금 계산기</a>
+      <a href="/real-estate.html">부동산 특약 체크기</a>
+      <a href="/notice.html" class="active" aria-current="page">내용증명 작성기</a>
+      <a class="nav-cta" href="https://returnkey.tistory.com/" target="_blank" rel="noopener">블로그</a>
+    </nav>
+  </div>
+</div>
+
+<div class="wrap">
+  <header class="hero print-hide">
+    <span class="badge">3분 완성 · 리턴키 생활법률 도구</span>
+    <h1>내용증명 자동 작성기</h1>
+    <p>상황을 고르고 당사자·금액·기한만 넣으면 우체국 내용증명 서면 초안이 바로 조립됩니다.</p>
+  </header>
+
+  <div class="grid" id="tool">
+    <div class="stack print-hide">
+
+      <section class="card">
+        <div class="card-title">
+          <span>1. 어떤 내용증명인가요?</span>
+          <span class="sub-lbl">상황 선택</span>
+        </div>
+        <div class="tpl-seg" id="tplSeg" role="radiogroup" aria-label="내용증명 상황 선택"></div>
+
+        <div class="field" id="variantField" style="margin-top:14px; display:none;">
+          <label class="lbl">세부 유형</label>
+          <div class="seg" id="variantSeg"></div>
+        </div>
+
+        <div class="callout callout-warn" id="tplNote" style="margin-top:14px; margin-bottom:0;">
+          <strong>발송 전 확인</strong>
+          <span id="tplNoteText"></span>
+        </div>
+      </section>
+
+      <section class="card">
+        <div class="card-title">
+          <span>2. 누가 누구에게 보내나요?</span>
+          <span class="sub-lbl">서면에 그대로 인쇄됩니다</span>
+        </div>
+
+        <div class="field two-col">
+          <div>
+            <label class="lbl" for="senderName">발신인 성명</label>
+            <input id="senderName" type="text" placeholder="예) 홍길동" autocomplete="off">
+          </div>
+          <div>
+            <label class="lbl" for="senderPhone">발신인 연락처 <span class="sub-lbl">(선택)</span></label>
+            <input id="senderPhone" type="text" placeholder="예) 010-0000-0000" autocomplete="off">
+          </div>
+        </div>
+
+        <div class="field">
+          <label class="lbl" for="senderAddr">발신인 주소</label>
+          <input id="senderAddr" type="text" placeholder="예) 대전광역시 서구 도안동로 123, 101동 1001호" autocomplete="off">
+        </div>
+
+        <div class="field two-col">
+          <div>
+            <label class="lbl" for="recvName">수신인 성명</label>
+            <input id="recvName" type="text" placeholder="예) 김철수" autocomplete="off">
+          </div>
+          <div>
+            <label class="lbl" for="recvPhone">수신인 연락처 <span class="sub-lbl">(선택)</span></label>
+            <input id="recvPhone" type="text" placeholder="예) 010-0000-0000" autocomplete="off">
+          </div>
+        </div>
+
+        <div class="field">
+          <label class="lbl" for="recvAddr">수신인 주소 <span class="sub-lbl">(주민등록상 주소 기준)</span></label>
+          <input id="recvAddr" type="text" placeholder="예) 대전광역시 서구 계룡로 456, 202호" autocomplete="off">
+        </div>
+
+        <p class="hint-line">입력한 이름·주소·금액은 <b>서버로 전송되지 않고 이 브라우저 안에서만</b> 서면을 조립하는 데 쓰입니다. 저장·수집하는 개인정보는 0건입니다.</p>
+      </section>
+
+      <section class="card">
+        <div class="card-title">
+          <span>3. 언제, 무슨 일이 있었나요?</span>
+          <span class="sub-lbl">6하원칙으로 조립</span>
+        </div>
+
+        <div class="field">
+          <label class="lbl" for="docTitle">서면 제목</label>
+          <input id="docTitle" type="text" autocomplete="off">
+        </div>
+
+        <div class="field">
+          <label class="lbl" for="eventDate" id="eventDateLabel">계약일</label>
+          <input id="eventDate" type="date">
+        </div>
+
+        <div class="field">
+          <label class="lbl" for="summary">거래·사건 경위 요약 <span class="sub-lbl">(주소·물건·기간을 함께)</span></label>
+          <textarea id="summary" placeholder=""></textarea>
+          <p class="hint-line" id="summaryHint">누가·언제·어디서·무엇을·어떻게·왜가 드러나게 한두 문장으로 적으면 본문이 자연스럽게 완성됩니다.</p>
+        </div>
+
+        <div class="field">
+          <label class="lbl" for="amount" id="amountLabel">청구 금액 (원)</label>
+          <input id="amount" type="number" min="0" step="10000" inputmode="numeric" value="30000000">
+          <p class="hint-line" id="amountHint"></p>
+        </div>
+
+        <div class="field">
+          <label class="lbl" for="demand">청구·요구 사항 <span class="sub-lbl">(줄바꿈 = 항목)</span></label>
+          <textarea id="demand" style="min-height:110px;"></textarea>
+          <p class="hint-line">금액을 바꾸면 자동 반영됩니다. 직접 고친 뒤에는 그 문장이 유지됩니다.</p>
+        </div>
+      </section>
+
+      <section class="card">
+        <div class="card-title">
+          <span>4. 기한과 작성일</span>
+          <span class="sub-lbl">도달일부터 계산</span>
+        </div>
+
+        <div class="field">
+          <label class="lbl" for="deadline">이행 기한</label>
+          <select id="deadline">
+            <option value="3">받은 날부터 3일 이내</option>
+            <option value="7" selected>받은 날부터 7일 이내</option>
+            <option value="14">받은 날부터 14일 이내</option>
+            <option value="30">받은 날부터 30일 이내</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label class="lbl" for="writeDate">작성일</label>
+          <input id="writeDate" type="date">
+        </div>
+
+        <div class="field">
+          <label class="lbl" for="account">입금 계좌 <span class="sub-lbl">(선택)</span></label>
+          <input id="account" type="text" placeholder="예) 국민은행 123-456-789012 홍길동" autocomplete="off">
+        </div>
+      </section>
+    </div>
+
+    <div class="stack">
+      <section class="card">
+        <div class="card-title print-hide">
+          <span>내용증명 초안</span>
+          <span class="sub-lbl">수정하면 바로 반영</span>
+        </div>
+
+        <div class="doc-toolbar print-hide">
+          <span class="doc-caption">A4 서면 미리보기</span>
+          <div class="copy-tools">
+            <span class="copy-status" id="copyStatus" role="status" aria-live="polite"></span>
+            <button type="button" class="btn-ghost" id="printBtn">A4 인쇄</button>
+            <button type="button" class="btn-copy" id="copyBtn">전체 복사</button>
+          </div>
+        </div>
+
+        <div class="doc-paper" id="docPaper"></div>
+        <textarea id="copyFallback" readonly aria-label="복사할 내용증명 전문"></textarea>
+
+        <p class="disclaimer print-hide" style="margin-top:12px;">
+          인쇄는 A4 1부 기준입니다. 우체국 접수에는 같은 내용 3통(원본 1통 + 등본 2통)이 필요합니다.
+        </p>
+      </section>
+
+      <section class="card print-hide">
+        <div class="card-title">
+          <span>우체국 발송 실무 체크리스트</span>
+          <span class="sub-lbl">접수 전 1분 점검</span>
+        </div>
+        <ul class="checklist">
+          <li>
+            <span class="num">1</span>
+            <div>
+              <b>같은 내용 3통을 출력</b>
+              <span class="d">원본 1통은 수신인에게, 등본 1통은 우체국이 3년간 보관하고, 나머지 등본 1통은 발신인에게 돌아옵니다(우편법 시행규칙 제48조).</span>
+            </div>
+          </li>
+          <li>
+            <span class="num">2</span>
+            <div>
+              <b>3통의 내용이 같아야</b>
+              <span class="d">접수 뒤에는 내용을 고칠 수 없습니다. 1통에 서명·날인한 뒤 복사해 3통을 만드는 방법이 원본과 등본의 동일성을 지키기 가장 쉽습니다.</span>
+            </div>
+          </li>
+          <li>
+            <span class="num">3</span>
+            <div>
+              <b>봉투의 이름·주소도 서면과 같게</b>
+              <span class="d">수신인 주소가 다르면 반송됩니다. 주민등록상(법인은 법인등기부상) 주소로 보내고, 이사 간 경우 확인 가능한 최후 주소지를 사용하세요.</span>
+            </div>
+          </li>
+          <li>
+            <span class="num">4</span>
+            <div>
+              <b>등기 + 배달증명을 권장</b>
+              <span class="d">내용증명은 "이런 내용을 언제 보냈다"만 증명하고, 언제 도달했는지는 증명하지 않습니다. 해지·해제 통지처럼 도달 시점이 중요하면 배달증명을 함께 신청하세요.</span>
+            </div>
+          </li>
+          <li>
+            <span class="num">5</span>
+            <div>
+              <b>도달주의 주의</b>
+              <span class="d">의사표시는 상대방에게 도달해야 효력이 생깁니다(민법 제111조). 발송 후 반송되지 않으면 도달한 것으로 보는 판례가 있으나, 수령을 거부하면 반송 우편물과 배송 조회 기록을 반드시 보관하세요.</span>
+            </div>
+          </li>
+          <li>
+            <span class="num">6</span>
+            <div>
+              <b>금액·기한은 숫자로 명확하게</b>
+              <span class="d">"가능한 한 빨리" 대신 "받은 날부터 7일 이내", 금액은 아라비아 숫자로 적어 다툼의 여지를 줄입니다.</span>
+            </div>
+          </li>
+          <li>
+            <span class="num">7</span>
+            <div>
+              <b>증빙 보관</b>
+              <span class="d">특수우편물수령증, 돌려받은 등본, 배달증명서는 분쟁이 끝날 때까지 보관하세요. 등본 열람·재증명은 발송 다음 날부터 3년간 청구할 수 있습니다.</span>
+            </div>
+          </li>
+          <li>
+            <span class="num">8</span>
+            <div>
+              <b>내용증명만으로 강제력은 없음</b>
+              <span class="d">상대가 응하지 않으면 지급명령·소액사건심판·민사소송 등 별도 절차가 필요합니다. 이 서면은 그 절차에서 "요구했고 거절당했다"는 증거로 쓰입니다.</span>
+            </div>
+          </li>
+        </ul>
+      </section>
+
+      <section class="card print-hide">
+        <div class="cta-box">
+          <div class="cta-title">📘 보내기 전에 읽어 보세요</div>
+          <p>내용증명에 무엇까지 담아야 하는지, 보낸 뒤 절차가 어떻게 흘러가는지 리턴키 블로그에 실무 순서로 정리했습니다.</p>
+          <a class="cta-btn" href="https://returnkey.tistory.com/" target="_blank" rel="noopener">리턴키 블로그에서 실무 가이드 보기 →</a>
+          <a class="cta-sub" href="https://returnkey.tistory.com/category/%EB%B6%80%EB%8F%99%EC%82%B0" target="_blank" rel="noopener">부동산 계약·보증금 반환 글 모아 보기</a>
+        </div>
+
+        <p class="disclaimer" style="margin-top:14px;">
+          <strong>법적 고지</strong> — 본 도구는 공개된 법령과 우체국 안내를 정리해 <strong>서면 초안을 조립하는 참고용 도구</strong>입니다. 개별 사건에 대한 법률 자문이 아니며, 문구의 적정성·청구의 성립·분쟁 결과를 보장하지 않습니다. 금액이 크거나 복잡한 사건은 변호사 등 전문가의 검토를 받으세요.
+          <br>입력한 정보는 <strong>서버로 전송되지 않고 이 브라우저 안에서만</strong> 처리되며, 저장·수집하는 개인정보는 0건입니다.
+        </p>
+      </section>
+    </div>
+  </div>
+
+  <footer class="site-footer print-hide">
+    <div class="footer-brand">
+      <span class="brand-mark">RK</span>
+      <b>리턴키 <em>ReturnKey</em></b>
+    </div>
+    <p class="footer-desc">생활 속 법률·보험 문제를 스스로 정리할 수 있도록 돕는 도구 모음입니다. 복잡한 서류와 숫자를 입력 몇 번으로 확인하세요.</p>
+    <div class="footer-tools">
+      <a href="/">교통사고 합의금 계산기</a>
+      <a href="/real-estate.html">부동산 특약 체크기</a>
+      <a href="/notice.html" class="now" aria-current="page">내용증명 작성기</a>
+    </div>
+    <div class="footer-links">
+      <a href="https://returnkey.tistory.com/category/%EB%B3%B4%ED%97%98%C2%B7%EC%86%90%ED%95%B4%EC%82%AC%EC%A0%95" target="_blank" rel="noopener">교통사고·보험 실무 가이드</a>
+      <a href="https://returnkey.tistory.com/category/%EB%B6%80%EB%8F%99%EC%82%B0" target="_blank" rel="noopener">부동산 계약·가계약금 가이드</a>
+    </div>
+    <p class="footer-note">본 페이지의 모든 도구는 공개된 법령·약관을 정리한 참고용 정보이며, 특정 사건에 대한 손해사정·법률 상담이 아닙니다.</p>
+    <p class="footer-copy">© 2026 ReturnKey</p>
+  </footer>
+</div>
+
+<script>
+(function () {
+  'use strict';
+
+  var $ = function (id) { return document.getElementById(id); };
+  var BLANK_NAME = '＿＿＿＿';
+  var BLANK_ADDR = '＿＿＿＿＿＿＿＿＿＿＿＿';
+  var BLANK_SUMMARY = '＿＿＿＿＿＿＿＿（거래·사건 경위를 입력하세요）';
+
+  function money(n) { return Number(n || 0).toLocaleString('ko-KR'); }
+
+  function wonText(n) {
+    return n ? money(n) + '원' : '＿＿＿＿원';
+  }
+
+  function fmtDate(v) {
+    if (!v) return '';
+    var p = v.split('-');
+    if (p.length !== 3) return v;
+    return Number(p[0]) + '. ' + Number(p[1]) + '. ' + Number(p[2]) + '.';
+  }
+
+  function esc(s) {
+    return String(s == null ? '' : s)
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;');
+  }
+
+  function lines(text) {
+    return String(text || '').split('\n').map(function (l) { return l.replace(/\s+$/, ''); }).filter(function (l) { return l.trim() !== ''; });
+  }
+
+  var LABEL_UNPAID = { goods: '미수금(물품대금)', loan: '대여금', service: '용역대금' };
+
+  var TPL = {
+    lease: {
+      name: '임대차 보증금 반환',
+      tag: '만기 종료 · 묵시적 갱신 해지',
+      title: '임대차보증금 반환 청구의 건',
+      dateLabel: '임대차 계약일',
+      amountLabel: '반환받을 보증금 (원)',
+      amountOptional: false,
+      amountDefault: 30000000,
+      summaryPlaceholder: '예) 대전 서구 도안동 ○○아파트 101동 1001호 임대차(보증금 3,000만 원). 2024. 3. 1. 계약, 2026. 2. 28. 만기.',
+      contractSentence: '귀하와 아래와 같은 내용으로 임대차계약을 체결하였습니다.',
+      obligation: '그런데 귀하는 위 계약에 따른 임대차보증금 반환 의무를 현재까지 이행하지 아니하고 있습니다.',
+      variants: [
+        {
+          key: 'expire',
+          label: '계약기간 만료',
+          fact: '나. 위 임대차계약은 계약기간이 만료되어 종료되었습니다.',
+          legal: '「민법」 제623조(임대인의 의무), 「주택임대차보호법」 제3조의2(보증금의 회수) 및 제3조의3(임차권등기명령)',
+          consequence: '본인은 임차권등기명령 신청, 임대차보증금 반환 청구의 소 제기 및 그에 따른 강제집행 등 법적 절차를 진행할 예정임을 미리 알려 드립니다.'
+        },
+        {
+          key: 'implicit',
+          label: '묵시적 갱신 해지',
+          fact: '나. 위 임대차계약은 「주택임대차보호법」 제6조에 따라 묵시적으로 갱신되었고, 본인은 같은 법 제6조의2에 따라 귀하에게 계약해지를 통지하였으며, 그 통지를 받은 날부터 3개월이 지나 해지의 효력이 발생하였습니다.',
+          legal: '「민법」 제623조(임대인의 의무), 「주택임대차보호법」 제6조(묵시적 갱신), 제6조의2(묵시적 갱신의 경우 계약의 해지) 및 제3조의3(임차권등기명령)',
+          consequence: '본인은 임차권등기명령 신청, 임대차보증금 반환 청구의 소 제기 및 그에 따른 강제집행 등 법적 절차를 진행할 예정임을 미리 알려 드립니다.'
+        }
+      ],
+      demand: function (a, v) {
+        return ['임대차보증금 ' + wonText(a) + '의 반환', '반환 완료 시까지의 지연손해금 지급'].join('\n');
+      },
+      note: '임차권등기명령은 임대차가 종료된 뒤에만 신청할 수 있습니다. 이사 일정이 있다면 전입신고·확정일자를 옮기기 전에 전문가와 상의하세요.'
+    },
+
+    deposit: {
+      name: '가계약금·계약금 반환',
+      tag: '본계약 미체결 · 계약 해제',
+      title: '가계약금(계약금) 반환 청구의 건',
+      dateLabel: '계약일 또는 가계약일',
+      amountLabel: '지급한 가계약금·계약금 (원)',
+      amountOptional: false,
+      amountDefault: 5000000,
+      summaryPlaceholder: '예) 대전 서구 도안동 ○○아파트 101동 1001호 매매(매매가 3억 원). 2026. 11. 20. 가계약금 500만 원 송금, 이후 본계약 미체결.',
+      contractSentence: '귀하와 아래와 같은 내용으로 계약(가계약)을 진행하였습니다.',
+      obligation: '그런데 귀하는 위 금액의 반환 의무를 현재까지 이행하지 아니하고 있습니다.',
+      variants: [
+        {
+          key: 'pre',
+          label: '가계약금',
+          fact: '나. 본인이 지급한 금액은 본계약 체결 전 가계약금 명목으로 지급된 것으로, 이후 본계약이 체결되지 아니하여 그 목적을 달성하지 못하였습니다.',
+          legal: '「민법」 제565조(해약금), 제544조(이행지체와 해제) 및 제741조(부당이득반환)',
+          consequence: '본인은 지급명령 신청 또는 계약금 반환 청구의 소를 제기하고, 이에 소요되는 비용의 상환을 함께 청구할 예정임을 미리 알려 드립니다.'
+        },
+        {
+          key: 'main',
+          label: '계약금',
+          fact: '나. 위 계약은 이후 해제되었고, 본인이 지급한 계약금은 현재까지 반환되지 아니하였습니다.',
+          legal: '「민법」 제565조(해약금), 제544조(이행지체와 해제) 및 제741조(부당이득반환)',
+          consequence: '본인은 지급명령 신청 또는 계약금 반환 청구의 소를 제기하고, 이에 소요되는 비용의 상환을 함께 청구할 예정임을 미리 알려 드립니다.'
+        }
+      ],
+      demand: function (a, v) {
+        var label = v === 'main' ? '지급한 계약금' : '지급한 가계약금';
+        return [label + ' ' + wonText(a) + '의 반환', '반환 완료 시까지의 지연손해금 지급'].join('\n');
+      },
+      note: '가계약금이 「민법」 제565조의 해약금으로 해석되면 반환받기 어려울 수 있습니다. 계약이 성립하지 않은 경위, 상대방의 귀책 사유, 중개사의 설명의무 위반 여부를 경위 요약에 구체적으로 적어 두세요.'
+    },
+
+    unpaid: {
+      name: '미수금·대여금 지급 최고',
+      tag: '물품대금 · 대여금 · 용역대금',
+      title: '미수금(물품대금) 지급 청구의 건',
+      dateLabel: '거래·대여 시작일',
+      amountLabel: '청구 금액 (원)',
+      amountOptional: false,
+      amountDefault: 5000000,
+      summaryPlaceholder: '예) 2026. 9. 1. 대전 서구 ○○상가 인테리어 자재 납품 계약(대금 500만 원, 2026. 9. 30. 지급 약정). 납품 완료, 대금 미지급.',
+      contractSentence: '귀하와 아래와 같은 내용으로 거래(계약)를 진행하였습니다.',
+      obligation: '그런데 귀하는 위 대금의 지급 의무를 현재까지 이행하지 아니하고 있습니다.',
+      variants: [
+        {
+          key: 'goods',
+          label: '미수금(물품대금)',
+          fact: '나. 본인은 위 계약에 따라 물품을 공급(납품)하였고, 귀하는 이를 수령하였습니다.',
+          legal: '「민법」 제387조(이행기와 이행지체), 제390조(채무불이행과 손해배상) 및 제544조(이행지체와 해제)',
+          consequence: '본인은 지급명령 신청 또는 민사소송을 제기하고, 이에 소요되는 비용의 상환을 함께 청구할 예정임을 미리 알려 드립니다.'
+        },
+        {
+          key: 'loan',
+          label: '대여금',
+          fact: '나. 본인은 위 계약에 따라 위 금액을 귀하에게 대여하고 이를 지급하였습니다.',
+          legal: '「민법」 제387조(이행기와 이행지체), 제390조(채무불이행과 손해배상) 및 제544조(이행지체와 해제)',
+          consequence: '본인은 지급명령 신청 또는 민사소송을 제기하고, 이에 소요되는 비용의 상환을 함께 청구할 예정임을 미리 알려 드립니다.'
+        },
+        {
+          key: 'service',
+          label: '용역대금',
+          fact: '나. 본인은 위 계약에 따라 용역을 완료하여 제공하였습니다.',
+          legal: '「민법」 제387조(이행기와 이행지체), 제390조(채무불이행과 손해배상) 및 제544조(이행지체와 해제)',
+          consequence: '본인은 지급명령 신청 또는 민사소송을 제기하고, 이에 소요되는 비용의 상환을 함께 청구할 예정임을 미리 알려 드립니다.'
+        }
+      ],
+      demand: function (a, v) {
+        var label = LABEL_UNPAID[v] ? LABEL_UNPAID[v].replace(/\(.*\)/, '') : '미수금';
+        return [label + ' ' + wonText(a) + '의 지급', '지급 완료 시까지의 지연손해금 지급'].join('\n');
+      },
+      titleFor: function (v) { return (LABEL_UNPAID[v] || '미수금') + ' 지급 청구의 건'; },
+      note: '금전 채권의 소멸시효는 사안에 따라 3년·5년·10년으로 달라집니다. 내용증명(최고)만으로는 시효가 중단되지 않고, 발송 후 6개월 안에 지급명령·소송 등 재판상 청구를 해야 중단됩니다(민법 제174조).'
+    },
+
+    defect: {
+      name: '하자 보수·원상회복 요구',
+      tag: '누수·침수 · 시설 하자',
+      title: '하자 보수 및 원상회복 요구의 건',
+      dateLabel: '계약일 또는 하자 발생일',
+      amountLabel: '피해·수리비 상당액 (원, 선택)',
+      amountOptional: true,
+      amountDefault: 0,
+      summaryPlaceholder: '예) 대전 서구 도안동 ○○빌라 202호 임대차. 2026. 11. 28. 화장실 배관 누수로 아래층 천장 피해, 임대인에게 보수 요청.',
+      contractSentence: '귀하와 아래와 같은 내용으로 임대차계약을 체결하였습니다.',
+      obligation: '그런데 귀하는 위 하자의 보수 및 원상회복 의무를 현재까지 이행하지 아니하고 있습니다.',
+      variants: [
+        {
+          key: 'leak',
+          label: '누수·침수',
+          fact: '나. 위 부동산에서 누수·침수가 발생하여 본인의 재산에 피해가 발생하였고, 본인은 귀하에게 그 보수를 요청하였으나 현재까지 보수되지 아니하였습니다.',
+          legal: '「민법」 제623조(임대인의 의무), 제626조(임차인의 상환청구권), 제390조(채무불이행과 손해배상) 및 제750조(불법행위로 인한 손해배상)',
+          consequence: '본인은 하자보수 및 손해배상 청구의 소를 제기하고, 필요하면 가처분 신청 등 법적 절차를 진행할 예정임을 미리 알려 드립니다.'
+        },
+        {
+          key: 'repair',
+          label: '시설 하자 보수',
+          fact: '나. 위 부동산에 하자가 발생하였고, 본인은 귀하에게 그 보수를 요청하였으나 현재까지 보수되지 아니하였습니다.',
+          legal: '「민법」 제623조(임대인의 의무), 제626조(임차인의 상환청구권) 및 제390조(채무불이행과 손해배상)',
+          consequence: '본인은 하자보수 및 손해배상 청구의 소를 제기하고, 필요하면 가처분 신청 등 법적 절차를 진행할 예정임을 미리 알려 드립니다.'
+        }
+      ],
+      demand: function (a, v) {
+        var out = ['위 하자의 보수 및 원상회복'];
+        out.push(v === 'leak'
+          ? '누수로 인한 피해에 대한 손해배상(피해 산정 후 협의)'
+          : '보수 완료 전 발생한 추가 손해에 대한 배상');
+        if (a) out.push('수리비 상당액 ' + wonText(a) + '의 지급');
+        return out.join('\n');
+      },
+      note: '누수·하자 사진(날짜가 보이게), 수리 견적서·영수증, 임대인과 주고받은 문자를 함께 보관하세요. 원상회복 범위는 하자가 발생한 시점과 원인에 따라 달라집니다.'
+    },
+
+    free: {
+      name: '자유 작성',
+      tag: '일반 최고 · 통지',
+      title: '최고 및 통지의 건',
+      dateLabel: '기준일(계약일·사건 발생일)',
+      amountLabel: '금액 (원, 선택)',
+      amountOptional: true,
+      amountDefault: 0,
+      summaryPlaceholder: '예) 2026. 10. 5. 대전 서구 ○○에서 발생한 주차 차량 접촉 사고. 상대방 보험사가 수리비 지급을 미루고 있음.',
+      contractSentence: '',
+      obligation: '',
+      freeForm: true,
+      variants: [],
+      demand: function (a, v) {
+        return '＿＿＿＿（요구 사항을 입력하세요）';
+      },
+      note: '"자유 작성"은 경위 요약과 요구 사항을 그대로 본문으로 사용합니다. 6하원칙이 드러나게 적고, 요구 사항은 "무엇을·언제까지" 형태로 나눠 적으세요.'
+    }
+  };
+
+  var state = {
+    tpl: 'lease',
+    variant: { lease: 'expire', deposit: 'pre', unpaid: 'goods', defect: 'leak', free: null },
+    dirtyTitle: false,
+    dirtyDemand: false
+  };
+
+  function tpl() { return TPL[state.tpl]; }
+  function variant() {
+    var t = tpl();
+    if (!t.variants || !t.variants.length) return { key: null, label: '', fact: '나. ', legal: '', consequence: '' };
+    var key = state.variant[state.tpl] || t.variants[0].key;
+    for (var i = 0; i < t.variants.length; i++) {
+      if (t.variants[i].key === key) return t.variants[i];
+    }
+    return t.variants[0];
+  }
+
+  function currentTitle() {
+    var t = tpl();
+    if (t.titleFor) return t.titleFor(variant().key);
+    return t.title;
+  }
+
+  function currentDemand() {
+    return tpl().demand(Number($('amount').value) || 0, variant().key);
+  }
+
+  /* ---------------- 서면 조립 ---------------- */
+  function buildDraft() {
+    var t = tpl();
+    var v = variant();
+    var sender = ($('senderName').value || '').trim() || BLANK_NAME;
+    var senderAddr = ($('senderAddr').value || '').trim() || BLANK_ADDR;
+    var senderPhone = ($('senderPhone').value || '').trim();
+    var recv = ($('recvName').value || '').trim() || BLANK_NAME;
+    var recvAddr = ($('recvAddr').value || '').trim() || BLANK_ADDR;
+    var recvPhone = ($('recvPhone').value || '').trim();
+    var title = ($('docTitle').value || '').trim() || t.title;
+    var when = fmtDate($('eventDate').value);
+    var summary = lines($('summary').value);
+    var amount = Number($('amount').value) || 0;
+    var deadline = $('deadline').value;
+    var writeDate = fmtDate($('writeDate').value) || '＿＿＿＿. ＿＿. ＿＿.';
+    var account = ($('account').value || '').trim();
+
+    var parties = [
+      ['발신인', sender],
+      ['주  소', senderAddr]
+    ];
+    if (senderPhone) parties.push(['연락처', senderPhone]);
+    parties.push(['수신인', recv]);
+    parties.push(['주  소', recvAddr]);
+    if (recvPhone) parties.push(['연락처', recvPhone]);
+
+    var sections = [];
+
+    /* 1. 사실관계 */
+    var factLines = [];
+    if (t.freeForm) {
+      if (summary.length) {
+        factLines = summary.map(function (l) { return '   ' + l; });
+      } else {
+        factLines = ['   ' + BLANK_SUMMARY];
+      }
+    } else {
+      factLines.push('   가. 본인은 ' + (when ? when + ' ' : '') + t.contractSentence);
+      if (summary.length) {
+        summary.forEach(function (l) { factLines.push('       - ' + l); });
+      } else {
+        factLines.push('       - ' + BLANK_SUMMARY);
+      }
+      factLines.push('   ' + v.fact);
+      factLines.push('   ' + t.obligation);
+    }
+    sections.push({ h: '1. 사실관계', lines: factLines });
+
+    /* 2. 청구 내용 */
+    var demandLines = lines($('demand').value);
+    if (!demandLines.length) demandLines = ['＿＿＿＿（청구·요구 사항을 입력하세요）'];
+    var demandOut = demandLines.map(function (l, i) {
+      var mark = ['가', '나', '다', '라', '마', '바', '사', '아', '자', '차'][i] || (i + 1);
+      return '   ' + mark + '. ' + l;
+    });
+    sections.push({ h: '2. 청구 내용', lines: demandOut });
+
+    /* 3. 이행 기한과 법적 조치 */
+    var sec3 = [];
+    sec3.push('   위 청구·요구 사항을 본 내용증명을 받으신 날부터 ' + deadline + '일 이내에 이행하여 주시기 바랍니다.');
+    sec3.push('   만약 위 기한까지 이행하지 아니하실 경우, ' + (v.consequence || '본인은 민사소송 등 법적 절차를 진행할 예정임을 미리 알려 드립니다.'));
+    if (account) sec3.push('   반환·지급 계좌: ' + account);
+    sections.push({ h: '3. 이행 기한 및 법적 조치 예고', lines: sec3 });
+
+    /* 4. 관련 법령 */
+    var legal = v.legal || '위 요구는 당사자 간 약정 및 관련 법령에 근거한 것입니다.';
+    sections.push({ h: '4. 관련 법령', lines: ['   ' + legal] });
+
+    var sig = [sender + '  (인)'];
+    sig.push('주  소: ' + senderAddr);
+    if (senderPhone) sig.push('연락처: ' + senderPhone);
+
+    var textParts = [];
+    textParts.push('내용증명');
+    textParts.push('');
+    textParts.push('');
+    parties.forEach(function (p) { textParts.push(p[0] + ': ' + p[1]); });
+    textParts.push('');
+    textParts.push('제목: ' + title);
+    textParts.push('');
+    sections.forEach(function (s) {
+      textParts.push(s.h);
+      s.lines.forEach(function (l) { textParts.push(l); });
+      textParts.push('');
+    });
+    textParts.push(writeDate);
+    textParts.push('');
+    textParts.push('발신인: ' + sender + '  (인)');
+    textParts.push('주  소: ' + senderAddr);
+    if (senderPhone) textParts.push('연락처: ' + senderPhone);
+
+    return {
+      parties: parties,
+      title: title,
+      sections: sections,
+      date: writeDate,
+      sig: sig,
+      text: textParts.join('\n')
+    };
+  }
+
+  function renderDoc() {
+    var d = buildDraft();
+    var html = '';
+    html += '<h2 class="doc-h1">내용증명</h2>';
+    html += '<dl class="doc-parties">';
+    d.parties.forEach(function (p) {
+      html += '<div><dt>' + esc(p[0]) + '</dt><dd>' + esc(p[1]) + '</dd></div>';
+    });
+    html += '</dl>';
+    html += '<div class="doc-title">제목: ' + esc(d.title) + '</div>';
+    d.sections.forEach(function (s) {
+      html += '<div class="doc-h2">' + esc(s.h) + '</div>';
+      s.lines.forEach(function (l) { html += '<p>' + esc(l) + '</p>'; });
+    });
+    html += '<div class="doc-date">' + esc(d.date) + '</div>';
+    html += '<div class="doc-sig">' + d.sig.map(esc).join('<br>') + '</div>';
+
+    $('docPaper').innerHTML = html;
+    $('amtHint').textContent = amountHintText();
+
+    return d;
+  }
+
+  function amountHintText() {
+    var a = Number($('amount').value) || 0;
+    var t = tpl();
+    if (!a) {
+      return t.amountOptional ? '비워 두면 금액 없이 조립됩니다.' : '금액을 원 단위 숫자로 넣으면 서면에 그대로 반영됩니다.';
+    }
+    var extra = a >= 10000 ? ' (' + money(Math.round(a / 10000)) + '만 원)' : '';
+    return money(a) + '원' + extra + '으로 조립됩니다.';
+  }
+
+  /* ---------------- UI ---------------- */
+  function renderTemplates() {
+    var seg = $('tplSeg');
+    seg.innerHTML = '';
+    Object.keys(TPL).forEach(function (key) {
+      var t = TPL[key];
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'tpl' + (key === state.tpl ? ' active' : '');
+      b.setAttribute('data-tpl', key);
+      b.setAttribute('role', 'radio');
+      b.setAttribute('aria-checked', key === state.tpl ? 'true' : 'false');
+      b.innerHTML = '<b>' + esc(t.name) + '</b><span>' + esc(t.tag) + '</span>';
+      b.addEventListener('click', function () { selectTpl(key); });
+      seg.appendChild(b);
+    });
+  }
+
+  function renderVariants() {
+    var t = tpl();
+    var field = $('variantField');
+    var seg = $('variantSeg');
+    seg.innerHTML = '';
+    if (!t.variants || !t.variants.length) {
+      field.style.display = 'none';
+      return;
+    }
+    field.style.display = 'block';
+    seg.style.gridTemplateColumns = 'repeat(' + t.variants.length + ', 1fr)';
+    t.variants.forEach(function (v) {
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.textContent = v.label;
+      b.className = (variant().key === v.key) ? 'active' : '';
+      b.addEventListener('click', function () { selectVariant(v.key); });
+      seg.appendChild(b);
+    });
+  }
+
+  function applyTemplateTexts() {
+    var t = tpl();
+    $('docTitle').value = currentTitle();
+    $('summary').placeholder = t.summaryPlaceholder;
+    $('eventDateLabel').textContent = t.dateLabel;
+    $('amountLabel').textContent = t.amountLabel;
+    $('tplNoteText').textContent = t.note;
+    $('summaryHint').textContent = t.freeForm
+      ? '적은 내용이 사실관계 본문이 됩니다. 6하원칙이 드러나게 문단으로 나눠 적어 주세요.'
+      : '누가·언제·어디서·무엇을·어떻게·왜가 드러나게 한두 문장으로 적으면 본문이 자연스럽게 완성됩니다.';
+    $('demand').value = currentDemand();
+    state.dirtyTitle = false;
+    state.dirtyDemand = false;
+  }
+
+  function selectTpl(key) {
+    if (!TPL[key]) return;
+    state.tpl = key;
+    $('amount').value = TPL[key].amountDefault;
+    renderTemplates();
+    renderVariants();
+    applyTemplateTexts();
+    renderDoc();
+  }
+
+  function selectVariant(key) {
+    state.variant[state.tpl] = key;
+    renderVariants();
+    if (!state.dirtyTitle) $('docTitle').value = currentTitle();
+    if (!state.dirtyDemand) $('demand').value = currentDemand();
+    renderDoc();
+  }
+
+  /* ---------------- 복사 / 인쇄 ---------------- */
+  function toast(msg) {
+    var s = $('copyStatus');
+    s.textContent = msg;
+    setTimeout(function () { s.textContent = ''; }, 2400);
+  }
+
+  $('copyBtn').addEventListener('click', function () {
+    var d = buildDraft();
+    var text = d.text;
+    var btn = $('copyBtn');
+    var ta = $('copyFallback');
+
+    function ok() {
+      toast('복사했습니다');
+      btn.textContent = '복사됨 ✓';
+      ta.classList.remove('show');
+      setTimeout(function () {
+        btn.textContent = '전체 복사';
+      }, 2200);
+    }
+
+    function fallback() {
+      ta.value = text;
+      ta.classList.add('show');
+      ta.select();
+      var done = false;
+      try { done = document.execCommand('copy'); } catch (e) { done = false; }
+      if (done) { ok(); } else { toast('아래 칸에서 직접 복사하세요'); }
+    }
+
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(ok, fallback);
+    } else {
+      fallback();
+    }
+  });
+
+  $('printBtn').addEventListener('click', function () {
+    renderDoc();
+    window.print();
+  });
+
+  /* ---------------- 입력 연결 ---------------- */
+  ['senderName', 'senderAddr', 'senderPhone', 'recvName', 'recvAddr', 'recvPhone', 'eventDate', 'writeDate', 'summary', 'account', 'deadline'].forEach(function (id) {
+    var el = $(id);
+    el.addEventListener('input', renderDoc);
+    el.addEventListener('change', renderDoc);
+  });
+
+  $('amount').addEventListener('input', function () {
+    if (!state.dirtyDemand) $('demand').value = currentDemand();
+    renderDoc();
+  });
+
+  $('demand').addEventListener('input', function () {
+    state.dirtyDemand = true;
+    renderDoc();
+  });
+
+  $('docTitle').addEventListener('input', function () {
+    state.dirtyTitle = true;
+    renderDoc();
+  });
+
+  /* ---------------- 초기화 ---------------- */
+  var today = new Date();
+  var iso = today.getFullYear() + '-' + String(today.getMonth() + 1).padStart(2, '0') + '-' + String(today.getDate()).padStart(2, '0');
+  $('writeDate').value = iso;
+  $('amount').value = TPL.lease.amountDefault;
+
+  renderTemplates();
+  renderVariants();
+  applyTemplateTexts();
+  renderDoc();
+})();
+</script>
+</body>
+</html>
