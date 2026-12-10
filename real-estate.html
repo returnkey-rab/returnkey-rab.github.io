@@ -1206,10 +1206,11 @@
     return Math.min(100, score);
   }
 
-  function levelOf(score) {
+  function levelOf(score, warnings) {
+    var hasDanger = (warnings || []).some(function (w) { return w.sev === 'danger'; });
     if (score >= 70) return { label: '위험', tone: 'danger', note: '지금 조건대로 계약하면 보증금을 잃을 수 있습니다. 해제 조건을 특약으로 고정하거나 계약 자체를 다시 검토하세요.' };
     if (score >= 45) return { label: '경고', tone: 'danger', note: '보증금 회수에 영향을 주는 위험이 여럿 있습니다. 잔금 전에 조건을 서류로 확인하고 특약에 넣으세요.' };
-    if (score >= 20) return { label: '주의', tone: 'warn', note: '확인하지 못한 항목이 있습니다. 계약금을 보내기 전에 서류로 확인하고, 확인 결과를 특약에 반영하세요.' };
+    if (score >= 20 || hasDanger) return { label: '주의', tone: 'warn', note: '확인하지 못한 항목이 있습니다. 계약금을 보내기 전에 서류로 확인하고, 확인 결과를 특약에 반영하세요.' };
     return { label: '양호', tone: 'ok', note: '입력한 조건에서 큰 위험이 보이지 않습니다. 그래도 계약 당일과 잔금일 등기부등본 재열람은 필수입니다.' };
   }
 
@@ -1240,7 +1241,7 @@
       return;
     }
     var base = state.type === 'sale' ? '매매가' : '시세';
-    var txt = '근저당 ' + ratio.mortgage.toLocaleString('ko-KR') + ' + 선순위 ' + ratio.senior.toLocaleString('ko-KR') + '만 원 ÷ ' + base + ' ' + ratio.price.toLocaleString('ko-KR') + '만 원';
+    var txt = '근저당 ' + ratio.mortgage.toLocaleString('ko-KR') + '만 원 + 선순위 ' + ratio.senior.toLocaleString('ko-KR') + '만 원 ÷ ' + base + ' ' + ratio.price.toLocaleString('ko-KR') + '만 원';
     if (ratio.depositRatio !== null) {
       txt += ' · 내 보증금 포함 시세 대비 ' + ratio.depositRatio.toFixed(0) + '%';
     }
@@ -1262,29 +1263,24 @@
   function clauseOrder() {
     var ids = [];
     var type = state.type;
+    var ltv = ratioInfo();
+
+    function addRisk(id) {
+      if (id === 'ltv') {
+        if (!ltv || ltv.ratio <= 70) return;
+      } else if (!state.risks[id] || !visible(id)) {
+        return;
+      }
+      var map = RISK_CLAUSE[id];
+      if (map && map[type]) ids.push(map[type]);
+    }
 
     if (state.stage === 'pre') {
       ids.push('p1', 'p2');
-      RISK_RULES.forEach(function (rule) {
-        if (!state.risks[rule.id] || !visible(rule.id)) return;
-        if (rule.id === 'ltv') {
-          var ratio = ratioInfo();
-          if (!ratio || ratio.ratio <= 70) return;
-        }
-        var map = RISK_CLAUSE[rule.id];
-        if (map && map[type]) ids.push(map[type]);
-      });
+      RISK_RULES.forEach(function (rule) { addRisk(rule.id); });
       ids.push('p3', 'p4');
     } else {
-      RISK_RULES.forEach(function (rule) {
-        if (!state.risks[rule.id] || !visible(rule.id)) return;
-        if (rule.id === 'ltv') {
-          var r = ratioInfo();
-          if (!r || r.ratio <= 70) return;
-        }
-        var map = RISK_CLAUSE[rule.id];
-        if (map && map[type]) ids.push(map[type]);
-      });
+      RISK_RULES.forEach(function (rule) { addRisk(rule.id); });
       BASE[type].forEach(function (id) { ids.push(id); });
     }
 
@@ -1356,7 +1352,7 @@
 
     var warnings = buildWarnings(ratio);
     var score = scoreOf(ratio, warnings);
-    var level = levelOf(score);
+    var level = levelOf(score, warnings);
 
     $('scoreNum').textContent = score;
     $('scoreNum').style.color = level.tone === 'danger' ? 'var(--danger)' : (level.tone === 'warn' ? 'var(--warn)' : 'var(--accent)');
