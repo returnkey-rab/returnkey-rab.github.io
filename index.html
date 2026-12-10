@@ -405,9 +405,20 @@
     gap: 10px;
     margin-bottom: 10px;
   }
-  .footer-brand .brand-mark { width: 30px; height: 30px; flex-basis: 30px; font-size: 12px; border-radius: 9px; }
+  .footer-brand .brand-mark {
+    width: 30px; height: 30px; flex-basis: 30px;
+    font-size: 12px; border-radius: 9px;
+    color: #5EEAD4; letter-spacing: -0.03em;
+  }
   .footer-brand b { font-size: 14px; font-weight: 800; letter-spacing: -0.01em; }
-  .footer-brand span { font-size: 11px; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: var(--text-muted); }
+  .footer-brand em {
+    font-style: normal;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+  }
   .footer-desc {
     margin: 0 0 12px;
     font-size: 12.5px;
@@ -619,7 +630,7 @@
       <div class="cta-box">
         <div class="cta-title">📘 합의서에 도장 찍기 전에</div>
         <p>보험사 첫 제시액을 받아들이기 전에 확인해야 할 서류, 통화 멘트, 합의서 특약 문구를 리턴키 블로그에서 정리해 두었습니다.</p>
-        <a class="cta-btn" href="https://returnkey.tistory.com/" target="_blank" rel="noopener">리턴키 블로그에서 교통사고·보험 실무 가이드 더 보기 →</a>
+        <a class="cta-btn" href="https://returnkey.tistory.com/" target="_blank" rel="noopener">리턴키 블로그에서 실무 가이드 더 보기 →</a>
       </div>
 
       <p class="disclaimer">
@@ -631,7 +642,7 @@
   <footer class="site-footer">
     <div class="footer-brand">
       <span class="brand-mark">RK</span>
-      <b>리턴키 <span>ReturnKey</span></b>
+      <b>리턴키 <em>ReturnKey</em></b>
     </div>
     <p class="footer-desc">생활 속 법률·보험 문제를 스스로 정리할 수 있도록 돕는 도구 모음입니다. 복잡한 서류와 숫자를 입력 몇 번으로 확인하세요.</p>
     <div class="footer-tools">
