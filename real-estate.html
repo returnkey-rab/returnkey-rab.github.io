@@ -1,0 +1,1456 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>부동산 계약 위험·특약 자동 생성기 | 리턴키 ReturnKey</title>
+<meta name="description" content="등기부등본 근저당·선순위 보증금, 세금 체납, 신탁등기, 위반건축물, 다가구 선순위 임차보증금, 전세보증보험 가입 여부를 체크하면 계약 위험도와 계약서에 붙여넣을 특약 문구 4~6개를 자동으로 만들어 줍니다.">
+<meta name="author" content="리턴키 ReturnKey">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://returnkey-rab.github.io/real-estate.html">
+<meta name="theme-color" content="#0F172A">
+
+<!-- Open Graph -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="리턴키 ReturnKey">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="부동산 계약 위험·특약 자동 생성기 | 리턴키">
+<meta property="og:description" content="전세·월세·매매 계약 전에 확인할 위험을 체크하면, 계약서에 그대로 붙여넣을 특약 문구를 자동으로 조립합니다.">
+<meta property="og:url" content="https://returnkey-rab.github.io/real-estate.html">
+<meta property="og:image" content="https://returnkey-rab.github.io/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="리턴키 부동산 계약 위험·특약 자동 생성기">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="부동산 계약 위험·특약 자동 생성기 | 리턴키">
+<meta name="twitter:description" content="전세·월세·매매 계약 위험을 체크하고 특약 문구를 바로 복사하세요.">
+<meta name="twitter:image" content="https://returnkey-rab.github.io/og-image.png">
+
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230F172A'/%3E%3Cpath d='M14 46V18h7c6 0 10 3.4 10 9 0 4-2.2 7-5.9 8.2L32 46h-8l-5-9.4V46h-5zm5-14h2.2c3 0 4.8-1.5 4.8-4.2s-1.8-4.2-4.8-4.2H19V32z' fill='%235EEAD4'/%3E%3Cpath d='M37 46V18h5v11l9-11h6.4L46.6 30.2 57.8 46h-6.6l-7.8-11.2-1.4 1.7V46h-5z' fill='%23FFFFFF'/%3E%3C/svg%3E">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "부동산 계약 위험·특약 자동 생성기",
+  "url": "https://returnkey-rab.github.io/real-estate.html",
+  "applicationCategory": "BusinessApplication",
+  "operatingSystem": "All",
+  "inLanguage": "ko",
+  "description": "전세·월세·매매 계약 전 확인할 위험 항목을 체크해 위험도와 계약서용 특약 문구를 자동 생성하는 참고용 도구입니다.",
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "KRW" },
+  "publisher": { "@type": "Organization", "name": "리턴키 ReturnKey", "url": "https://returnkey.tistory.com/" }
+}
+</script>
+
+<style>
+  :root {
+    --bg: #F4F6F9;
+    --surface: #FFFFFF;
+    --surface-2: #F8FAFC;
+    --border: #E2E8F0;
+    --text: #0F172A;
+    --text-muted: #64748B;
+    --navy: #1E293B;
+    --accent: #0F766E;
+    --accent-soft: #CCFBF1;
+    --warn: #B45309;
+    --warn-bg: #FEF3C7;
+    --danger: #B91C1C;
+    --danger-bg: #FEE2E2;
+    --radius: 16px;
+    --shadow: 0 4px 20px rgba(15, 23, 42, 0.06);
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #0B1120;
+      --surface: #151E32;
+      --surface-2: #1E293B;
+      --border: #334155;
+      --text: #F1F5F9;
+      --text-muted: #94A3B8;
+      --navy: #0F172A;
+      --accent: #2DD4BF;
+      --accent-soft: rgba(45, 212, 191, 0.14);
+      --warn: #FBBF24;
+      --warn-bg: rgba(251, 191, 36, 0.14);
+      --danger: #F87171;
+      --danger-bg: rgba(248, 113, 113, 0.14);
+      --shadow: 0 4px 24px rgba(0, 0, 0, 0.35);
+    }
+  }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html, body {
+    margin: 0; padding: 0;
+    background: var(--bg); color: var(--text);
+    font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Malgun Gothic', 'Apple SD Gothic Neo', sans-serif;
+    line-height: 1.5;
+    -webkit-text-size-adjust: 100%;
+  }
+  a { color: var(--accent); }
+
+  /* ---------- 브랜드 상단바 ---------- */
+  .topbar {
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+  }
+  .topbar-inner {
+    max-width: 960px;
+    margin: 0 auto;
+    padding: 12px 16px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+  }
+  .brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    text-decoration: none;
+    color: var(--text);
+  }
+  .brand-mark {
+    width: 34px; height: 34px;
+    flex: 0 0 34px;
+    border-radius: 10px;
+    background: linear-gradient(135deg, #0F172A 0%, #1E3A5F 100%);
+    color: #5EEAD4;
+    font-weight: 900;
+    font-size: 13px;
+    letter-spacing: -0.03em;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .brand-name {
+    display: flex;
+    flex-direction: column;
+    line-height: 1.15;
+  }
+  .brand-name b {
+    font-size: 15px;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+  }
+  .brand-name span {
+    font-size: 10.5px;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+  }
+  .topnav {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+  }
+  .topnav a {
+    font-size: 12.5px;
+    font-weight: 600;
+    color: var(--text-muted);
+    text-decoration: none;
+    white-space: nowrap;
+  }
+  .topnav a:hover, .topnav a:focus { color: var(--accent); }
+  .topnav a.active { color: var(--accent); font-weight: 800; }
+  .topnav a.nav-cta {
+    color: var(--accent);
+    border: 1px solid var(--accent);
+    border-radius: 999px;
+    padding: 5px 11px;
+  }
+
+  .wrap {
+    max-width: 960px;
+    margin: 0 auto;
+    padding: 16px 16px calc(32px + env(safe-area-inset-bottom));
+  }
+  header.hero {
+    background: linear-gradient(135deg, #0F172A 0%, #1E3A5F 100%);
+    color: #FFFFFF;
+    border-radius: var(--radius);
+    padding: 20px 20px 18px;
+    margin-bottom: 16px;
+    box-shadow: var(--shadow);
+  }
+  .badge {
+    display: inline-block;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.02em;
+    padding: 4px 10px;
+    border-radius: 999px;
+    background: rgba(45, 212, 191, 0.2);
+    color: #5EEAD4;
+    margin-bottom: 10px;
+  }
+  header.hero h1 {
+    margin: 0 0 6px;
+    font-size: 20px;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+  }
+  header.hero p {
+    margin: 0;
+    font-size: 13px;
+    color: #CBD5E1;
+  }
+
+  .grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+  @media (min-width: 760px) {
+    .grid { grid-template-columns: 1.02fr 0.98fr; align-items: start; }
+  }
+  .stack {
+    display: grid;
+    gap: 16px;
+    min-width: 0;
+  }
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 18px;
+    box-shadow: var(--shadow);
+  }
+  .card-title {
+    font-size: 15px;
+    font-weight: 700;
+    margin: 0 0 14px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+  }
+  .sub-lbl {
+    font-size: 12px;
+    color: var(--text-muted);
+    font-weight: 400;
+  }
+  .field { margin-bottom: 16px; }
+  .field:last-child { margin-bottom: 0; }
+  label.lbl {
+    display: block;
+    font-size: 13px;
+    font-weight: 600;
+    margin-bottom: 6px;
+    color: var(--text);
+  }
+  input[type="number"] {
+    width: 100%;
+    padding: 11px 12px;
+    border-radius: 10px;
+    border: 1px solid var(--border);
+    background: var(--surface-2);
+    color: var(--text);
+    font-size: 14px;
+    font-family: inherit;
+    outline: none;
+  }
+  input[type="number"]:focus { border-color: var(--accent); }
+  .seg {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 6px;
+  }
+  .seg-2 { grid-template-columns: repeat(2, 1fr); }
+  .seg button {
+    padding: 10px 6px;
+    border-radius: 10px;
+    border: 1px solid var(--border);
+    background: var(--surface-2);
+    color: var(--text-muted);
+    font-size: 13px;
+    font-weight: 600;
+    font-family: inherit;
+    cursor: pointer;
+    transition: all 0.15s ease;
+  }
+  .seg button.active {
+    background: var(--accent-soft);
+    border-color: var(--accent);
+    color: var(--accent);
+  }
+  .two-col {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+  }
+  .mono {
+    font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* ---------- 체크리스트 ---------- */
+  .checklist { display: grid; gap: 8px; }
+  .check-row {
+    display: flex;
+    gap: 10px;
+    align-items: flex-start;
+    padding: 11px 13px;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    background: var(--surface-2);
+    cursor: pointer;
+    transition: border-color 0.15s ease, background 0.15s ease;
+  }
+  .check-row:hover { border-color: var(--accent); }
+  .check-row input[type="checkbox"] {
+    margin: 2px 0 0;
+    width: 17px; height: 17px;
+    flex: 0 0 17px;
+    accent-color: var(--accent);
+  }
+  .check-row .cr-body { min-width: 0; }
+  .check-row b {
+    display: block;
+    font-size: 13px;
+    font-weight: 600;
+    line-height: 1.4;
+    letter-spacing: -0.01em;
+  }
+  .check-row .hint {
+    display: block;
+    margin-top: 3px;
+    font-size: 11.5px;
+    line-height: 1.45;
+    color: var(--text-muted);
+  }
+  .check-row.on {
+    border-color: var(--danger);
+    background: var(--danger-bg);
+  }
+  .check-row.on b { color: var(--danger); }
+  .check-row.on .hint { color: var(--danger); opacity: 0.85; }
+
+  .auto-row {
+    display: flex;
+    gap: 10px;
+    align-items: flex-start;
+    justify-content: space-between;
+    padding: 12px 13px;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    background: var(--surface-2);
+    margin-bottom: 8px;
+  }
+  .auto-row .cr-body { min-width: 0; }
+  .auto-row b {
+    display: block;
+    font-size: 13px;
+    font-weight: 700;
+    line-height: 1.4;
+  }
+  .auto-row .hint {
+    display: block;
+    margin-top: 3px;
+    font-size: 11.5px;
+    line-height: 1.45;
+    color: var(--text-muted);
+  }
+  .state-chip {
+    flex: 0 0 auto;
+    font-size: 11.5px;
+    font-weight: 800;
+    padding: 4px 9px;
+    border-radius: 999px;
+    white-space: nowrap;
+    background: var(--border);
+    color: var(--text-muted);
+  }
+  .state-chip.ok { background: var(--accent-soft); color: var(--accent); }
+  .state-chip.warn { background: var(--warn-bg); color: var(--warn); }
+  .state-chip.danger { background: var(--danger-bg); color: var(--danger); }
+
+  /* ---------- 위험도 ---------- */
+  .score-hero {
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 15px 16px 14px;
+    margin-bottom: 14px;
+  }
+  .score-top {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 8px;
+  }
+  .score-num {
+    font-size: 34px;
+    font-weight: 900;
+    letter-spacing: -0.03em;
+    color: var(--accent);
+    line-height: 1;
+  }
+  .score-num small { font-size: 13px; font-weight: 700; color: var(--text-muted); margin-left: 2px; }
+  .level-chip {
+    font-size: 12px;
+    font-weight: 800;
+    padding: 5px 11px;
+    border-radius: 999px;
+    background: var(--accent-soft);
+    color: var(--accent);
+  }
+  .level-chip.warn { background: var(--warn-bg); color: var(--warn); }
+  .level-chip.danger { background: var(--danger-bg); color: var(--danger); }
+  .bar {
+    height: 8px;
+    border-radius: 999px;
+    background: var(--border);
+    overflow: hidden;
+    margin-bottom: 9px;
+  }
+  .bar > i {
+    display: block;
+    height: 100%;
+    width: 0;
+    border-radius: 999px;
+    background: var(--accent);
+    transition: width 0.3s ease, background 0.3s ease;
+  }
+  .bar.warn > i { background: #D97706; }
+  .bar.danger > i { background: #DC2626; }
+  .score-note { margin: 0; font-size: 12.5px; color: var(--text-muted); line-height: 1.55; }
+
+  .callout {
+    border-radius: 12px;
+    padding: 12px 14px;
+    font-size: 12.5px;
+    margin-bottom: 10px;
+    line-height: 1.55;
+  }
+  .callout:last-child { margin-bottom: 0; }
+  .callout-warn { background: var(--warn-bg); color: var(--warn); }
+  .callout-danger { background: var(--danger-bg); color: var(--danger); }
+  .callout-ok { background: var(--accent-soft); color: var(--accent); }
+  .callout strong { display: block; margin-bottom: 3px; font-size: 13px; }
+
+  .doc-list {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    display: grid;
+    gap: 6px;
+  }
+  .doc-list li {
+    font-size: 12.5px;
+    color: var(--text);
+    padding-left: 18px;
+    position: relative;
+    line-height: 1.5;
+  }
+  .doc-list li::before {
+    content: "";
+    position: absolute;
+    left: 3px; top: 8px;
+    width: 7px; height: 7px;
+    border-radius: 2px;
+    background: var(--accent);
+    opacity: 0.65;
+  }
+  .doc-title {
+    font-size: 12px;
+    font-weight: 800;
+    color: var(--text-muted);
+    letter-spacing: 0.02em;
+    margin: 16px 0 8px;
+    text-transform: uppercase;
+  }
+
+  /* ---------- 특약 문구 ---------- */
+  .clause-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-bottom: 12px;
+  }
+  .clause-head .sum { font-size: 12px; color: var(--text-muted); }
+  .copy-tools { display: flex; align-items: center; gap: 8px; }
+  .btn-copy {
+    border: none;
+    background: var(--accent);
+    color: #FFFFFF;
+    font-weight: 700;
+    font-size: 13px;
+    font-family: inherit;
+    padding: 10px 16px;
+    border-radius: 10px;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+  .btn-copy:active { transform: translateY(1px); }
+  .copy-status { font-size: 12px; font-weight: 700; color: var(--accent); }
+  ol.clauses {
+    list-style: none;
+    counter-reset: cl;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: 10px;
+  }
+  ol.clauses li {
+    counter-increment: cl;
+    position: relative;
+    padding: 12px 14px 12px 46px;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    background: var(--surface-2);
+  }
+  ol.clauses li::before {
+    content: counter(cl);
+    position: absolute;
+    left: 12px; top: 12px;
+    width: 22px; height: 22px;
+    border-radius: 7px;
+    background: var(--accent-soft);
+    color: var(--accent);
+    font-size: 12px;
+    font-weight: 800;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .clause-title {
+    display: block;
+    font-size: 13px;
+    font-weight: 800;
+    letter-spacing: -0.01em;
+    margin-bottom: 4px;
+  }
+  .clause-text {
+    margin: 0;
+    font-size: 12.8px;
+    line-height: 1.65;
+    color: var(--text);
+  }
+  .clause-empty {
+    font-size: 12.5px;
+    color: var(--text-muted);
+    padding: 6px 0;
+  }
+  #copyFallback {
+    display: none;
+    width: 100%;
+    margin-top: 12px;
+    min-height: 120px;
+    padding: 10px 12px;
+    border-radius: 10px;
+    border: 1px solid var(--accent);
+    background: var(--surface-2);
+    color: var(--text);
+    font-size: 12.5px;
+    font-family: inherit;
+    line-height: 1.6;
+  }
+
+  .cta-box {
+    border: 1.5px dashed var(--accent);
+    background: var(--accent-soft);
+    border-radius: 14px;
+    padding: 14px;
+    margin-top: 16px;
+  }
+  .cta-box .cta-title {
+    font-size: 13.5px;
+    font-weight: 700;
+    color: var(--accent);
+    margin-bottom: 4px;
+  }
+  .cta-box p {
+    margin: 0 0 10px;
+    font-size: 12.5px;
+    color: var(--text);
+  }
+  .cta-btn {
+    display: block;
+    width: 100%;
+    text-align: center;
+    padding: 11px 14px;
+    border-radius: 10px;
+    background: var(--accent);
+    color: #FFFFFF;
+    font-weight: 700;
+    font-size: 13.5px;
+    text-decoration: none;
+  }
+  .cta-sub {
+    display: block;
+    margin-top: 8px;
+    font-size: 12px;
+    text-align: center;
+    text-decoration: underline;
+    text-underline-offset: 2px;
+  }
+  .disclaimer {
+    margin-top: 14px;
+    font-size: 11.5px;
+    color: var(--text-muted);
+    line-height: 1.6;
+  }
+  .disclaimer strong { color: var(--text); }
+
+  /* ---------- 푸터 ---------- */
+  .site-footer {
+    margin-top: 20px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 18px;
+  }
+  .footer-brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 10px;
+  }
+  .footer-brand .brand-mark {
+    width: 30px; height: 30px; flex-basis: 30px;
+    font-size: 12px; border-radius: 9px;
+    color: #5EEAD4; letter-spacing: -0.03em;
+  }
+  .footer-brand b { font-size: 14px; font-weight: 800; letter-spacing: -0.01em; }
+  .footer-brand em {
+    font-style: normal;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+  }
+  .footer-desc {
+    margin: 0 0 12px;
+    font-size: 12.5px;
+    color: var(--text-muted);
+    line-height: 1.55;
+  }
+  .footer-tools {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 14px;
+  }
+  .footer-tools a, .footer-tools span {
+    font-size: 11.5px;
+    font-weight: 600;
+    color: var(--text-muted);
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    padding: 5px 10px;
+    text-decoration: none;
+  }
+  .footer-tools a:hover { color: var(--accent); border-color: var(--accent); }
+  .footer-tools .now {
+    color: var(--accent);
+    border-color: var(--accent);
+    background: var(--accent-soft);
+  }
+  .footer-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px;
+    padding: 12px 0;
+    border-top: 1px solid var(--border);
+  }
+  .footer-links a {
+    font-size: 12.5px;
+    font-weight: 600;
+    text-decoration: none;
+  }
+  .footer-note {
+    margin: 0 0 10px;
+    padding-top: 12px;
+    border-top: 1px solid var(--border);
+    font-size: 11.5px;
+    color: var(--text-muted);
+    line-height: 1.55;
+  }
+  .footer-copy {
+    margin: 0;
+    font-size: 11px;
+    color: var(--text-muted);
+    letter-spacing: 0.02em;
+  }
+  @media (max-width: 520px) {
+    .topnav { gap: 10px; }
+    .topnav a { font-size: 11.5px; }
+    .topnav a.nav-cta { display: none; }
+    .score-num { font-size: 30px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="/" aria-label="리턴키 홈">
+      <span class="brand-mark">RK</span>
+      <span class="brand-name">
+        <b>리턴키</b>
+        <span>ReturnKey</span>
+      </span>
+    </a>
+    <nav class="topnav" aria-label="주요 메뉴">
+      <a href="/">합의금 계산기</a>
+      <a href="/real-estate.html" class="active" aria-current="page">부동산 특약 체크기</a>
+      <a class="nav-cta" href="https://returnkey.tistory.com/" target="_blank" rel="noopener">블로그</a>
+    </nav>
+  </div>
+</div>
+
+<div class="wrap">
+  <header class="hero">
+    <span class="badge">부동산 계약 전 3분 점검 · 리턴키 생활법률 도구</span>
+    <h1>부동산 계약 위험·특약 자동 생성기</h1>
+    <p>등기부·세금·신탁·보증보험 위험을 체크하면, 계약서에 그대로 붙여넣을 특약 문구를 조립합니다.</p>
+  </header>
+
+  <div class="grid" id="tool">
+    <div class="stack">
+
+      <section class="card">
+        <div class="card-title">
+          <span>1. 거래 유형과 금액</span>
+          <span class="sub-lbl">만 원 단위</span>
+        </div>
+
+        <div class="field">
+          <label class="lbl">거래 유형</label>
+          <div class="seg" id="typeSeg">
+            <button type="button" data-type="jeonse" class="active" aria-pressed="true">전세</button>
+            <button type="button" data-type="wolse" aria-pressed="false">월세</button>
+            <button type="button" data-type="sale" aria-pressed="false">매매</button>
+          </div>
+        </div>
+
+        <div class="field">
+          <label class="lbl">계약 단계 <span class="sub-lbl">(가계약 = 계약금 입금 전)</span></label>
+          <div class="seg seg-2" id="stageSeg">
+            <button type="button" data-stage="pre" aria-pressed="false">가계약</button>
+            <button type="button" data-stage="main" class="active" aria-pressed="true">본계약</button>
+          </div>
+        </div>
+
+        <div class="field">
+          <label class="lbl" for="mainAmount" id="mainAmountLabel">시세 또는 매매가 (만 원) <span class="sub-lbl">등기 위험 비율 기준</span></label>
+          <input id="mainAmount" type="number" min="0" step="100" inputmode="numeric" value="50000">
+        </div>
+
+        <div class="field" id="depositField">
+          <label class="lbl" for="deposit" id="depositLabel">전세보증금 (만 원)</label>
+          <input id="deposit" type="number" min="0" step="100" inputmode="numeric" value="30000">
+        </div>
+
+        <div class="field" id="rentField" style="display:none;">
+          <label class="lbl" for="rent">월 차임 (만 원) <span class="sub-lbl">관리비 제외</span></label>
+          <input id="rent" type="number" min="0" step="5" inputmode="numeric" value="60">
+        </div>
+
+        <div class="field two-col">
+          <div>
+            <label class="lbl" for="mortgage">근저당 채권최고액</label>
+            <input id="mortgage" type="number" min="0" step="100" inputmode="numeric" value="0">
+          </div>
+          <div>
+            <label class="lbl" for="senior">선순위 임차보증금</label>
+            <input id="senior" type="number" min="0" step="100" inputmode="numeric" value="0">
+          </div>
+        </div>
+      </section>
+
+      <section class="card">
+        <div class="card-title">
+          <span>2. 위험 체크리스트</span>
+          <span class="sub-lbl">해당되면 체크</span>
+        </div>
+
+        <div class="auto-row" id="ltvRow">
+          <div class="cr-body">
+            <b>근저당 + 선순위 보증금 · 매매가(시세) 대비</b>
+            <span class="hint" id="ltvHint">금액을 입력하면 자동으로 계산합니다.</span>
+          </div>
+          <span class="state-chip" id="ltvState">—</span>
+        </div>
+
+        <div class="checklist">
+          <label class="check-row" data-risk="registry">
+            <input type="checkbox" data-risk-input="registry">
+            <span class="cr-body">
+              <b>등기부등본을 아직 확인하지 못했다</b>
+              <span class="hint">계약 당일과 잔금일, 두 번 직접 열람이 원칙입니다.</span>
+            </span>
+          </label>
+
+          <label class="check-row" data-risk="tax">
+            <input type="checkbox" data-risk-input="tax">
+            <span class="cr-body">
+              <b>임대인(매도인) 세금 체납 여부를 확인하지 못했다</b>
+              <span class="hint">국세·지방세 완납증명서를 받지 못한 상태입니다.</span>
+            </span>
+          </label>
+
+          <label class="check-row" data-risk="trust">
+            <input type="checkbox" data-risk-input="trust">
+            <span class="cr-body">
+              <b>신탁등기 물건이거나 신탁 여부가 확인되지 않았다</b>
+              <span class="hint">수탁자(신탁회사) 동의 없는 계약은 보증금 회수가 어렵습니다.</span>
+            </span>
+          </label>
+
+          <label class="check-row" data-risk="multi">
+            <input type="checkbox" data-risk-input="multi">
+            <span class="cr-body">
+              <b>다가구·다세대라 선순위 임차보증금을 확인하지 못했다</b>
+              <span class="hint">전입세대 열람 내역·확정일자부로 확인해야 합니다.</span>
+            </span>
+          </label>
+
+          <label class="check-row" data-risk="illegal">
+            <input type="checkbox" data-risk-input="illegal">
+            <span class="cr-body">
+              <b>위반건축물이거나 건축물대장 확인이 안 됐다</b>
+              <span class="hint">전세보증보험 거절·이행강제금 사유가 됩니다.</span>
+            </span>
+          </label>
+
+          <label class="check-row" data-risk="hug" id="hugRow">
+            <input type="checkbox" data-risk-input="hug">
+            <span class="cr-body">
+              <b>전세보증보험(HUG·SGI) 가입 가능 여부를 확인하지 못했다</b>
+              <span class="hint">가입만 되면 보증금 반환 위험이 크게 줄어듭니다.</span>
+            </span>
+          </label>
+
+          <label class="check-row" data-risk="precond" id="precondRow" style="display:none;">
+            <input type="checkbox" data-risk-input="precond">
+            <span class="cr-body">
+              <b>가계약금을 보내기 전 필수 조건 합의가 안 됐다</b>
+              <span class="hint">반환 조건·본계약 예정일·입금 계좌를 문자로 남기세요.</span>
+            </span>
+          </label>
+        </div>
+      </section>
+    </div>
+
+    <div class="stack">
+      <section class="card">
+        <div class="card-title">
+          <span>3. 위험도 진단</span>
+          <span class="sub-lbl" id="scoreTag">전세 · 본계약</span>
+        </div>
+
+        <div class="score-hero">
+          <div class="score-top">
+            <div class="score-num mono"><span id="scoreNum">0</span><small>/100</small></div>
+            <span class="level-chip" id="levelChip">양호</span>
+          </div>
+          <div class="bar" id="scoreBar"><i></i></div>
+          <p class="score-note" id="scoreNote">입력한 조건에서 큰 위험이 보이지 않습니다. 계약 당일 등기부등본 재열람은 필수입니다.</p>
+        </div>
+
+        <div id="warningBox"></div>
+
+        <div class="doc-title">계약 전 받아 둘 서류</div>
+        <ul class="doc-list" id="docList"></ul>
+      </section>
+    </div>
+  </div>
+
+  <section class="card" style="margin-top:16px;">
+    <div class="clause-head">
+      <div>
+        <div class="card-title" style="margin:0 0 2px;">4. 계약서에 붙여넣을 특약 문구</div>
+        <span class="sum" id="clauseSum">—</span>
+      </div>
+      <div class="copy-tools">
+        <span class="copy-status" id="copyStatus"></span>
+        <button type="button" class="btn-copy" id="copyBtn">전체 복사</button>
+      </div>
+    </div>
+
+    <ol class="clauses" id="clauseList"></ol>
+    <textarea id="copyFallback" readonly aria-label="복사할 특약 문구"></textarea>
+
+    <p class="disclaimer" style="margin-top:14px;">
+      ※ 빈칸(＿＿＿)은 계약 현장에서 금액·날짜를 적어 넣으세요. 특약은 임대인·매도인의 동의를 받아 계약서에 함께 기재해야 효력이 있습니다.
+    </p>
+  </section>
+
+  <section class="card" style="margin-top:16px;">
+    <div class="cta-box" style="margin-top:0;">
+      <div class="cta-title">📘 계약금 보내기 전에 읽어 보세요</div>
+      <p>가계약금을 돌려받을 수 있는지, 계약서에 어떤 문장을 남겨야 하는지 리턴키 부동산 글에서 판례와 함께 정리했습니다.</p>
+      <a class="cta-btn" href="https://returnkey.tistory.com/category/%EB%B6%80%EB%8F%99%EC%82%B0" target="_blank" rel="noopener">리턴키 부동산 글 전체 보기 →</a>
+      <a class="cta-sub" href="https://returnkey.tistory.com/8" target="_blank" rel="noopener">가계약금 반환, 포기하면 정말 끝일까 — 판례 정리</a>
+    </div>
+
+    <p class="disclaimer">
+      <strong>법적 고지</strong> — 본 도구는 공개된 법령·판례와 실무 관행을 정리한 <strong>참고용 체크 도구</strong>입니다. 개별 사건에 대한 법률 자문이나 공인중개사·손해사정사의 중개·감정 행위가 아니며, 계약의 효력과 분쟁 결과를 보장하지 않습니다. 실제 계약 전에는 등기부등본·건축물대장 등 원본 서류를 직접 열람하고, 필요하면 변호사·공인중개사 등 전문가의 검토를 받으세요.
+      <br>입력한 금액과 체크 내용은 <strong>서버로 전송되지 않고 이 브라우저 안에서만 계산</strong>됩니다. 저장·수집하는 개인정보는 0건입니다.
+    </p>
+  </section>
+
+  <footer class="site-footer">
+    <div class="footer-brand">
+      <span class="brand-mark">RK</span>
+      <b>리턴키 <em>ReturnKey</em></b>
+    </div>
+    <p class="footer-desc">생활 속 법률·보험 문제를 스스로 정리할 수 있도록 돕는 도구 모음입니다. 복잡한 서류와 숫자를 입력 몇 번으로 확인하세요.</p>
+    <div class="footer-tools">
+      <a href="/">교통사고 합의금 계산기</a>
+      <a href="/real-estate.html" class="now" aria-current="page">부동산 특약 체크기</a>
+      <span>내용증명 작성기 · 준비 중</span>
+    </div>
+    <div class="footer-links">
+      <a href="https://returnkey.tistory.com/category/%EB%B6%80%EB%8F%99%EC%82%B0" target="_blank" rel="noopener">부동산 계약·가계약금 가이드</a>
+      <a href="https://returnkey.tistory.com/category/%EB%B3%B4%ED%97%98%C2%B7%EC%86%90%ED%95%B4%EC%82%AC%EC%A0%95" target="_blank" rel="noopener">교통사고·보험 실무 가이드</a>
+    </div>
+    <p class="footer-note">본 페이지의 모든 도구는 공개된 법령·약관을 정리한 참고용 정보이며, 특정 사건에 대한 손해사정·법률 상담이 아닙니다.</p>
+    <p class="footer-copy">© 2026 ReturnKey</p>
+  </footer>
+</div>
+
+<script>
+(function () {
+  'use strict';
+
+  var $ = function (id) { return document.getElementById(id); };
+  var TYPE_LABEL = { jeonse: '전세', wolse: '월세', sale: '매매' };
+  var STAGE_LABEL = { pre: '가계약', main: '본계약' };
+
+  var state = { type: 'jeonse', stage: 'main', risks: {} };
+
+  /* ---------------- 특약 문구 사전 ---------------- */
+  var CLAUSES = {
+    /* 가계약 단계 공통 */
+    p1: {
+      title: '가계약금의 성격과 반환',
+      text: '본계약 체결 전에 교부되는 금 ＿＿＿＿＿원은 목적물을 확보하기 위한 가계약금이다. 본계약이 체결되지 않는 경우 매도인(임대인)은 위 금액 전액을 매수인(임차인)에게 반환하며, 매수인(임차인)은 이를 포기하지 않는다. 본계약이 체결되면 위 금액은 계약금의 일부로 전환되고, 전환 시점은 본계약서 작성일로 한다.'
+    },
+    p2: {
+      title: '본계약 예정일과 중복 계약 금지',
+      text: '매도인(임대인)은 ＿＿＿＿년 ＿＿월 ＿＿일까지 본건 목적물을 다른 매수인(임차인)에게 매도(임대)하거나 가계약금·계약금을 받지 않는다. 이를 위반한 경우 매도인(임대인)은 가계약금의 배액을 배상하고, 매수인(임차인)은 본 가계약을 해제할 수 있다.'
+    },
+    p3: {
+      title: '입금 계좌와 증빙',
+      text: '가계약금은 매도인(임대인) 본인 명의 계좌로 송금하고, 중개보조인이나 가족 명의 계좌로의 송금은 수령으로 인정하지 않는다. 송금 전에 본계약 불발 시 전액 반환한다는 문구를 문자로 남기고 상대의 회신을 받아 증빙으로 보관한다.'
+    },
+    p4: {
+      title: '본계약 전 확인 조건',
+      text: '매수인(임차인)은 ＿＿일 이내에 등기부등본, 건축물대장, 국세·지방세 완납증명서를 열람하고, 근저당·선순위 보증금·체납·신탁·위반건축물 사실이 확인되는 경우 본계약을 체결하지 않을 수 있으며 이 경우 가계약금 전액을 반환받는다.'
+    },
+
+    /* 전세 본계약 기본 */
+    j1: {
+      title: '잔금일 권리관계 재확인',
+      text: '임차인은 잔금일 현장에서 등기부등본과 건축물대장을 다시 열람하고, 계약 체결일과 비교해 권리관계의 변동이 없음을 확인한 후 잔금을 지급한다. 변동이 있는 경우 임차인은 본 계약을 해제할 수 있고 임대인은 기지급 금액 전액을 반환한다.'
+    },
+    j2: {
+      title: '인도·전입신고·확정일자',
+      text: '임대인은 잔금 지급과 동시에 목적물을 인도하고, 임차인은 잔금일부터 3일 이내에 전입신고와 확정일자를 받는다. 임대인은 이에 필요한 임대차계약서 원본과 신분 확인 자료를 제공한다.'
+    },
+    j3: {
+      title: '수리와 공과금 정산',
+      text: '잔금일 이전에 발생한 관리비·공과금과 임대인의 귀책사유로 생긴 누수·설비 하자는 임대인이 부담하며, 잔금일까지 수리하거나 정산한다.'
+    },
+    j4: {
+      title: '해제 시 원상회복',
+      text: '본 계약이 위 각 조항의 사유로 해제되는 경우 임대인은 임차인이 지급한 금액 전액을 해제일부터 3일 이내에 반환하고, 임차인에게 별도의 위약금을 청구하지 않는다.'
+    },
+
+    /* 월세 본계약 기본 */
+    w1: {
+      title: '차임 지급 방법',
+      text: '월 차임 ＿＿＿＿＿원은 매월 ＿＿일까지 임대인 본인 명의 계좌로 이체한다. 현금 수령이나 중개보조인·가족 명의 계좌로의 이체는 임대인의 서면 확인이 없는 한 차임 지급으로 인정하지 않는다.'
+    },
+    w2: {
+      title: '관리비와 공과금',
+      text: '관리비는 월 ＿＿＿＿＿원으로 하며 포함 항목(수도·전기·가스·인터넷·청소 등)을 본 계약서에 명시한다. 계약기간 중 임대인은 관리비 항목을 임의로 추가하거나 인상하지 않으며, 개별 사용료는 임차인이 부담한다.'
+    },
+    w3: {
+      title: '인도·전입신고·확정일자',
+      text: '임대인은 잔금 지급과 동시에 목적물을 인도하고, 임차인은 잔금일부터 3일 이내에 전입신고와 확정일자를 받는다. 임대인은 이에 필요한 임대차계약서 원본과 신분 확인 자료를 제공한다.'
+    },
+    w4: {
+      title: '보증금·차임 증액의 범위',
+      text: '계약갱신 또는 재계약 시 보증금과 차임의 증액은 주택임대차보호법이 정한 범위를 넘지 않는다. 임대인은 갱신 거절 또는 증액을 서면으로 통지한다.'
+    },
+
+    /* 매매 본계약 기본 */
+    s1: {
+      title: '소유권이전과 권리제한 말소',
+      text: '매도인은 잔금일까지 목적물에 설정된 근저당권·가압류·가처분 등 모든 권리제한을 말소하고, 매수인 명의로 소유권이전등기에 협조한다. 잔금일까지 말소되지 않은 경우 매수인은 본 계약을 해제할 수 있고 매도인은 계약금의 배액을 배상한다.'
+    },
+    s2: {
+      title: '대출 조건과 계약금 반환',
+      text: '매수인은 잔금일까지 주택담보대출 ＿＿＿＿＿원의 승인을 받는 것을 조건으로 한다. 매수인의 귀책사유 없이 대출이 거절되거나 승인 금액이 부족한 경우 매수인은 본 계약을 해제할 수 있고 매도인은 계약금을 반환한다.'
+    },
+    s3: {
+      title: '명도와 임대차 승계',
+      text: '매도인은 잔금일 목적물을 명도한다. 임차인이 있는 경우 임대차계약의 보증금·차임·존속기간을 본 계약서에 기재하고, 매수인이 인수할 보증금의 범위를 명시한다.'
+    },
+    s4: {
+      title: '공과금·관리비 정산',
+      text: '잔금일 기준 재산세·관리비·수도·전기·가스 요금은 매도인이 부담하여 정산하고, 잔금일 이후 발생분은 매수인이 부담한다.'
+    }
+  };
+
+  var BASE = {
+    jeonse: ['j1', 'j2', 'j3', 'j4'],
+    wolse: ['w1', 'w2', 'w3', 'w4'],
+    sale: ['s1', 's2', 's3', 's4']
+  };
+
+  var RISK_RULES = [
+    { id: 'ltv', weight: 32 },
+    { id: 'registry', weight: 12 },
+    { id: 'tax', weight: 15 },
+    { id: 'trust', weight: 18 },
+    { id: 'multi', weight: 14 },
+    { id: 'illegal', weight: 10 },
+    { id: 'hug', weight: 13 },
+    { id: 'precond', weight: 10 }
+  ];
+
+  var RISK_CLAUSE = {
+    ltv: { jeonse: 'r_ltv_lease', wolse: 'r_ltv_lease', sale: 'r_ltv_sale' },
+    registry: { jeonse: 'r_registry', wolse: 'r_registry', sale: 'r_registry' },
+    tax: { jeonse: 'r_tax', wolse: 'r_tax', sale: 'r_tax' },
+    trust: { jeonse: 'r_trust_lease', wolse: 'r_trust_lease', sale: 'r_trust_sale' },
+    multi: { jeonse: 'r_multi', wolse: 'r_multi', sale: 'r_multi' },
+    illegal: { jeonse: 'r_illegal', wolse: 'r_illegal', sale: 'r_illegal' },
+    hug: { jeonse: 'r_hug', wolse: 'r_hug' },
+    precond: { jeonse: 'r_precond', wolse: 'r_precond', sale: 'r_precond' }
+  };
+
+  var RISK_CLAUSES = {
+    r_ltv_lease: {
+      title: '근저당·선순위 보증금 70% 초과 시 해제',
+      text: '본 계약일 현재 등기부등본상 근저당권 채권최고액과 선순위 임차보증금의 합계가 목적물 시세(매매가)의 70%를 초과하는 경우, 임차인은 본 계약을 해제할 수 있고 임대인은 기지급 금액 전액을 반환한다. 임대인은 잔금일까지 채권최고액의 감액·말소 또는 선순위 보증금의 변제로 위 비율을 70% 이하로 유지하며, 이를 이행하지 못한 경우 임차인의 손해를 배상한다.'
+    },
+    r_ltv_sale: {
+      title: '잔금일 근저당 말소 조건',
+      text: '잔금일까지 근저당권 채권최고액 ＿＿＿＿＿원이 말소되지 않거나, 매매가 대비 근저당·선순위 임차보증금 합계가 70%를 넘는 상태가 해소되지 않는 경우 매수인은 본 계약을 해제할 수 있고 매도인은 계약금의 배액을 배상한다.'
+    },
+    r_registry: {
+      title: '등기부등본 재열람과 잔금 거절',
+      text: '매수인(임차인)은 계약 체결일과 잔금일에 각각 등기부등본을 직접 열람하고, 잔금일 열람 결과 계약일과 다른 권리 변동(근저당 설정·가압류·소유자 변경 등)이 있는 경우 잔금 지급을 거절하고 본 계약을 해제할 수 있다. 이 경우 매도인(임대인)은 기지급 금액 전액을 반환한다.'
+    },
+    r_tax: {
+      title: '세금 완납증명서 제출과 해제',
+      text: '매도인(임대인)은 계약 체결일부터 3일 이내와 잔금일 당일에 국세·지방세 완납증명서를 매수인(임차인)에게 제출한다. 잔금일 기준 체납 사실이 확인되거나 이로 인해 전세보증금 반환보증 가입·소유권이전이 어려워진 경우, 매수인(임차인)은 본 계약을 해제할 수 있고 매도인(임대인)은 기지급 금액 전액을 즉시 반환한다.'
+    },
+    r_trust_lease: {
+      title: '신탁등기 물건의 수탁자 동의',
+      text: '목적물이 신탁등기된 재산인 경우, 임대인은 잔금일 전까지 신탁원부와 수탁자(신탁회사)의 임대차 동의서를 제출한다. 정식 동의서가 제출되지 않는 경우 임차인은 본 계약을 해제할 수 있고 임대인은 기지급 금액 전액을 반환한다.'
+    },
+    r_trust_sale: {
+      title: '신탁재산 매매의 수탁자 동의',
+      text: '목적물이 신탁등기된 재산인 경우, 매도인은 잔금일까지 신탁원부와 수탁자의 매매 동의서를 제출하고, 소유권이전등기는 수탁자 명의에서 매수인 명의로 직접 경료한다. 수탁자의 동의가 확인되지 않는 경우 매수인은 본 계약을 해제할 수 있고 매도인은 계약금을 반환한다.'
+    },
+    r_multi: {
+      title: '다가구 선순위 임차보증금 확인',
+      text: '목적물이 다가구·다세대주택인 경우 임대인(매도인)은 잔금일까지 전입세대 열람 내역, 확정일자부, 건축물대장을 제시하여 선순위 임차보증금 총액을 확인시킨다. 선순위 보증금과 본 임차보증금(매매의 경우 인수할 보증금)의 합계가 목적물 시세의 70%를 초과하는 경우 임차인(매수인)은 본 계약을 해제할 수 있고 기지급 금액 전액을 반환받는다.'
+    },
+    r_illegal: {
+      title: '위반건축물 고지와 해제',
+      text: '목적물에 위반건축물 이력이 있는 경우 매도인(임대인)은 계약 전에 건축물대장상 위반 표기 내역을 고지한다. 고지하지 않은 사실이 확인되거나 위반 내역으로 인해 전세보증보험 가입·소유권이전·대출이 거절되는 경우, 매수인(임차인)은 본 계약을 해제할 수 있고 기지급 금액 전액을 반환받는다.'
+    },
+    r_hug: {
+      title: '전세보증보험 가입 협조',
+      text: '임차인은 본 계약 후 전세보증금 반환보증(HUG·SGI·HF 중 1곳) 가입을 신청할 수 있고, 임대인은 이에 필요한 임대차계약서, 완납증명서, 등기사항증명서 등 서류를 요청일부터 7일 이내에 제공하며 잔금일 이후에도 협조한다. 임대인의 귀책사유로 가입이 거절되는 경우 임차인은 본 계약을 해제할 수 있고 임대인은 임차보증금 전액을 즉시 반환한다.'
+    },
+    r_precond: {
+      title: '본계약 전 합의 사항의 서면 확인',
+      text: '양 당사자는 본계약 체결 전에 보증금(매매대금), 잔금일, 입주일, 수리 범위, 근저당 말소 조건을 문자 등 서면으로 합의하고, 합의된 내용과 다른 본계약서는 작성하지 않는다. 합의 내용을 본계약서에 반영하지 않은 경우 불리한 쪽은 그 부분을 이유로 본계약을 해제할 수 있다.'
+    }
+  };
+
+  var DOCS = {
+    jeonse: [
+      '등기부등본 (계약 당일 · 잔금일 2회)',
+      '건축물대장 (위반건축물 표기 확인)',
+      '국세·지방세 완납증명서',
+      '전입세대 열람 내역 (다가구·다세대)',
+      '신탁원부와 수탁자 임대차 동의서 (신탁 물건)',
+      '임대인 신분증 사본 · 보증금 반환 계좌',
+      '전세보증보험 가입 가능 확인서'
+    ],
+    wolse: [
+      '등기부등본 (계약 당일 · 잔금일 2회)',
+      '건축물대장 (위반건축물 표기 확인)',
+      '국세·지방세 완납증명서',
+      '전입세대 열람 내역 (다가구·다세대)',
+      '관리비 내역서 (포함 항목 확인)',
+      '임대인 신분증 사본 · 차임 수령 계좌'
+    ],
+    sale: [
+      '등기부등본 (계약 당일 · 잔금일 2회)',
+      '건축물대장 · 토지이용계획확인원',
+      '국세·지방세 완납증명서',
+      '매도인 인감증명서 · 신분증 사본',
+      '신탁원부와 수탁자 매매 동의서 (신탁 물건)',
+      '임대차 현황 (보증금 인수 범위)',
+      '관리비·공과금 정산 내역',
+      '주택담보대출 승인서'
+    ]
+  };
+
+  /* ---------------- 계산 ---------------- */
+  function num(id) {
+    var v = Number($(id).value);
+    return isFinite(v) && v > 0 ? v : 0;
+  }
+
+  function visible(riskId) {
+    if (riskId === 'hug') return state.type !== 'sale';
+    if (riskId === 'precond') return state.stage === 'pre';
+    return true;
+  }
+
+  function ratioInfo() {
+    var price = num('mainAmount');
+    var mortgage = num('mortgage');
+    var senior = num('senior');
+    if (price <= 0) return null;
+    return {
+      price: price,
+      mortgage: mortgage,
+      senior: senior,
+      ratio: (mortgage + senior) / price * 100,
+      depositRatio: state.type === 'sale' ? null : (senior + num('deposit')) / price * 100
+    };
+  }
+
+  function won(man) {
+    return Math.round(man * 10000).toLocaleString('ko-KR') + '원';
+  }
+
+  function buildWarnings(ratio) {
+    var list = [];
+    var type = state.type;
+    var r = state.risks;
+
+    if (ratio && ratio.ratio > 70) {
+      list.push({
+        sev: 'danger',
+        title: '근저당·선순위 합계가 매매가(시세)의 ' + ratio.ratio.toFixed(0) + '%입니다',
+        body: state.type === 'sale'
+          ? '잔금일에 말소되지 않으면 매수인이 근저당을 떠안게 됩니다. 잔금일 말소를 조건으로 특약에 넣고, 말소 확인 전에는 잔금을 보내지 마세요.'
+          : '경매로 넘어가면 배당 순위에서 밀려 보증금 전액을 받지 못할 수 있습니다. 잔금일까지 감액·말소 조건을 특약에 넣고, 등기부등본으로 확인한 뒤 잔금을 보내세요.'
+      });
+    } else if (ratio && ratio.ratio > 60) {
+      list.push({
+        sev: 'warn',
+        title: '근저당·선순위 합계가 매매가(시세)의 ' + ratio.ratio.toFixed(0) + '%입니다',
+        body: '70%에 가까워지고 있습니다. 선순위 금액을 정확히 확인하고, 잔금일 감액·말소 조건을 계약서에 남겨 두세요.'
+      });
+    }
+
+    if (r.trust) list.push({
+      sev: 'danger',
+      title: '신탁등기 물건입니다',
+      body: '소유권이 신탁회사에 있어 임대인(위탁자)과의 계약만으로는 보증금 반환을 청구하기 어려울 수 있습니다. 수탁자의 동의서를 잔금일 전에 받으세요.'
+    });
+    if (r.tax) list.push({
+      sev: 'danger',
+      title: '세금 체납을 확인하지 못했습니다',
+      body: '완납증명서를 계약 당일과 잔금일 두 번 받으세요. 체납이 있으면 보증보험 가입이 거절되고, 경매 시 배당에서 밀릴 수 있습니다.'
+    });
+    if (r.multi) list.push({
+      sev: 'warn',
+      title: '다가구 선순위 보증금이 확인되지 않았습니다',
+      body: '다가구는 건물 전체가 한 등기라 임차인별 보증금이 등기에 드러나지 않습니다. 전입세대 열람과 확정일자부로 선순위 총액을 확인하세요.'
+    });
+    if (r.illegal) list.push({
+      sev: 'warn',
+      title: '위반건축물 여부가 확인되지 않았습니다',
+      body: '건축물대장의 위반 표기를 확인하세요. 위반건축물은 전세보증보험 가입이 거절되거나 이행강제금이 부과될 수 있습니다.'
+    });
+    if (r.hug && type !== 'sale') list.push({
+      sev: 'warn',
+      title: '전세보증보험 가입 가능 여부를 확인하세요',
+      body: '가입이 되면 보증금 반환 위험이 크게 줄어듭니다. 가입 가능 여부를 먼저 확인하고, 필요한 서류 제출을 임대인 의무로 특약에 넣으세요.'
+    });
+    if (r.registry) list.push({
+      sev: 'warn',
+      title: '등기부등본을 아직 보지 못했습니다',
+      body: '계약 당일과 잔금일 두 번, 직접 열람하세요. 잔금 직전 권리 변동이 가장 흔한 사고 지점입니다.'
+    });
+    if (r.precond && state.stage === 'pre') list.push({
+      sev: 'warn',
+      title: '가계약금 조건이 합의되지 않았습니다',
+      body: '돈을 보내기 전에 본계약 불발 시 전액 반환한다는 문장을 남기고 답장을 받아 두세요. 이 한 줄이 반환 여부를 가릅니다.'
+    });
+
+    return list;
+  }
+
+  function scoreOf(ratio, warnings) {
+    var score = 0;
+    if (ratio) {
+      if (ratio.ratio > 70) score += 32;
+      else if (ratio.ratio > 60) score += 12;
+    }
+    RISK_RULES.forEach(function (rule) {
+      if (rule.id === 'ltv') return;
+      if (state.risks[rule.id] && visible(rule.id)) score += rule.weight;
+    });
+    return Math.min(100, score);
+  }
+
+  function levelOf(score) {
+    if (score >= 70) return { label: '위험', tone: 'danger', note: '지금 조건대로 계약하면 보증금을 잃을 수 있습니다. 해제 조건을 특약으로 고정하거나 계약 자체를 다시 검토하세요.' };
+    if (score >= 45) return { label: '경고', tone: 'danger', note: '보증금 회수에 영향을 주는 위험이 여럿 있습니다. 잔금 전에 조건을 서류로 확인하고 특약에 넣으세요.' };
+    if (score >= 20) return { label: '주의', tone: 'warn', note: '확인하지 못한 항목이 있습니다. 계약금을 보내기 전에 서류로 확인하고, 확인 결과를 특약에 반영하세요.' };
+    return { label: '양호', tone: 'ok', note: '입력한 조건에서 큰 위험이 보이지 않습니다. 그래도 계약 당일과 잔금일 등기부등본 재열람은 필수입니다.' };
+  }
+
+  function renderWarnings(warnings) {
+    var box = $('warningBox');
+    if (!warnings.length) {
+      box.innerHTML = '<div class="callout callout-ok"><strong>체크된 위험이 없습니다</strong>확인하지 못한 항목이 있다면 위 체크리스트에 표시해 주세요. 표시하면 그 항목에 맞는 특약이 자동으로 추가됩니다.</div>';
+      return;
+    }
+    box.innerHTML = warnings.slice(0, 4).map(function (w) {
+      return '<div class="callout callout-' + (w.sev === 'danger' ? 'danger' : 'warn') + '"><strong>' + w.title + '</strong>' + w.body + '</div>';
+    }).join('');
+  }
+
+  function renderDocs() {
+    $('docList').innerHTML = DOCS[state.type].map(function (d) {
+      return '<li>' + d + '</li>';
+    }).join('');
+  }
+
+  function renderLtvRow(ratio) {
+    var chip = $('ltvState');
+    var hint = $('ltvHint');
+    chip.className = 'state-chip';
+    if (!ratio) {
+      chip.textContent = '금액 입력';
+      hint.textContent = '시세(매매가)를 입력하면 근저당·선순위 비율을 자동 계산합니다.';
+      return;
+    }
+    var base = state.type === 'sale' ? '매매가' : '시세';
+    var txt = '근저당 ' + ratio.mortgage.toLocaleString('ko-KR') + ' + 선순위 ' + ratio.senior.toLocaleString('ko-KR') + '만 원 ÷ ' + base + ' ' + ratio.price.toLocaleString('ko-KR') + '만 원';
+    if (ratio.depositRatio !== null) {
+      txt += ' · 내 보증금 포함 시세 대비 ' + ratio.depositRatio.toFixed(0) + '%';
+    }
+    hint.textContent = txt;
+
+    if (ratio.ratio > 70) {
+      chip.classList.add('danger');
+      chip.textContent = '위험 ' + ratio.ratio.toFixed(0) + '%';
+    } else if (ratio.ratio > 60) {
+      chip.classList.add('warn');
+      chip.textContent = '주의 ' + ratio.ratio.toFixed(0) + '%';
+    } else {
+      chip.classList.add('ok');
+      chip.textContent = '양호 ' + ratio.ratio.toFixed(0) + '%';
+    }
+  }
+
+  /* ---------------- 특약 조립 ---------------- */
+  function clauseOrder() {
+    var ids = [];
+    var type = state.type;
+
+    if (state.stage === 'pre') {
+      ids.push('p1', 'p2');
+      RISK_RULES.forEach(function (rule) {
+        if (!state.risks[rule.id] || !visible(rule.id)) return;
+        if (rule.id === 'ltv') {
+          var ratio = ratioInfo();
+          if (!ratio || ratio.ratio <= 70) return;
+        }
+        var map = RISK_CLAUSE[rule.id];
+        if (map && map[type]) ids.push(map[type]);
+      });
+      ids.push('p3', 'p4');
+    } else {
+      RISK_RULES.forEach(function (rule) {
+        if (!state.risks[rule.id] || !visible(rule.id)) return;
+        if (rule.id === 'ltv') {
+          var r = ratioInfo();
+          if (!r || r.ratio <= 70) return;
+        }
+        var map = RISK_CLAUSE[rule.id];
+        if (map && map[type]) ids.push(map[type]);
+      });
+      BASE[type].forEach(function (id) { ids.push(id); });
+    }
+
+    var seen = {};
+    var unique = [];
+    ids.forEach(function (id) {
+      if (!CLAUSES[id] && !RISK_CLAUSES[id]) return;
+      if (seen[id]) return;
+      seen[id] = true;
+      unique.push(id);
+    });
+    return unique.slice(0, 6);
+  }
+
+  function currentClauses() {
+    return clauseOrder().map(function (id) {
+      return RISK_CLAUSES[id] || CLAUSES[id];
+    });
+  }
+
+  function renderClauses() {
+    var list = currentClauses();
+    var ol = $('clauseList');
+    ol.innerHTML = list.map(function (c) {
+      return '<li><span class="clause-title">' + c.title + '</span><p class="clause-text">' + c.text + '</p></li>';
+    }).join('');
+
+    var riskCount = 0;
+    RISK_RULES.forEach(function (rule) {
+      if (rule.id === 'ltv') return;
+      if (state.risks[rule.id] && visible(rule.id)) riskCount += 1;
+    });
+    var r = ratioInfo();
+    if (r && r.ratio > 70) riskCount += 1;
+
+    $('clauseSum').textContent = TYPE_LABEL[state.type] + ' · ' + STAGE_LABEL[state.stage] + ' 기준 ' + list.length + '개 조항 · 체크한 위험 ' + riskCount + '건 반영';
+    return list;
+  }
+
+  function copyPayload(list) {
+    var head = '[' + TYPE_LABEL[state.type] + ' · ' + STAGE_LABEL[state.stage] + ' 계약 특약 사항]';
+    var body = list.map(function (c, i) {
+      return '제' + (i + 1) + '조(' + c.title + ')\n' + c.text;
+    }).join('\n\n');
+    return head + '\n\n' + body + '\n\n※ 빈칸(＿＿＿)은 계약 당일 금액·날짜를 적어 넣으세요.';
+  }
+
+  /* ---------------- 렌더 ---------------- */
+  function render() {
+    $('scoreTag').textContent = TYPE_LABEL[state.type] + ' · ' + STAGE_LABEL[state.stage];
+
+    $('depositField').style.display = state.type === 'sale' ? 'none' : 'block';
+    $('rentField').style.display = state.type === 'wolse' ? 'block' : 'none';
+    $('hugRow').style.display = state.type === 'sale' ? 'none' : 'flex';
+    $('precondRow').style.display = state.stage === 'pre' ? 'flex' : 'none';
+
+    $('mainAmountLabel').innerHTML = state.type === 'sale'
+      ? '매매가 (만 원) <span class="sub-lbl">등기 위험 비율 기준</span>'
+      : '시세 또는 매매가 (만 원) <span class="sub-lbl">등기 위험 비율 기준</span>';
+    $('depositLabel').textContent = state.type === 'jeonse' ? '전세보증금 (만 원)' : '보증금 (만 원)';
+
+    document.querySelectorAll('[data-risk]').forEach(function (row) {
+      var id = row.getAttribute('data-risk');
+      row.classList.toggle('on', !!state.risks[id]);
+    });
+
+    var ratio = ratioInfo();
+    renderLtvRow(ratio);
+
+    var warnings = buildWarnings(ratio);
+    var score = scoreOf(ratio, warnings);
+    var level = levelOf(score);
+
+    $('scoreNum').textContent = score;
+    $('scoreNum').style.color = level.tone === 'danger' ? 'var(--danger)' : (level.tone === 'warn' ? 'var(--warn)' : 'var(--accent)');
+    var chip = $('levelChip');
+    chip.textContent = level.label;
+    chip.className = 'level-chip' + (level.tone === 'ok' ? '' : ' ' + level.tone);
+    var bar = $('scoreBar');
+    bar.className = 'bar' + (level.tone === 'ok' ? '' : ' ' + level.tone);
+    bar.querySelector('i').style.width = score + '%';
+    $('scoreNote').textContent = level.note;
+
+    renderWarnings(warnings);
+    renderDocs();
+    renderClauses();
+  }
+
+  /* ---------------- 이벤트 ---------------- */
+  document.querySelectorAll('#typeSeg button').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      state.type = btn.getAttribute('data-type');
+      document.querySelectorAll('#typeSeg button').forEach(function (b) {
+        b.classList.toggle('active', b === btn);
+        b.setAttribute('aria-pressed', b === btn ? 'true' : 'false');
+      });
+      render();
+    });
+  });
+
+  document.querySelectorAll('#stageSeg button').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      state.stage = btn.getAttribute('data-stage');
+      document.querySelectorAll('#stageSeg button').forEach(function (b) {
+        b.classList.toggle('active', b === btn);
+        b.setAttribute('aria-pressed', b === btn ? 'true' : 'false');
+      });
+      render();
+    });
+  });
+
+  document.querySelectorAll('[data-risk-input]').forEach(function (input) {
+    input.addEventListener('change', function () {
+      state.risks[input.getAttribute('data-risk-input')] = input.checked;
+      render();
+    });
+  });
+
+  ['mainAmount', 'deposit', 'rent', 'mortgage', 'senior'].forEach(function (id) {
+    $(id).addEventListener('input', render);
+  });
+
+  $('copyBtn').addEventListener('click', function () {
+    var list = currentClauses();
+    var text = copyPayload(list);
+    var status = $('copyStatus');
+    var ta = $('copyFallback');
+
+    function done(ok) {
+      if (ok) {
+        status.textContent = '복사했습니다';
+        $('copyBtn').textContent = '복사됨 ✓';
+        ta.style.display = 'none';
+        setTimeout(function () {
+          $('copyBtn').textContent = '전체 복사';
+          status.textContent = '';
+        }, 2200);
+      } else {
+        status.textContent = '아래 칸에서 직접 복사하세요';
+        ta.value = text;
+        ta.style.display = 'block';
+        ta.focus();
+        ta.select();
+      }
+    }
+
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(function () { done(true); }, function () { done(fallbackCopy(text)); });
+    } else {
+      done(fallbackCopy(text));
+    }
+
+    function fallbackCopy(value) {
+      ta.value = value;
+      ta.style.display = 'block';
+      ta.select();
+      try {
+        return document.execCommand('copy');
+      } catch (e) {
+        return false;
+      }
+    }
+  });
+
+  render();
+})();
+</script>
+</body>
+</html>
