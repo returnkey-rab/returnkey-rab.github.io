@@ -585,9 +585,8 @@
       background: #FFFFFF !important;
       color: #000000 !important;
     }
-    .print-hide { display: none !important; }
     .wrap { max-width: none; margin: 0; padding: 0; }
-    .grid, .stack { display: block !important; }
+    .grid { display: block !important; }
     .card {
       border: 0 !important;
       box-shadow: none !important;
@@ -609,6 +608,8 @@
     .doc-paper .doc-h1 { font-size: 16pt; }
     .doc-h2 { page-break-after: avoid; }
     .doc-date, .doc-sig { page-break-inside: avoid; }
+    /* 반드시 마지막: 앞의 display 규칙보다 우선 */
+    .print-hide { display: none !important; }
   }
 </style>
 </head>
@@ -714,7 +715,7 @@
 
         <div class="field">
           <label class="lbl" for="eventDate" id="eventDateLabel">계약일</label>
-          <input id="eventDate" type="date">
+          <input id="eventDate" type="date" min="1990-01-01" max="2099-12-31">
         </div>
 
         <div class="field">
@@ -754,7 +755,7 @@
 
         <div class="field">
           <label class="lbl" for="writeDate">작성일</label>
-          <input id="writeDate" type="date">
+          <input id="writeDate" type="date" min="1990-01-01" max="2099-12-31">
         </div>
 
         <div class="field">
@@ -906,9 +907,11 @@
 
   function fmtDate(v) {
     if (!v) return '';
-    var p = v.split('-');
-    if (p.length !== 3) return v;
-    return Number(p[0]) + '. ' + Number(p[1]) + '. ' + Number(p[2]) + '.';
+    var p = String(v).split('-');
+    if (p.length !== 3 || p[0].length !== 4) return '';
+    var y = Number(p[0]), m = Number(p[1]), d = Number(p[2]);
+    if (!y || m < 1 || m > 12 || d < 1 || d > 31) return '';
+    return y + '. ' + m + '. ' + d + '.';
   }
 
   function esc(s) {
