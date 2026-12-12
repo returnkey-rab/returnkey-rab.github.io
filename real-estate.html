@@ -668,7 +668,7 @@
     .score-num { font-size: 30px; }
   }
 </style>
-<link rel="stylesheet" href="/assets/pro.css?v=20261212d">
+<link rel="stylesheet" href="/assets/pro.css?v=20261212e">
 </head>
 <body class="page-realestate">
 
@@ -1271,7 +1271,9 @@
     var chip = $('ltvState');
     var hint = $('ltvHint');
     var fill = $('ltvFill');
+    var row = $('ltvRow');
     chip.className = 'state-chip';
+    row.className = 'auto-row';
     fill.className = '';
     fill.style.width = '0%';
     if (!ratio) {
@@ -1290,12 +1292,15 @@
 
     if (ratio.ratio > 70) {
       chip.classList.add('danger');
+      row.classList.add('danger');
       chip.textContent = '위험 ' + ratio.ratio.toFixed(0) + '%';
     } else if (ratio.ratio > 60) {
       chip.classList.add('warn');
+      row.classList.add('warn');
       chip.textContent = '주의 ' + ratio.ratio.toFixed(0) + '%';
     } else {
       chip.classList.add('ok');
+      row.classList.add('ok');
       chip.textContent = '양호 ' + ratio.ratio.toFixed(0) + '%';
     }
   }

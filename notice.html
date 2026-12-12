@@ -591,7 +591,7 @@
     .print-hide { display: none !important; }
   }
 </style>
-<link rel="stylesheet" href="/assets/pro.css?v=20261212d">
+<link rel="stylesheet" href="/assets/pro.css?v=20261212e">
 </head>
 <body class="page-notice">
 
@@ -1323,11 +1323,19 @@
       var span = limit.getTime() - base.getTime();
       var pct = span > 0 ? (Date.now() - base.getTime()) / span * 100 : 0;
       pct = Math.max(0, Math.min(100, pct));
-      $('sumElapsed').textContent = Math.round(pct) + '% 경과';
+      var tone = pct >= 80 ? 'danger' : (pct >= 50 ? 'warn' : 'ok');
+      var tail = pct >= 100 ? ' · 유예 기간 지남' : (tone === 'danger' ? ' · 마감 임박' : '');
+      $('sumElapsed').textContent = Math.round(pct) + '% 경과' + tail;
+      $('sumElapsed').className = 'tone-' + tone;
+      $('sumMarker').className = tone;
       $('sumMarker').style.left = pct + '%';
+      $('sumLimit').className = tone === 'danger' ? 'is-danger' : 'gold';
     } else {
       $('sumLimit').textContent = '작성일 입력';
+      $('sumLimit').className = 'gold';
       $('sumElapsed').textContent = '—';
+      $('sumElapsed').className = '';
+      $('sumMarker').className = '';
       $('sumMarker').style.left = '0%';
     }
 

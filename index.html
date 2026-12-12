@@ -463,7 +463,7 @@
     .topnav a.nav-cta { display: none; }
   }
 </style>
-<link rel="stylesheet" href="/assets/pro.css?v=20261212d">
+<link rel="stylesheet" href="/assets/pro.css?v=20261212e">
 </head>
 <body class="page-home">
 
@@ -648,8 +648,8 @@
           <i class="cut" id="rateCutBar"></i>
         </div>
         <ul class="legend">
-          <li><i class="lg-keep"></i>내 수령 <b id="rateKeepVal">100%</b></li>
-          <li><i class="lg-cut"></i>과실 공제 <b id="rateCutVal">0%</b></li>
+          <li><i class="lg-keep" id="lgKeep"></i>내 수령 <b id="rateKeepVal">100%</b></li>
+          <li><i class="lg-cut" id="lgCut"></i>과실 공제 <b id="rateCutVal">0%</b></li>
         </ul>
       </div>
 
@@ -675,7 +675,7 @@
           </tr>
           <tr>
             <td>내 과실상계 반영 <span class="sub-lbl" id="rFaultLabel">(0% 공제)</span></td>
-            <td class="mono" id="rFaultDeduct">-0원</td>
+            <td class="mono fault-amt" id="rFaultDeduct">-0원</td>
           </tr>
           <tr class="total">
             <td>과실 반영 후 예상액</td>
@@ -793,6 +793,7 @@ function calc() {
   $('rCommute').textContent = fmt(commute);
   $('rFaultLabel').textContent = `(${fault}% 공제)`;
   $('rFaultDeduct').textContent = '-' + fmt(deduct);
+  $('rFaultDeduct').className = 'mono fault-amt' + (fault > 0 ? ' has-fault' : '');
   $('rFinal').textContent = fmt(finalAmt);
   $('totalOut').textContent = fmt(finalAmt);
 
@@ -865,11 +866,17 @@ function renderExtras(alimony, loss, commute, fault, subtotal, finalAmt) {
   $('mixCommuteVal').textContent = fmt(commute);
 
   const keep = 100 - fault;
+  const safe = fault === 0;
   $('rateKeepBar').style.width = keep + '%';
   $('rateCutBar').style.width = fault + '%';
-  $('rateVal').textContent = keep + '% 수령';
+  $('rateKeepBar').className = safe ? 'keep safe' : 'keep';
+  $('lgKeep').className = safe ? 'lg-keep safe' : 'lg-keep';
+  $('rateVal').textContent = safe ? keep + '% 수령 · 무과실' : keep + '% 수령';
+  $('rateVal').className = safe ? 'tone-ok' : '';
   $('rateKeepVal').textContent = keep + '%';
+  $('rateKeepVal').className = safe ? 'is-ok' : '';
   $('rateCutVal').textContent = fault + '%';
+  $('rateCutVal').className = fault > 0 ? 'is-danger' : '';
 
   const jobLabel = state.job === 'worker' ? '직장·사업자' : (state.job === 'homemaker' ? '전업주부' : '무직·학생');
   const incomePart = state.job === 'worker' ? ' · 월 ' + (Number($('monthlyIncome').value) || 0).toLocaleString('ko-KR') + '만 원' : '';
