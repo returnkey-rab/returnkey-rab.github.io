@@ -1437,6 +1437,11 @@ ol.clauses li::before {
 .gauge-head span.tone-warn { color: var(--warn); }
 .gauge-head span.tone-danger { color: var(--red); }
 
+/* 위험도 점수 숫자 — 양호 녹색 / 경고·위험 붉은색 (값은 span에 실린다) */
+.score-num > span[data-tone="ok"] { color: var(--ok); }
+.score-num > span[data-tone="warn"] { color: var(--warn); }
+.score-num > span[data-tone="danger"] { color: var(--red); }
+
 /* 무과실·전액 수령 구간은 에메랄드로 */
 .split-bar .keep.safe { background: linear-gradient(180deg, #34D399, #10B981); }
 .legend .lg-keep.safe { background: #10B981; }
