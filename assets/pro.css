@@ -913,21 +913,10 @@ table.receipt tr.total td:last-child { color: var(--accent-dark); font-size: 17p
   width: 1px;
   background: rgba(255, 255, 255, .35);
 }
-.score-hero .bar .bar-tick::after {
-  content: attr(data-label);
-  position: absolute;
-  top: 15px;
-  left: 50%;
-  transform: translateX(-50%);
-  font-size: 9.5px;
-  font-weight: 700;
-  color: #7E90AB;
-  white-space: nowrap;
-}
 .score-scale {
   display: flex;
   justify-content: space-between;
-  margin: 22px 0 0;
+  margin: 9px 0 0;
   font-size: 10.5px;
   font-weight: 700;
   color: #7E90AB;
@@ -1033,6 +1022,7 @@ ol.clauses li::before {
   box-shadow: inset 0 0 0 1px rgba(37, 99, 235, .2);
 }
 .tpl.active b { color: var(--accent-dark); }
+.tpl-seg .tpl[data-tpl="free"] { grid-column: 1 / -1; }
 
 .summary-card {
   position: relative;

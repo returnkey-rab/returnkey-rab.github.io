@@ -498,7 +498,7 @@
   </header>
 
   <div class="grid" id="tool">
-    <section class="card">
+    <section class="card print-hide">
       <div class="card-title">
         <span><span class="step-no">1</span> 사고 · 피해 정보 입력</span>
         <span class="sub-lbl">자동 계산</span>
@@ -862,7 +862,7 @@ function renderExtras(alimony, loss, commute, fault, subtotal, finalAmt) {
     ['입원·통원', (Number($('hospDays').value) || 0) + '일 · ' + (Number($('outDays').value) || 0) + '일'],
     ['소득 구분', jobLabel + incomePart],
     ['보험 계약', state.policy === 'after' ? '2026.10.25 이후' : '이전 계약'],
-    ['과실 반영 후 예상액', fmt(finalAmt)]
+    ['예상 수령액', fmt(finalAmt)]
   ];
   $('printSpec').innerHTML = '<div class="print-spec">' + rows.map(r =>
     '<div><b>' + r[0] + '</b><span>' + r[1] + '</span></div>'
@@ -871,7 +871,7 @@ function renderExtras(alimony, loss, commute, fault, subtotal, finalAmt) {
 
 /* ---------------- 예시로 1초 체험 ---------------- */
 const EXAMPLES = {
-  rear: { grade: 12, fault: 0, hosp: 0, out: 40, job: 'worker', income: 320, policy: 'after', label: '추돌 · 12급' },
+  rear: { grade: 12, fault: 0, hosp: 7, out: 35, job: 'worker', income: 320, policy: 'after', label: '추돌 · 12급' },
   bike: { grade: 9, fault: 20, hosp: 14, out: 30, job: 'worker', income: 280, policy: 'before', label: '이륜차 · 9급' }
 };
 
