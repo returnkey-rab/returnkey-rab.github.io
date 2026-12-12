@@ -61,24 +61,6 @@
     --radius: 16px;
     --shadow: 0 4px 20px rgba(15, 23, 42, 0.06);
   }
-  @media (prefers-color-scheme: dark) {
-    :root {
-      --bg: #0B1120;
-      --surface: #151E32;
-      --surface-2: #1E293B;
-      --border: #334155;
-      --text: #F1F5F9;
-      --text-muted: #94A3B8;
-      --navy: #0F172A;
-      --accent: #2DD4BF;
-      --accent-soft: rgba(45, 212, 191, 0.14);
-      --warn: #FBBF24;
-      --warn-bg: rgba(251, 191, 36, 0.14);
-      --danger: #F87171;
-      --danger-bg: rgba(248, 113, 113, 0.14);
-      --shadow: 0 4px 24px rgba(0, 0, 0, 0.35);
-    }
-  }
   * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
   html, body {
     margin: 0; padding: 0;
@@ -258,9 +240,6 @@
   }
   input:focus, select:focus, textarea:focus { border-color: var(--accent); }
   input::placeholder, textarea::placeholder { color: var(--text-muted); opacity: 0.8; }
-  @media (prefers-color-scheme: dark) {
-    input, select, textarea { color-scheme: dark; }
-  }
   .two-col {
     display: grid;
     grid-template-columns: 1fr 1fr;
@@ -612,32 +591,38 @@
     .print-hide { display: none !important; }
   }
 </style>
+<link rel="stylesheet" href="/assets/pro.css?v=20261212">
 </head>
-<body>
+<body class="page-notice">
 
-<div class="topbar print-hide">
-  <div class="topbar-inner">
+<header class="site-head print-hide">
+  <div class="head-inner">
     <a class="brand" href="/" aria-label="리턴키 홈">
       <span class="brand-mark">RK</span>
       <span class="brand-name">
-        <b>리턴키</b>
-        <span>ReturnKey</span>
+        <b>리턴키 <i>ReturnKey</i></b>
+        <span>생활법률 · 실무 계산기</span>
       </span>
     </a>
-    <nav class="topnav" aria-label="주요 메뉴">
-      <a href="/">합의금 계산기</a>
-      <a href="/real-estate.html">부동산 특약 체크기</a>
-      <a href="/notice.html" class="active" aria-current="page">내용증명 작성기</a>
-      <a class="nav-cta" href="https://returnkey.tistory.com/" target="_blank" rel="noopener">블로그</a>
+    <nav class="navtabs" aria-label="주요 메뉴">
+      <a href="/">홈</a>
+      <a href="/real-estate.html">전세·임대차</a>
+      <a href="/notice.html" class="active" aria-current="page">내용증명·소멸시효</a>
     </nav>
   </div>
-</div>
+</header>
 
 <div class="wrap">
   <header class="hero print-hide">
-    <span class="badge">3분 완성 · 리턴키 생활법률 도구</span>
-    <h1>내용증명 자동 작성기</h1>
-    <p>상황을 고르고 당사자·금액·기한만 넣으면 우체국 내용증명 서면 초안이 바로 조립됩니다.</p>
+    <span class="hero-eyebrow">3분 완성 · 우체국 내용증명 서면</span>
+    <h1>내용증명 자동 작성기 · 시효 점검</h1>
+    <p>상황을 고르고 당사자·금액·기한만 넣으면 우체국 내용증명 서면 초안이 바로 조립됩니다. 발송일 기준 6개월 시효중단 유예 기간까지 함께 표시합니다.</p>
+    <ul class="hero-facts">
+      <li><b>서면 1분</b> 자동 조립</li>
+      <li><b>A4 인쇄</b> 3통 발송 대응</li>
+      <li><b>서버 전송 없음</b> 이름·주소도 브라우저 안에서만</li>
+      <li><b>민법 제174조</b> 6개월 유예 표시</li>
+    </ul>
   </header>
 
   <div class="grid" id="tool">
@@ -645,9 +630,18 @@
 
       <section class="card">
         <div class="card-title">
-          <span>1. 어떤 내용증명인가요?</span>
+          <span><span class="step-no">1</span> 어떤 내용증명인가요?</span>
           <span class="sub-lbl">상황 선택</span>
         </div>
+
+        <div class="try-row">
+          <span class="try-label">예시로 1초 체험하기</span>
+          <div class="try-chips">
+            <button type="button" class="try-chip" data-example="lease">보증금 3,000만 원 반환</button>
+            <button type="button" class="try-chip" data-example="deposit">가계약금 500만 원 반환</button>
+          </div>
+        </div>
+
         <div class="tpl-seg" id="tplSeg" role="radiogroup" aria-label="내용증명 상황 선택"></div>
 
         <div class="field" id="variantField" style="margin-top:14px; display:none;">
@@ -663,7 +657,7 @@
 
       <section class="card">
         <div class="card-title">
-          <span>2. 누가 누구에게 보내나요?</span>
+          <span><span class="step-no">2</span> 누가 누구에게 보내나요?</span>
           <span class="sub-lbl">서면에 그대로 인쇄됩니다</span>
         </div>
 
@@ -704,7 +698,7 @@
 
       <section class="card">
         <div class="card-title">
-          <span>3. 언제, 무슨 일이 있었나요?</span>
+          <span><span class="step-no">3</span> 언제, 무슨 일이 있었나요?</span>
           <span class="sub-lbl">6하원칙으로 조립</span>
         </div>
 
@@ -739,7 +733,7 @@
 
       <section class="card">
         <div class="card-title">
-          <span>4. 기한과 작성일</span>
+          <span><span class="step-no">4</span> 기한과 작성일</span>
           <span class="sub-lbl">도달일부터 계산</span>
         </div>
 
@@ -766,17 +760,45 @@
     </div>
 
     <div class="stack">
-      <section class="card">
+      <section class="card" id="docCard">
         <div class="card-title print-hide">
           <span>내용증명 초안</span>
           <span class="sub-lbl">수정하면 바로 반영</span>
+        </div>
+
+        <div class="summary-card print-hide" id="summaryCard">
+          <div class="sum-head">
+            <span>내용증명 요약</span>
+            <span class="sum-tag" id="sumTplTag">임대차 보증금 반환</span>
+          </div>
+          <div class="sum-grid">
+            <div class="sm-item"><span>청구 금액</span><b class="mono" id="sumAmount">—</b></div>
+            <div class="sm-item"><span>이행 기한</span><b id="sumDeadline">7일</b></div>
+            <div class="sm-item"><span>시효중단 유예 마감</span><b class="gold" id="sumLimit">—</b></div>
+          </div>
+          <div class="sum-gauge">
+            <div class="gauge-head">
+              <b>최고(내용증명) 후 6개월 · 시효중단 유예</b>
+              <span id="sumElapsed">0% 경과</span>
+            </div>
+            <div class="timeline">
+              <div class="tl-bar"><i id="sumMarker"></i></div>
+              <div class="tl-labels"><span>발송일</span><span>+3개월</span><span>+6개월 마감</span></div>
+            </div>
+          </div>
+          <div class="basis-row">
+            <span class="basis-label">근거 조문</span>
+            <span class="basis-badge gold">민법 제174조</span>
+            <span id="sumBasis" style="display:contents"></span>
+          </div>
         </div>
 
         <div class="doc-toolbar print-hide">
           <span class="doc-caption">A4 서면 미리보기</span>
           <div class="copy-tools">
             <span class="copy-status" id="copyStatus" role="status" aria-live="polite"></span>
-            <button type="button" class="btn-ghost" id="printBtn">A4 인쇄</button>
+            <button type="button" class="btn-ghost" id="copySummaryBtn">요약 복사</button>
+            <button type="button" class="btn-ghost" id="printBtn">A4 인쇄 / PDF</button>
             <button type="button" class="btn-copy" id="copyBtn">전체 복사</button>
           </div>
         </div>
@@ -855,11 +877,16 @@
       </section>
 
       <section class="card print-hide">
-        <div class="cta-box">
-          <div class="cta-title">📘 보내기 전에 읽어 보세요</div>
-          <p>내용증명에 무엇까지 담아야 하는지, 보낸 뒤 절차가 어떻게 흘러가는지 리턴키 블로그에 실무 순서로 정리했습니다.</p>
-          <a class="cta-btn" href="https://returnkey.tistory.com/" target="_blank" rel="noopener">리턴키 블로그에서 실무 가이드 보기 →</a>
-          <a class="cta-sub" href="https://returnkey.tistory.com/category/%EB%B6%80%EB%8F%99%EC%82%B0" target="_blank" rel="noopener">부동산 계약·보증금 반환 글 모아 보기</a>
+        <div class="kit-banner" style="margin-top:0;">
+          <div class="kit-top">
+            <span class="kit-tag">준비 중 · 12.14 심사 확인</span>
+            <b>내용증명 실전문구 · 절차 키트</b>
+          </div>
+          <p>발송 전 점검표·상황별 문구·3통 작성과 보관 방법을 32쪽으로 정리한 PDF 자료입니다. 크몽 심사가 끝나는 대로 이 자리에서 바로 연결합니다.</p>
+          <div class="kit-actions">
+            <a class="cta-btn" href="https://returnkey.tistory.com/" target="_blank" rel="noopener">지금은 블로그 실무 가이드 보기 →</a>
+            <a class="kit-note" href="https://returnkey.tistory.com/category/%EB%B6%80%EB%8F%99%EC%82%B0" target="_blank" rel="noopener" style="text-decoration:none;">보증금 반환 글 모아 보기 →</a>
+          </div>
         </div>
 
         <p class="disclaimer" style="margin-top:14px;">
@@ -875,20 +902,25 @@
       <span class="brand-mark">RK</span>
       <b>리턴키 <em>ReturnKey</em></b>
     </div>
-    <p class="footer-desc">생활 속 법률·보험 문제를 스스로 정리할 수 있도록 돕는 도구 모음입니다. 복잡한 서류와 숫자를 입력 몇 번으로 확인하세요.</p>
+    <p class="footer-desc">생활 속 법률·보험 문제를 스스로 정리할 수 있도록 돕는 계산·서식 도구 모음입니다. 복잡한 서류와 숫자를 입력 몇 번으로 확인하세요.</p>
     <div class="footer-tools">
       <a href="/">교통사고 합의금 계산기</a>
-      <a href="/real-estate.html">부동산 특약 체크기</a>
+      <a href="/real-estate.html">전세·임대차 특약 체크기</a>
       <a href="/notice.html" class="now" aria-current="page">내용증명 작성기</a>
     </div>
     <div class="footer-links">
       <a href="https://returnkey.tistory.com/category/%EB%B3%B4%ED%97%98%C2%B7%EC%86%90%ED%95%B4%EC%82%AC%EC%A0%95" target="_blank" rel="noopener">교통사고·보험 실무 가이드</a>
       <a href="https://returnkey.tistory.com/category/%EB%B6%80%EB%8F%99%EC%82%B0" target="_blank" rel="noopener">부동산 계약·가계약금 가이드</a>
     </div>
-    <p class="footer-note">본 페이지의 모든 도구는 공개된 법령·약관을 정리한 참고용 정보이며, 특정 사건에 대한 손해사정·법률 상담이 아닙니다.</p>
-    <p class="footer-copy">© 2026 ReturnKey</p>
+    <p class="footer-note">
+      <b>2026.12 현행 법령 기준</b> · 일반 법률 정보 안내이며 법률 자문이 아닙니다.<br>
+      본 페이지의 모든 도구는 공개된 법령과 우체국 안내를 정리한 참고용 정보로, 개별 사건의 법률 상담을 대신하지 않습니다.
+    </p>
+    <p class="footer-copy">© 2026 ReturnKey · 리턴키</p>
   </footer>
 </div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <script>
 (function () {
@@ -1247,9 +1279,62 @@
     html += '<div class="doc-sig">' + d.sig.map(esc).join('<br>') + '</div>';
 
     $('docPaper').innerHTML = html;
-    $('amtHint').textContent = amountHintText();
+    $('amountHint').textContent = amountHintText();
+    updateSummary();
 
     return d;
+  }
+
+  /* ---------------- 요약 카드 · 시효 유예 게이지 ---------------- */
+  function isoOf(d) {
+    return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+  }
+
+  function parseBasis(legal) {
+    var out = [];
+    if (!legal) return out;
+    var re = /「([^」]+)」|(제\s*\d+조(?:의\s*\d+)?)/g;
+    var law = '';
+    var m;
+    while ((m = re.exec(legal)) !== null) {
+      if (m[1]) {
+        law = m[1];
+      } else if (m[2]) {
+        var art = m[2].replace(/\s+/g, '');
+        var label = (law ? law + ' ' : '') + art;
+        if (out.indexOf(label) === -1) out.push(label);
+      }
+    }
+    return out.slice(0, 5);
+  }
+
+  function updateSummary() {
+    var amount = Number($('amount').value) || 0;
+    $('sumAmount').textContent = amount ? money(amount) + '원' : '미입력';
+    $('sumDeadline').textContent = $('deadline').value + '일';
+    $('sumTplTag').textContent = tpl().name;
+
+    var wv = $('writeDate').value;
+    var base = wv ? new Date(wv + 'T00:00:00') : null;
+    if (base && !isNaN(base.getTime())) {
+      var limit = new Date(base.getTime());
+      limit.setMonth(limit.getMonth() + 6);
+      $('sumLimit').textContent = fmtDate(isoOf(limit)) || '＿＿. ＿＿. ＿＿.';
+      var span = limit.getTime() - base.getTime();
+      var pct = span > 0 ? (Date.now() - base.getTime()) / span * 100 : 0;
+      pct = Math.max(0, Math.min(100, pct));
+      $('sumElapsed').textContent = Math.round(pct) + '% 경과';
+      $('sumMarker').style.left = pct + '%';
+    } else {
+      $('sumLimit').textContent = '작성일 입력';
+      $('sumElapsed').textContent = '—';
+      $('sumMarker').style.left = '0%';
+    }
+
+    var badges = parseBasis(variant().legal || '');
+    $('sumBasis').innerHTML = badges.map(function (b) {
+      return '<span class="basis-badge">' + esc(b) + '</span>';
+    }).join('');
   }
 
   function amountHintText() {
@@ -1339,6 +1424,13 @@
     var s = $('copyStatus');
     s.textContent = msg;
     setTimeout(function () { s.textContent = ''; }, 2400);
+    var g = $('toast');
+    if (g) {
+      g.textContent = msg;
+      g.classList.add('show');
+      clearTimeout(toast.timer);
+      toast.timer = setTimeout(function () { g.classList.remove('show'); }, 2600);
+    }
   }
 
   $('copyBtn').addEventListener('click', function () {
@@ -1375,6 +1467,81 @@
   $('printBtn').addEventListener('click', function () {
     renderDoc();
     window.print();
+  });
+
+  /* ---------------- 요약 복사 ---------------- */
+  function buildSummaryText() {
+    var t = tpl();
+    var amount = Number($('amount').value) || 0;
+    return [
+      '[리턴키] 내용증명 요약 · ' + t.name,
+      '· 제목: ' + ($('docTitle').value || t.title),
+      '· 청구 금액: ' + (amount ? money(amount) + '원' : '미입력'),
+      '· 이행 기한: 받은 날부터 ' + $('deadline').value + '일 이내',
+      '· 시효중단 유예 마감: ' + $('sumLimit').textContent + ' (민법 제174조)',
+      '· 발신인: ' + ($('senderName').value || '＿＿＿') + ' / 수신인: ' + ($('recvName').value || '＿＿＿'),
+      '',
+      '※ 서면 전문은 [전체 복사]를 사용하세요. 참고용 초안이며 법률 자문이 아닙니다.',
+      '출처: https://returnkey-rab.github.io/notice.html'
+    ].join('\n');
+  }
+
+  $('copySummaryBtn').addEventListener('click', function () {
+    var text = buildSummaryText();
+    function fallback() {
+      var ta = $('copyFallback');
+      ta.value = text;
+      ta.classList.add('show');
+      ta.select();
+      var ok = false;
+      try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
+      toast(ok ? '요약을 복사했습니다' : '아래 칸에서 직접 복사하세요');
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(function () { toast('요약을 복사했습니다'); }, fallback);
+    } else {
+      fallback();
+    }
+  });
+
+  /* ---------------- 예시로 1초 체험 ---------------- */
+  var EXAMPLES = {
+    lease: {
+      tpl: 'lease', variant: 'expire', amount: 30000000, date: '2026-08-31',
+      summary: '서울 ○○구 ○○동 ○○아파트 101동 1001호 임대차(보증금 3,000만 원). 2024. 3. 1. 계약, 2026. 2. 28. 만기. 이사 완료 후 보증금 반환을 요청했으나 지금까지 받지 못했습니다.',
+      sender: '홍길동', senderAddr: '서울특별시 ○○구 ○○로 123, 101동 1001호',
+      recv: '김철수', recvAddr: '서울특별시 ○○구 △△로 456, 202호'
+    },
+    deposit: {
+      tpl: 'deposit', variant: 'pre', amount: 5000000, date: '2026-11-20',
+      summary: '서울 ○○구 ○○동 ○○아파트 101동 1001호 매매(매매가 3억 원). 2026. 11. 20. 가계약금 500만 원을 송금했으나 이후 본계약이 체결되지 않았습니다.',
+      sender: '홍길동', senderAddr: '서울특별시 ○○구 ○○로 123, 101동 1001호',
+      recv: '김철수', recvAddr: '서울특별시 ○○구 △△로 456, 202호'
+    }
+  };
+
+  function applyExample(key) {
+    var ex = EXAMPLES[key];
+    if (!ex) return;
+    selectTpl(ex.tpl);
+    if (ex.variant) selectVariant(ex.variant);
+    $('amount').value = ex.amount;
+    if (!state.dirtyDemand) $('demand').value = currentDemand();
+    $('eventDate').value = ex.date;
+    $('summary').value = ex.summary;
+    $('senderName').value = ex.sender;
+    $('senderAddr').value = ex.senderAddr;
+    $('recvName').value = ex.recv;
+    $('recvAddr').value = ex.recvAddr;
+    renderDoc();
+    toast('예시로 서면을 완성했습니다');
+    if (window.innerWidth < 900) {
+      $('summaryCard').scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+  }
+
+  document.querySelectorAll('[data-example]').forEach(function (btn) {
+    btn.addEventListener('click', function () { applyExample(btn.getAttribute('data-example')); });
   });
 
   /* ---------------- 입력 연결 ---------------- */

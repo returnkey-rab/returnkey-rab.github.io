@@ -62,24 +62,6 @@
     --radius: 16px;
     --shadow: 0 4px 20px rgba(15, 23, 42, 0.06);
   }
-  @media (prefers-color-scheme: dark) {
-    :root {
-      --bg: #0B1120;
-      --surface: #151E32;
-      --surface-2: #1E293B;
-      --border: #334155;
-      --text: #F1F5F9;
-      --text-muted: #94A3B8;
-      --navy: #0F172A;
-      --accent: #2DD4BF;
-      --accent-soft: rgba(45, 212, 191, 0.14);
-      --warn: #FBBF24;
-      --warn-bg: rgba(251, 191, 36, 0.14);
-      --danger: #F87171;
-      --danger-bg: rgba(248, 113, 113, 0.14);
-      --shadow: 0 4px 24px rgba(0, 0, 0, 0.35);
-    }
-  }
   * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
   html, body {
     margin: 0; padding: 0;
@@ -481,39 +463,53 @@
     .topnav a.nav-cta { display: none; }
   }
 </style>
+<link rel="stylesheet" href="/assets/pro.css?v=20261212">
 </head>
-<body>
+<body class="page-home">
 
-<div class="topbar">
-  <div class="topbar-inner">
+<header class="site-head">
+  <div class="head-inner">
     <a class="brand" href="/" aria-label="리턴키 홈">
       <span class="brand-mark">RK</span>
       <span class="brand-name">
-        <b>리턴키</b>
-        <span>ReturnKey</span>
+        <b>리턴키 <i>ReturnKey</i></b>
+        <span>생활법률 · 실무 계산기</span>
       </span>
     </a>
-    <nav class="topnav" aria-label="주요 메뉴">
-      <a href="/" class="active" aria-current="page">합의금 계산기</a>
-      <a href="/real-estate.html">부동산 특약 체크기</a>
-      <a href="/notice.html">내용증명 작성기</a>
-      <a class="nav-cta" href="https://returnkey.tistory.com/" target="_blank" rel="noopener">블로그</a>
+    <nav class="navtabs" aria-label="주요 메뉴">
+      <a href="/" class="active" aria-current="page">홈</a>
+      <a href="/real-estate.html">전세·임대차</a>
+      <a href="/notice.html">내용증명·소멸시효</a>
     </nav>
   </div>
-</div>
+</header>
 
 <div class="wrap">
   <header class="hero">
-    <span class="badge">2026 표준약관 반영 · 리턴키 생활법률·손해사정 도구</span>
-    <h1>교통사고 예상 합의금·대응 진단기</h1>
-    <p>상해등급·과실·소득 조건으로 자동차보험 표준약관 기준 예상액을 바로 계산합니다.</p>
+    <span class="hero-eyebrow">2026 개정 자동차보험 표준약관 반영</span>
+    <h1>교통사고 예상 합의금 · 대응 진단기</h1>
+    <p>상해등급·과실비율·소득 조건만 넣으면 부상 위자료·휴업손해·통원교통비와 과실상계 후 예상 합의금이 바로 나옵니다. 합의 전에 확인할 점검 항목까지 함께 정리합니다.</p>
+    <ul class="hero-facts">
+      <li><b>30초</b> 입력</li>
+      <li><b>0원</b> 무료 · 회원가입 없음</li>
+      <li><b>서버 전송 없음</b> 브라우저 안에서만 계산</li>
+      <li><b>2026.12</b> 현행 약관 기준</li>
+    </ul>
   </header>
 
   <div class="grid" id="tool">
     <section class="card">
       <div class="card-title">
-        <span>1. 사고 · 피해 정보 입력</span>
+        <span><span class="step-no">1</span> 사고 · 피해 정보 입력</span>
         <span class="sub-lbl">자동 계산</span>
+      </div>
+
+      <div class="try-row">
+        <span class="try-label">예시로 1초 체험하기</span>
+        <div class="try-chips">
+          <button type="button" class="try-chip" data-example="rear">추돌 · 12급 · 과실 0%</button>
+          <button type="button" class="try-chip" data-example="bike">이륜차 · 9급 · 과실 20%</button>
+        </div>
       </div>
 
       <div class="field">
@@ -584,17 +580,65 @@
       </div>
     </section>
 
-    <section class="card">
+    <section class="card result-card" id="resultCard">
       <div class="card-title">
-        <span>2. 표준약관 예상 산출 내역</span>
+        <span><span class="step-no">2</span> 표준약관 예상 산출 내역</span>
         <span class="sub-lbl" id="gradeTag">14급 기준</span>
       </div>
 
+      <div class="print-only print-head">
+        <b>리턴키 ReturnKey · 교통사고 예상 합의금 산출 요약</b>
+        <span id="printDate"></span>
+      </div>
+
       <div class="result-hero">
-        <div class="kicker">직접 수령 예상 합계 (치료비 병원 지급분 제외)</div>
+        <div class="kicker">
+          <span>직접 수령 예상 합계</span>
+          <span class="rh-tag">치료비 병원 지급분 제외</span>
+        </div>
         <div class="big-num mono" id="totalOut">0원</div>
         <div class="note" id="heroNote">약관 기준 항목 합계이며, 1~11급 향후치료비는 별도 협의 대상입니다.</div>
+        <div class="basis-row">
+          <span class="basis-label">법적 근거</span>
+          <span class="basis-badge gold">자동차보험 표준약관 별표 1</span>
+          <span class="basis-badge">자배법 시행령 별표 1</span>
+          <span class="basis-badge">민법 제766조 · 소멸시효 3년</span>
+        </div>
       </div>
+
+      <div class="gauge">
+        <div class="gauge-head">
+          <b>보상 항목 구성</b>
+          <span id="mixTotal">—</span>
+        </div>
+        <div class="stack-bar" id="mixBar">
+          <i class="seg-alimony" id="mixAlimony"></i>
+          <i class="seg-loss" id="mixLoss"></i>
+          <i class="seg-commute" id="mixCommute"></i>
+        </div>
+        <ul class="legend">
+          <li><i class="lg-alimony"></i>부상 위자료 <b class="mono" id="mixAlimonyVal">0원</b></li>
+          <li><i class="lg-loss"></i>휴업손해 <b class="mono" id="mixLossVal">0원</b></li>
+          <li><i class="lg-commute"></i>통원교통비 <b class="mono" id="mixCommuteVal">0원</b></li>
+        </ul>
+      </div>
+
+      <div class="gauge">
+        <div class="gauge-head">
+          <b>과실 반영 후 실제 수령률</b>
+          <span id="rateVal">100%</span>
+        </div>
+        <div class="split-bar">
+          <i class="keep" id="rateKeepBar"></i>
+          <i class="cut" id="rateCutBar"></i>
+        </div>
+        <ul class="legend">
+          <li><i class="lg-keep"></i>내 수령 <b id="rateKeepVal">100%</b></li>
+          <li><i class="lg-cut"></i>과실 공제 <b id="rateCutVal">0%</b></li>
+        </ul>
+      </div>
+
+      <div class="print-only" id="printSpec"></div>
 
       <table class="receipt">
         <tbody>
@@ -635,10 +679,21 @@
         치료가 끝나기 전(특히 2~3주 이내) 보험사 첫 제시액에 바로 합의하면 이후 추가 치료비는 본인 부담이 됩니다. 대인배상 소멸시효는 3년입니다.
       </div>
 
-      <div class="cta-box">
-        <div class="cta-title">📘 합의서에 도장 찍기 전에</div>
-        <p>보험사 첫 제시액을 받아들이기 전에 확인해야 할 서류, 통화 멘트, 합의서 특약 문구를 리턴키 블로그에서 정리해 두었습니다.</p>
-        <a class="cta-btn" href="https://returnkey.tistory.com/category/%EB%B3%B4%ED%97%98%C2%B7%EC%86%90%ED%95%B4%EC%82%AC%EC%A0%95" target="_blank" rel="noopener">리턴키 블로그에서 실무 가이드 더 보기 →</a>
+      <div class="res-toolbar">
+        <button type="button" class="btn btn-primary" id="copySummary">결과 요약 복사</button>
+        <button type="button" class="btn btn-ghost" id="printBtn">A4 인쇄 / PDF 저장</button>
+      </div>
+
+      <div class="kit-banner">
+        <div class="kit-top">
+          <span class="kit-tag">준비 중 · 12.14 심사 확인</span>
+          <b>교통사고 실전 대응 키트</b>
+        </div>
+        <p>통화 멘트 15선 · 서식 6종 · 합의금 자가점검표를 담은 PDF 자료입니다. 크몽 심사가 끝나는 대로 이 자리에서 바로 연결합니다.</p>
+        <div class="kit-actions">
+          <a class="cta-btn" href="https://returnkey.tistory.com/category/%EB%B3%B4%ED%97%98%C2%B7%EC%86%90%ED%95%B4%EC%82%AC%EC%A0%95" target="_blank" rel="noopener">지금은 블로그 실무 가이드 보기 →</a>
+          <span class="kit-note">결제·가입 없이 읽을 수 있습니다</span>
+        </div>
       </div>
 
       <p class="disclaimer">
@@ -652,20 +707,25 @@
       <span class="brand-mark">RK</span>
       <b>리턴키 <em>ReturnKey</em></b>
     </div>
-    <p class="footer-desc">생활 속 법률·보험 문제를 스스로 정리할 수 있도록 돕는 도구 모음입니다. 복잡한 서류와 숫자를 입력 몇 번으로 확인하세요.</p>
+    <p class="footer-desc">생활 속 법률·보험 문제를 스스로 정리할 수 있도록 돕는 계산·서식 도구 모음입니다. 복잡한 서류와 숫자를 입력 몇 번으로 확인하세요.</p>
     <div class="footer-tools">
       <a href="/" class="now" aria-current="page">교통사고 합의금 계산기</a>
-      <a href="/real-estate.html">부동산 특약 체크기</a>
+      <a href="/real-estate.html">전세·임대차 특약 체크기</a>
       <a href="/notice.html">내용증명 작성기</a>
     </div>
     <div class="footer-links">
       <a href="https://returnkey.tistory.com/category/%EB%B3%B4%ED%97%98%C2%B7%EC%86%90%ED%95%B4%EC%82%AC%EC%A0%95" target="_blank" rel="noopener">교통사고·보험 실무 가이드</a>
       <a href="https://returnkey.tistory.com/category/%EB%B6%80%EB%8F%99%EC%82%B0" target="_blank" rel="noopener">부동산 계약·가계약금 가이드</a>
     </div>
-    <p class="footer-note">본 페이지의 모든 도구는 공개된 법령·약관을 정리한 참고용 정보이며, 특정 사건에 대한 손해사정·법률 상담이 아닙니다.</p>
-    <p class="footer-copy">© 2026 ReturnKey</p>
+    <p class="footer-note">
+      <b>2026.12 현행 법령·약관 기준</b> · 일반 법률 정보 안내이며 법률 자문이 아닙니다.<br>
+      본 페이지의 모든 도구는 공개된 법령·약관을 정리한 참고용 정보로, 특정 사건에 대한 손해사정·법률 상담을 대신하지 않습니다.
+    </p>
+    <p class="footer-copy">© 2026 ReturnKey · 리턴키</p>
   </footer>
 </div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <script>
 const ALIMONY = {
@@ -732,6 +792,8 @@ function calc() {
     $('policyAlert').style.display = 'none';
     $('heroNote').textContent = '1~11급은 위 항목 외에 향후치료비 및(1~5급 시) 간병비가 추가 산정될 수 있습니다.';
   }
+
+  renderExtras(alimony, loss, commute, fault, subtotal, finalAmt);
 }
 
 $('grade').addEventListener('change', calc);
@@ -773,6 +835,139 @@ document.querySelectorAll('[data-policy]').forEach(btn => {
     calc();
   });
 });
+
+/* ---------------- 결과 게이지 · 인쇄 조건 ---------------- */
+function renderExtras(alimony, loss, commute, fault, subtotal, finalAmt) {
+  const base = subtotal > 0 ? subtotal : 1;
+  $('mixAlimony').style.width = (alimony / base * 100) + '%';
+  $('mixLoss').style.width = (loss / base * 100) + '%';
+  $('mixCommute').style.width = (commute / base * 100) + '%';
+  $('mixTotal').textContent = '항목 합계 ' + fmt(subtotal);
+  $('mixAlimonyVal').textContent = fmt(alimony);
+  $('mixLossVal').textContent = fmt(loss);
+  $('mixCommuteVal').textContent = fmt(commute);
+
+  const keep = 100 - fault;
+  $('rateKeepBar').style.width = keep + '%';
+  $('rateCutBar').style.width = fault + '%';
+  $('rateVal').textContent = keep + '% 수령';
+  $('rateKeepVal').textContent = keep + '%';
+  $('rateCutVal').textContent = fault + '%';
+
+  const jobLabel = state.job === 'worker' ? '직장·사업자' : (state.job === 'homemaker' ? '전업주부' : '무직·학생');
+  const incomePart = state.job === 'worker' ? ' · 월 ' + (Number($('monthlyIncome').value) || 0).toLocaleString('ko-KR') + '만 원' : '';
+  const rows = [
+    ['상해등급', $('grade').value + '급'],
+    ['내 과실', fault + '%'],
+    ['입원·통원', (Number($('hospDays').value) || 0) + '일 · ' + (Number($('outDays').value) || 0) + '일'],
+    ['소득 구분', jobLabel + incomePart],
+    ['보험 계약', state.policy === 'after' ? '2026.10.25 이후' : '이전 계약'],
+    ['과실 반영 후 예상액', fmt(finalAmt)]
+  ];
+  $('printSpec').innerHTML = '<div class="print-spec">' + rows.map(r =>
+    '<div><b>' + r[0] + '</b><span>' + r[1] + '</span></div>'
+  ).join('') + '</div>';
+}
+
+/* ---------------- 예시로 1초 체험 ---------------- */
+const EXAMPLES = {
+  rear: { grade: 12, fault: 0, hosp: 0, out: 40, job: 'worker', income: 320, policy: 'after', label: '추돌 · 12급' },
+  bike: { grade: 9, fault: 20, hosp: 14, out: 30, job: 'worker', income: 280, policy: 'before', label: '이륜차 · 9급' }
+};
+
+document.querySelectorAll('[data-example]').forEach(btn => {
+  btn.addEventListener('click', () => {
+    const ex = EXAMPLES[btn.dataset.example];
+    if (!ex) return;
+    $('grade').value = String(ex.grade);
+    $('fault').value = String(ex.fault);
+    $('hospDays').value = String(ex.hosp);
+    $('outDays').value = String(ex.out);
+    $('monthlyIncome').value = String(ex.income);
+    state.job = ex.job;
+    state.policy = ex.policy;
+    document.querySelectorAll('[data-fault]').forEach(b => b.classList.toggle('active', Number(b.dataset.fault) === ex.fault));
+    document.querySelectorAll('[data-job]').forEach(b => b.classList.toggle('active', b.dataset.job === ex.job));
+    document.querySelectorAll('[data-policy]').forEach(b => b.classList.toggle('active', b.dataset.policy === ex.policy));
+    $('incomeField').style.display = ex.job === 'worker' ? 'block' : 'none';
+    calc();
+    toast(ex.label + ' 예시로 계산했습니다');
+    if (window.innerWidth < 900) {
+      $('resultCard').scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+  });
+});
+
+/* ---------------- 토스트 · 복사 · 인쇄 ---------------- */
+let toastTimer = null;
+function toast(msg) {
+  const el = $('toast');
+  if (!el) return;
+  el.textContent = msg;
+  el.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => el.classList.remove('show'), 2600);
+}
+
+function buildSummary() {
+  const grade = $('grade').value;
+  const fault = Number($('fault').value) || 0;
+  const jobLabel = state.job === 'worker' ? '직장·사업자' : (state.job === 'homemaker' ? '전업주부' : '무직·학생');
+  const income = state.job === 'worker' ? ' · 월 ' + (Number($('monthlyIncome').value) || 0).toLocaleString('ko-KR') + '만 원' : '';
+  return [
+    '[리턴키] 교통사고 예상 합의금 요약',
+    '· 상해등급 ' + grade + '급 · 내 과실 ' + fault + '%',
+    '· 입원 ' + (Number($('hospDays').value) || 0) + '일 · 통원 ' + (Number($('outDays').value) || 0) + '일 · ' + jobLabel + income,
+    '· 보험계약 ' + (state.policy === 'after' ? '2026.10.25 이후' : '이전 계약'),
+    '',
+    '· 부상 위자료 ' + $('rAlimony').textContent,
+    '· 휴업손해 ' + $('rLoss').textContent,
+    '· 통원 교통비 ' + $('rCommute').textContent,
+    '· 과실 공제 ' + $('rFaultDeduct').textContent,
+    '= 과실 반영 후 예상액 ' + $('rFinal').textContent,
+    '',
+    '※ 2026 자동차보험 표준약관 기준 참고용 계산입니다. 법률·손해사정 자문이 아닙니다.',
+    '출처: https://returnkey-rab.github.io/'
+  ].join('\n');
+}
+
+function copyToClipboard(text) {
+  return new Promise(resolve => {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(() => resolve(true), () => resolve(fallbackCopy(text)));
+      return;
+    }
+    resolve(fallbackCopy(text));
+  });
+}
+
+function fallbackCopy(text) {
+  const ta = document.createElement('textarea');
+  ta.value = text;
+  ta.setAttribute('readonly', '');
+  ta.style.position = 'fixed';
+  ta.style.top = '-1000px';
+  ta.style.opacity = '0';
+  document.body.appendChild(ta);
+  ta.select();
+  let ok = false;
+  try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
+  document.body.removeChild(ta);
+  return ok;
+}
+
+$('copySummary').addEventListener('click', () => {
+  copyToClipboard(buildSummary()).then(ok => {
+    toast(ok ? '결과 요약을 복사했습니다' : '복사가 차단되었습니다 · 인쇄나 직접 선택을 이용하세요');
+  });
+});
+
+$('printBtn').addEventListener('click', () => { window.print(); });
+
+(function initPrintDate() {
+  const d = new Date();
+  $('printDate').textContent = d.getFullYear() + '. ' + (d.getMonth() + 1) + '. ' + d.getDate() + '. 기준 출력';
+})();
 
 calc();
 </script>
