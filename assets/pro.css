@@ -167,16 +167,6 @@ a { color: var(--accent); }
   color: #475569;
   margin-top: 2px;
 }
-.brand-name > span::before {
-  content: "";
-  display: inline-block;
-  width: 2px;
-  height: 8px;
-  border-radius: 1px;
-  background: #E11D48;
-  margin-right: 6px;
-  vertical-align: -1px;
-}
 /* 가운데점(·)에만 로즈 레드를 실어 브랜드 포인트로 쓴다 (페이지별 인라인 규칙보다 우선) */
 .brand-name .dot-accent,
 header.hero h1 .dot-accent { color: #E11D48; font-weight: 900; padding: 0 .04em; }
