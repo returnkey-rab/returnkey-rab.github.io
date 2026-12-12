@@ -105,7 +105,7 @@ a { color: var(--accent); }
   justify-content: space-between;
   gap: 18px;
 }
-/* 브랜드 락업 — 파란 헤더 위 흰 명판, 로즈 레드(#E11D48·#BE123C) 포인트
+/* 브랜드 락업 — 파란 헤더 위 흰 명판, 로즈 레드(#E11D48·#BE123C·#9F1239) 포인트
    (파란 배경에 순수 빨강 글자를 얹지 않고, 밝은 판 위에서 붉은색을 살린다) */
 .brand {
   display: inline-flex;
@@ -167,7 +167,7 @@ a { color: var(--accent); }
   color: #9F1239;
   margin-top: 2px;
 }
-/* 가운데점(·)에만 로즈 레드를 실어 브랜드 포인트로 쓴다 (페이지별 인라인 규칙보다 우선) */
+/* 가운데점(·) 로즈 레드 포인트 — 페이지별 인라인 규칙(.brand-name span)보다 우선하도록 선택자 보강 */
 .brand-name .dot-accent,
 header.hero h1 .dot-accent { color: #E11D48; font-weight: 900; padding: 0 .04em; }
 
