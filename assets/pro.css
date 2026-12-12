@@ -164,7 +164,7 @@ a { color: var(--accent); }
   font-size: 10px;
   font-weight: 700;
   letter-spacing: .01em;
-  color: #475569;
+  color: #9F1239;
   margin-top: 2px;
 }
 /* 가운데점(·)에만 로즈 레드를 실어 브랜드 포인트로 쓴다 (페이지별 인라인 규칙보다 우선) */
