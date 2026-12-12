@@ -25,15 +25,15 @@
   --head-bg: linear-gradient(135deg, #1D4ED8 0%, #2563EB 100%);
   /* 히어로 — 하늘빛 아이스 블루 배너 */
   --hero-bg:
-    radial-gradient(620px 280px at 94% -40%, rgba(37, 99, 235, .18), transparent 70%),
-    radial-gradient(480px 200px at 0% 136%, rgba(16, 185, 129, .13), transparent 72%),
-    radial-gradient(360px 180px at 104% 118%, rgba(245, 158, 11, .10), transparent 72%),
-    linear-gradient(135deg, #FFFFFF 0%, #F0F7FF 46%, #DCEAFE 100%);
+    radial-gradient(620px 280px at 94% -40%, rgba(37, 99, 235, .22), transparent 70%),
+    radial-gradient(480px 200px at 0% 136%, rgba(16, 185, 129, .14), transparent 72%),
+    radial-gradient(360px 180px at 104% 118%, rgba(245, 158, 11, .12), transparent 72%),
+    linear-gradient(135deg, #FFFFFF 0%, #EAF3FF 40%, #D5E6FD 100%);
   /* 결과·진단·요약 패널 — 짙은 남색 대신 밝은 블루 틴트 */
   --deep-card:
-    radial-gradient(520px 210px at 100% 0%, rgba(37, 99, 235, .12), transparent 70%),
-    radial-gradient(360px 160px at 0% 132%, rgba(16, 185, 129, .09), transparent 72%),
-    linear-gradient(135deg, #FFFFFF 0%, #F4F9FF 48%, #E7F0FE 100%);
+    radial-gradient(520px 210px at 100% 0%, rgba(37, 99, 235, .14), transparent 70%),
+    radial-gradient(360px 160px at 0% 132%, rgba(16, 185, 129, .10), transparent 72%),
+    linear-gradient(135deg, #FFFFFF 0%, #F1F7FF 45%, #E0EDFD 100%);
 
   --accent: #2563EB;
   --accent-dark: #1D4ED8;
