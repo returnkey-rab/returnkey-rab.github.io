@@ -105,34 +105,47 @@ a { color: var(--accent); }
   justify-content: space-between;
   gap: 18px;
 }
+/* 브랜드 락업 — 파란 헤더 위 흰 명판, 로즈 레드(#E11D48·#BE123C) 포인트
+   (파란 배경에 순수 빨강 글자를 얹지 않고, 밝은 판 위에서 붉은색을 살린다) */
 .brand {
   display: inline-flex;
   align-items: center;
-  gap: 11px;
+  gap: 9px;
   text-decoration: none;
-  color: #FFFFFF;
+  color: #0F172A;
   min-width: 0;
+  padding: 4px 13px 4px 5px;
+  border-radius: 13px;
+  background: linear-gradient(180deg, #FFFFFF 0%, #FFF6F8 100%);
+  border: 1px solid rgba(255, 255, 255, .92);
+  box-shadow: 0 9px 20px -15px rgba(15, 23, 42, .85), inset 0 -1px 0 rgba(225, 29, 72, .10);
+  transition: box-shadow .18s ease, border-color .18s ease;
 }
+.brand:hover {
+  box-shadow: 0 11px 24px -13px rgba(15, 23, 42, .9), inset 0 -1px 0 rgba(225, 29, 72, .18);
+  border-color: #FFFFFF;
+}
+.brand:focus-visible { outline: 2px solid #E11D48; outline-offset: 2px; }
 .brand-mark {
-  width: 38px;
-  height: 38px;
-  flex: 0 0 38px;
-  border-radius: 11px;
-  background: rgba(255, 255, 255, .18);
-  border: 1px solid rgba(255, 255, 255, .45);
+  width: 32px;
+  height: 32px;
+  flex: 0 0 32px;
+  border-radius: 9px;
+  background: linear-gradient(148deg, #F43F5E 0%, #E11D48 48%, #BE123C 100%);
+  border: 0;
   color: #FFFFFF;
   font-weight: 900;
-  font-size: 13px;
+  font-size: 12px;
   letter-spacing: -.02em;
   display: flex;
   align-items: center;
   justify-content: center;
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .45);
+  box-shadow: 0 5px 12px -6px rgba(190, 18, 60, .85), inset 0 1px 0 rgba(255, 255, 255, .38);
 }
 .brand-name { display: flex; flex-direction: column; line-height: 1.2; min-width: 0; }
 .brand-name b {
-  color: #FFFFFF;
-  font-size: 15.5px;
+  color: #BE123C;
+  font-size: 15px;
   font-weight: 800;
   letter-spacing: -.02em;
   display: flex;
@@ -141,28 +154,31 @@ a { color: var(--accent); }
 }
 .brand-name b i {
   font-style: normal;
-  font-size: 10.5px;
+  font-size: 9.5px;
   font-weight: 700;
-  letter-spacing: .16em;
+  letter-spacing: .15em;
   text-transform: uppercase;
-  color: #BFDBFE;
+  color: #64748B;
 }
 .brand-name > span {
-  font-size: 10.5px;
-  font-weight: 600;
-  letter-spacing: .02em;
-  color: #D9E6FA;
-  margin-top: 1px;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: .01em;
+  color: #475569;
+  margin-top: 2px;
 }
 .brand-name > span::before {
   content: "";
   display: inline-block;
-  width: 1px;
-  height: 9px;
-  background: rgba(255, 255, 255, .38);
-  margin-right: 7px;
+  width: 2px;
+  height: 8px;
+  border-radius: 1px;
+  background: #E11D48;
+  margin-right: 6px;
   vertical-align: -1px;
 }
+/* 가운데점(·)에만 로즈 레드를 실어 브랜드 포인트로 쓴다 */
+.dot-accent { color: #E11D48; font-weight: 900; padding: 0 .04em; }
 
 .navtabs {
   display: flex;
@@ -1223,7 +1239,7 @@ ol.clauses li::before {
   border-radius: 9px;
 }
 .site-footer .footer-brand b {
-  color: #0F172A;
+  color: #BE123C;
   font-size: 14.5px;
   font-weight: 800;
   letter-spacing: -.02em;
@@ -1237,7 +1253,7 @@ ol.clauses li::before {
   font-weight: 700;
   letter-spacing: .16em;
   text-transform: uppercase;
-  color: #93C5FD;
+  color: #94A3B8;
 }
 .footer-desc { font-size: 12.3px; line-height: 1.6; color: #475569; margin: 0 0 14px; }
 .footer-tools { display: flex; flex-wrap: wrap; gap: 7px; margin-bottom: 14px; }
@@ -1309,6 +1325,10 @@ ol.clauses li::before {
 /* ---------------------------------------------------------------- 반응형 */
 @media (max-width: 820px) {
   .head-inner { padding: 9px 14px; gap: 10px; flex-wrap: wrap; }
+  .brand { padding: 3px 11px 3px 4px; gap: 8px; }
+  .brand-mark { width: 30px; height: 30px; flex-basis: 30px; font-size: 11.5px; }
+  .brand-name b { font-size: 14px; }
+  .brand-name > span { font-size: 9.5px; }
   .navtabs { width: 100%; padding: 3px; gap: 2px; justify-content: stretch; }
   .navtabs a { flex: 1 1 0; text-align: center; padding: 7px 6px; font-size: 11.5px; }
   .wrap { padding: 16px 14px 32px; }
@@ -1458,11 +1478,11 @@ ol.clauses li::before {
 table.receipt td.fault-amt { color: #94A3B8; font-weight: 700; }
 table.receipt td.fault-amt.has-fault { color: var(--red); font-weight: 900; }
 
-/* 바닥 푸터의 브랜드 마크는 파란 사각으로 */
+/* 바닥 푸터의 브랜드 마크도 헤더와 같은 로즈 레드로 통일 */
 .site-footer .footer-brand .brand-mark {
-  background: linear-gradient(145deg, #3B82F6 0%, #1D4ED8 100%);
+  background: linear-gradient(148deg, #F43F5E 0%, #E11D48 48%, #BE123C 100%);
   border: 0;
   color: #FFFFFF;
-  box-shadow: 0 4px 14px -6px rgba(37, 99, 235, .8);
+  box-shadow: 0 4px 12px -6px rgba(190, 18, 60, .75), inset 0 1px 0 rgba(255, 255, 255, .35);
 }
-.site-footer .footer-brand em { color: #2563EB; }
+.site-footer .footer-brand em { color: #94A3B8; }
