@@ -177,8 +177,9 @@ a { color: var(--accent); }
   margin-right: 6px;
   vertical-align: -1px;
 }
-/* 가운데점(·)에만 로즈 레드를 실어 브랜드 포인트로 쓴다 */
-.dot-accent { color: #E11D48; font-weight: 900; padding: 0 .04em; }
+/* 가운데점(·)에만 로즈 레드를 실어 브랜드 포인트로 쓴다 (페이지별 인라인 규칙보다 우선) */
+.brand-name .dot-accent,
+header.hero h1 .dot-accent { color: #E11D48; font-weight: 900; padding: 0 .04em; }
 
 .navtabs {
   display: flex;
