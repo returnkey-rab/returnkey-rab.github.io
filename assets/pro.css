@@ -224,6 +224,8 @@ header.hero h1 {
   letter-spacing: -.03em;
   color: #FFFFFF;
   max-width: 720px;
+  word-break: keep-all;
+  overflow-wrap: break-word;
 }
 header.hero p {
   margin: 0;
@@ -231,6 +233,8 @@ header.hero p {
   line-height: 1.62;
   color: #C2CFE2;
   max-width: 660px;
+  word-break: keep-all;
+  overflow-wrap: break-word;
 }
 .hero-facts {
   display: flex;
@@ -639,6 +643,10 @@ input[type="range"] { accent-color: var(--accent); height: 22px; }
 }
 
 /* ---------------------------------------------------------------- 산출 내역 표 */
+.clause-text, .doc-paper p, .callout, .score-note, .disclaimer, .doc-list li {
+  word-break: keep-all;
+  overflow-wrap: break-word;
+}
 table.receipt { margin-bottom: 14px; }
 table.receipt td {
   padding: 9px 0;
