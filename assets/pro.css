@@ -551,8 +551,8 @@ input[type="range"] { accent-color: var(--accent); height: 22px; }
   width: 0;
   transition: width .38s cubic-bezier(.4, 0, .2, 1);
 }
-.split-bar > i:first-child { border-radius: 999px 0 0 999px; }
-.split-bar > i:last-child { border-radius: 0 999px 999px 0; }
+.split-bar > i:first-child { border-radius: 0; }
+.split-bar > i:last-child { border-radius: 0; }
 .seg-alimony { background: linear-gradient(180deg, #3B82F6, #2563EB); }
 .seg-loss { background: linear-gradient(180deg, #7DB4FB, #4B8BF5); }
 .seg-commute { background: linear-gradient(180deg, #FBBF24, #D97706); }
