@@ -305,6 +305,40 @@ header.hero p {
   white-space: nowrap;
 }
 
+/* 좌우 칼럼 스택 · 계산 기준 카드 */
+.stack { display: grid; gap: 16px; min-width: 0; }
+.info-card .card-title { margin-bottom: 13px; }
+.info-card .step-no { background: #ECFDF5; border-color: #A7F3D0; color: #047857; font-size: 11px; }
+.info-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 11px; }
+.info-list li { position: relative; padding-left: 15px; }
+.info-list li::before {
+  content: "";
+  position: absolute;
+  left: 2px;
+  top: 7px;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--accent);
+  opacity: .65;
+}
+.info-list b { display: block; font-size: 12.5px; font-weight: 800; letter-spacing: -.01em; color: var(--text); }
+.info-list span { display: block; margin-top: 2px; font-size: 11.8px; line-height: 1.58; color: var(--text-muted); }
+.info-note {
+  margin: 13px 0 0;
+  padding-top: 11px;
+  border-top: 1px dashed var(--border);
+  font-size: 11px;
+  line-height: 1.55;
+  color: var(--text-muted);
+}
+.promo-band { display: grid; gap: 14px; margin-top: 16px; }
+.promo-band .kit-banner { margin-top: 0; }
+.promo-band .disclaimer { margin-top: 0; }
+@media (max-width: 900px) {
+  .info-card { display: none; }
+}
+
 /* ---------------------------------------------------------------- 입력 */
 label.lbl {
   font-size: 12.5px;
