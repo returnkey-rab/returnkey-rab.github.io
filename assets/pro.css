@@ -1477,3 +1477,72 @@ table.receipt td.fault-amt.has-fault { color: var(--red); font-weight: 900; }
   box-shadow: 0 4px 12px -6px rgba(4, 120, 87, .75), inset 0 1px 0 rgba(255, 255, 255, .35);
 }
 .site-footer .footer-brand em { color: #94A3B8; }
+
+/* ============================================================================
+   공용 컴포넌트 — 4호(퇴직금)·5호(보험금)에서도 같은 모양으로 쓰기 위한 기본 정의
+   (2호 페이지 인라인 규칙과 같은 값이라 기존 페이지 모양은 그대로 유지된다)
+   ========================================================================== */
+.checklist { display: grid; gap: 8px; }
+.check-row {
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+  padding: 11px 13px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--surface-2);
+  cursor: pointer;
+  transition: border-color .15s ease, background .15s ease;
+}
+.check-row:hover { border-color: var(--accent); }
+.check-row .cr-body { min-width: 0; }
+.check-row b { display: block; font-size: 13px; font-weight: 600; line-height: 1.4; letter-spacing: -.01em; }
+.check-row .hint { display: block; margin-top: 3px; font-size: 11.5px; line-height: 1.45; color: var(--text-muted); }
+.check-row.on { border-color: var(--danger); background: var(--danger-bg); }
+.check-row.on b { color: var(--danger); }
+.check-row.on .hint { color: var(--danger); opacity: .85; }
+
+.auto-row {
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+  justify-content: space-between;
+  padding: 12px 13px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--surface-2);
+}
+.auto-row .cr-body { min-width: 0; }
+.auto-row b { display: block; font-size: 13px; font-weight: 700; line-height: 1.4; }
+.auto-row .hint { display: block; margin-top: 3px; font-size: 11.5px; line-height: 1.45; color: var(--text-muted); }
+.state-chip {
+  flex: 0 0 auto;
+  font-size: 11.5px;
+  font-weight: 800;
+  padding: 4px 9px;
+  border-radius: 999px;
+  white-space: nowrap;
+  background: var(--surface-3);
+  color: var(--text-muted);
+}
+
+.doc-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
+.doc-list li { position: relative; padding-left: 18px; font-size: 12.5px; line-height: 1.5; color: var(--text); }
+.doc-list li::before {
+  content: "";
+  position: absolute;
+  left: 3px; top: 8px;
+  width: 7px; height: 7px;
+  border-radius: 2px;
+  background: var(--accent);
+  opacity: .65;
+}
+
+/* 5개 탭 내비게이션 — 좁은 화면에서 글자가 잘리지 않도록 줄바꿈 허용 */
+@media (max-width: 820px) {
+  .navtabs { flex-wrap: wrap; }
+  .navtabs a { flex: 1 1 auto; padding: 7px 9px; }
+}
+@media (max-width: 380px) {
+  .navtabs a { font-size: 10.5px; padding: 6px 7px; }
+}

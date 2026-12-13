@@ -1,0 +1,805 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>보험금 청구 소멸시효·부지급 대응 체크기 | 리턴키 ReturnKey</title>
+<meta name="description" content="상법 제662조 3년 시효를 D-day로 계산하고, 실손·진단금·후유장해 청구에서 자주 나오는 부지급·삭감 사유 7가지를 자가진단합니다. 쟁점별 준비 서류와 금융감독원 민원 전 체크포인트까지 정리합니다.">
+<meta name="author" content="리턴키 ReturnKey">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://returnkey-rab.github.io/insurance.html">
+<meta name="theme-color" content="#0F172A">
+
+<!-- Open Graph -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="리턴키 ReturnKey">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="보험금 청구 소멸시효·부지급 대응 체크기 | 리턴키">
+<meta property="og:description" content="보험금 청구권 3년 시효를 D-day로 확인하고, 부지급·삭감 사유별 준비 서류와 대응 순서를 정리합니다.">
+<meta property="og:url" content="https://returnkey-rab.github.io/insurance.html">
+<meta property="og:image" content="https://returnkey-rab.github.io/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="리턴키 보험금 청구 소멸시효·부지급 대응 체크기">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="보험금 청구 소멸시효·부지급 대응 체크기 | 리턴키">
+<meta name="twitter:description" content="상법 제662조 3년 시효를 D-day로 계산하고 부지급 사유를 자가진단합니다.">
+<meta name="twitter:image" content="https://returnkey-rab.github.io/og-image.png">
+
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230F172A'/%3E%3Cpath d='M14 46V18h7c6 0 10 3.4 10 9 0 4-2.2 7-5.9 8.2L32 46h-8l-5-9.4V46h-5zm5-14h2.2c3 0 4.8-1.5 4.8-4.2s-1.8-4.2-4.8-4.2H19V32z' fill='%235EEAD4'/%3E%3Cpath d='M37 46V18h5v11l9-11h6.4L46.6 30.2 57.8 46h-6.6l-7.8-11.2-1.4 1.7V46h-5z' fill='%23FFFFFF'/%3E%3C/svg%3E">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "보험금 청구 소멸시효·부지급 대응 체크기",
+  "url": "https://returnkey-rab.github.io/insurance.html",
+  "applicationCategory": "FinanceApplication",
+  "operatingSystem": "All",
+  "inLanguage": "ko",
+  "description": "상법 제662조의 보험금 청구권 3년 소멸시효를 계산하고, 실손·진단금·후유장해 청구의 부지급·삭감 사유별 준비 서류를 정리하는 참고용 도구입니다.",
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "KRW" },
+  "publisher": { "@type": "Organization", "name": "리턴키 ReturnKey", "url": "https://returnkey.tistory.com/" }
+}
+</script>
+
+<style>
+  :root {
+    --bg: #F4F6F9;
+    --surface: #FFFFFF;
+    --surface-2: #F8FAFC;
+    --border: #E2E8F0;
+    --text: #0F172A;
+    --text-muted: #64748B;
+    --accent: #0F766E;
+    --accent-soft: #CCFBF1;
+    --warn: #B45309;
+    --warn-bg: #FEF3C7;
+    --danger: #B91C1C;
+    --danger-bg: #FEE2E2;
+    --radius: 16px;
+    --shadow: 0 4px 20px rgba(15, 23, 42, 0.06);
+  }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html, body {
+    margin: 0; padding: 0;
+    background: var(--bg); color: var(--text);
+    font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Malgun Gothic', 'Apple SD Gothic Neo', sans-serif;
+    line-height: 1.5;
+    -webkit-text-size-adjust: 100%;
+  }
+  a { color: var(--accent); }
+  .wrap { max-width: 960px; margin: 0 auto; padding: 16px 16px calc(32px + env(safe-area-inset-bottom)); }
+  .grid { display: grid; grid-template-columns: 1fr; gap: 16px; }
+  @media (min-width: 760px) {
+    .grid { grid-template-columns: 1.05fr 0.95fr; align-items: start; }
+  }
+  .card {
+    background: var(--surface); border: 1px solid var(--border);
+    border-radius: var(--radius); padding: 18px; box-shadow: var(--shadow);
+  }
+  .field { margin-bottom: 16px; }
+  .field:last-child { margin-bottom: 0; }
+  label.lbl { display: block; font-size: 13px; font-weight: 600; margin-bottom: 6px; }
+  .sub-lbl { font-size: 12px; color: var(--text-muted); font-weight: 400; }
+  select, input[type="number"], input[type="date"], input[type="text"] {
+    width: 100%; padding: 11px 12px; border-radius: 10px;
+    border: 1px solid var(--border); background: var(--surface-2);
+    color: var(--text); font-size: 14px; font-family: inherit; outline: none;
+  }
+  select:focus, input:focus { border-color: var(--accent); }
+  .seg { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
+  .seg-2 { grid-template-columns: repeat(2, 1fr); }
+  .seg button {
+    padding: 9px 6px; border-radius: 10px; border: 1px solid var(--border);
+    background: var(--surface-2); color: var(--text-muted); font-size: 13px;
+    font-weight: 600; font-family: inherit; cursor: pointer; transition: all .15s ease;
+  }
+  .seg button.active { background: var(--accent-soft); border-color: var(--accent); color: var(--accent); }
+  .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .mono { font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace; font-variant-numeric: tabular-nums; }
+  table.receipt { width: 100%; border-collapse: collapse; font-size: 13.5px; margin-bottom: 14px; }
+  table.receipt td { padding: 8px 0; border-bottom: 1px dashed var(--border); }
+  table.receipt td:last-child { text-align: right; font-weight: 600; }
+  table.receipt tr.total td { border-bottom: none; padding-top: 12px; font-weight: 800; font-size: 15px; }
+  .callout { border-radius: 12px; padding: 12px 14px; font-size: 12.5px; margin-bottom: 12px; }
+  .cta-btn {
+    display: block; width: 100%; text-align: center; padding: 11px 14px;
+    border-radius: 10px; background: var(--accent); color: #FFFFFF;
+    font-weight: 700; font-size: 13.5px; text-decoration: none;
+  }
+  .disclaimer { margin-top: 14px; font-size: 11.5px; color: var(--text-muted); line-height: 1.5; }
+  .site-footer {
+    margin-top: 20px; background: var(--surface); border: 1px solid var(--border);
+    border-radius: var(--radius); padding: 18px;
+  }
+  .footer-brand { display: flex; align-items: center; gap: 10px; margin-bottom: 10px; }
+  .footer-brand .brand-mark { width: 30px; height: 30px; flex-basis: 30px; font-size: 12px; border-radius: 9px; }
+  .footer-brand b { font-size: 14px; font-weight: 800; }
+  .footer-brand em {
+    font-style: normal; font-size: 11px; font-weight: 600; letter-spacing: .12em;
+    text-transform: uppercase; color: var(--text-muted);
+  }
+  .footer-desc { margin: 0 0 12px; font-size: 12.5px; color: var(--text-muted); line-height: 1.55; }
+  .footer-tools { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
+  .footer-tools a, .footer-tools span {
+    font-size: 11.5px; font-weight: 600; color: var(--text-muted);
+    border: 1px solid var(--border); border-radius: 999px; padding: 5px 10px; text-decoration: none;
+  }
+  .footer-links { display: flex; flex-wrap: wrap; gap: 14px; padding: 12px 0; border-top: 1px solid var(--border); }
+  .footer-links a { font-size: 12.5px; font-weight: 600; text-decoration: none; }
+  .footer-note {
+    margin: 0 0 10px; padding-top: 12px; border-top: 1px solid var(--border);
+    font-size: 11.5px; color: var(--text-muted); line-height: 1.55;
+  }
+  .footer-copy { margin: 0; font-size: 11px; color: var(--text-muted); letter-spacing: .02em; }
+  .toast {
+    position: fixed; left: 50%; bottom: 24px; transform: translate(-50%, 12px);
+    background: rgba(15,23,42,.95); color: #fff; font-size: 12.5px; font-weight: 700;
+    padding: 10px 16px; border-radius: 999px; opacity: 0; pointer-events: none;
+    transition: opacity .2s ease, transform .2s ease; z-index: 200; max-width: calc(100vw - 32px);
+  }
+  .toast.show { opacity: 1; transform: translate(-50%, 0); }
+  .step-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 9px; counter-reset: step; }
+  .step-list li {
+    position: relative; padding: 12px 14px 12px 45px; border-radius: 12px;
+    border: 1px solid var(--border); background: linear-gradient(180deg,#FFFFFF,#FBFCFE);
+    font-size: 12.3px; line-height: 1.62; color: #334155;
+  }
+  .step-list li::before {
+    counter-increment: step; content: counter(step);
+    position: absolute; left: 13px; top: 12px; width: 22px; height: 22px;
+    border-radius: 8px; background: #1E3A8A; color: #fff; font-size: 11px;
+    font-weight: 900; display: flex; align-items: center; justify-content: center;
+  }
+  .step-list b { display: block; margin-bottom: 2px; font-size: 12.8px; }
+  .dday-hero {
+    position: relative; overflow: hidden; border-radius: 16px; border: 1px solid #BFDBFE;
+    padding: 18px 18px 16px 21px; margin-bottom: 14px;
+    background:
+      radial-gradient(520px 210px at 100% 0%, rgba(37, 99, 235, .14), transparent 70%),
+      linear-gradient(135deg, #FFFFFF 0%, #F1F7FF 45%, #E0EDFD 100%);
+    box-shadow: 0 18px 40px -32px rgba(37, 99, 235, .45);
+  }
+  .dday-hero::before {
+    content: ""; position: absolute; left: 0; top: 16px; bottom: 16px; width: 3px;
+    border-radius: 0 3px 3px 0; background: linear-gradient(180deg, #FBBF24, #D97706);
+  }
+  .dday-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 6px; }
+  .dday-label { font-size: 11.5px; font-weight: 700; color: #475569; }
+  .dday-num {
+    font-size: 40px; font-weight: 900; letter-spacing: -.04em; line-height: 1.05; color: #1D4ED8;
+  }
+  .dday-num[data-tone="ok"] { color: #059669; }
+  .dday-num[data-tone="warn"] { color: #B45309; }
+  .dday-num[data-tone="danger"] { color: #DC2626; }
+  .dday-sub { font-size: 11.5px; color: #475569; margin-top: 4px; line-height: 1.55; }
+  @media (max-width: 480px) {
+    .two-col { grid-template-columns: 1fr; }
+  }
+</style>
+<link rel="stylesheet" href="/assets/pro.css?v=20261214a">
+</head>
+<body class="page-insurance">
+
+<header class="site-head">
+  <div class="head-inner">
+    <a class="brand" href="/" aria-label="리턴키 홈">
+      <span class="brand-mark">RK</span>
+      <span class="brand-name">
+        <b>리턴키 <i>ReturnKey</i></b>
+        <span>생활법률 <span class="dot-accent">·</span> 실무 계산기</span>
+      </span>
+    </a>
+    <nav class="navtabs" aria-label="주요 메뉴">
+      <a href="/">홈</a>
+      <a href="/real-estate.html">전세·임대차</a>
+      <a href="/notice.html">내용증명·소멸시효</a>
+      <a href="/severance.html">퇴직금</a>
+      <a href="/insurance.html" class="active" aria-current="page">보험금</a>
+    </nav>
+  </div>
+</header>
+
+<div class="wrap">
+  <header class="hero">
+    <span class="hero-eyebrow">상법 제662조 · 보험금 청구권 3년</span>
+    <h1>보험금 청구 소멸시효 <span class="dot-accent">·</span> 부지급 대응 체크기</h1>
+    <p>사고일만 넣으면 청구권 3년 시효의 남은 기간이 D-day로 나옵니다. 실손·진단금·후유장해 청구에서 자주 나오는 부지급·삭감 사유 7가지를 표시하면, 쟁점별로 준비할 서류와 대응 순서를 정리해 드립니다.</p>
+    <ul class="hero-facts">
+      <li><b>3년</b> 시효 D-day</li>
+      <li><b>7개</b> 쟁점 자가진단</li>
+      <li><b>서버 전송 없음</b> 사고일도 브라우저 안에서만</li>
+      <li><b>2026.12</b> 현행 법령 기준</li>
+    </ul>
+  </header>
+
+  <div class="grid" id="tool">
+    <div class="stack print-hide">
+
+      <section class="card">
+        <div class="card-title">
+          <span><span class="step-no">1</span> 청구 정보</span>
+          <span class="sub-lbl">시효 자동 계산</span>
+        </div>
+
+        <div class="try-row">
+          <span class="try-label">예시로 1초 체험하기</span>
+          <div class="try-chips">
+            <button type="button" class="try-chip" data-example="car">자동차 사고 · 후유장해</button>
+            <button type="button" class="try-chip" data-example="loss">실손 · 부지급 통보</button>
+          </div>
+        </div>
+
+        <div class="field">
+          <label class="lbl" for="insType">보험 종류</label>
+          <select id="insType">
+            <option value="loss" selected>실손의료비 (통원·입원)</option>
+            <option value="diagnosis">진단비 (암·질병·수술)</option>
+            <option value="disability">후유장해 (상해·질병)</option>
+            <option value="death">상해·사망</option>
+            <option value="auto">자동차 대인배상 (제3자 직접청구)</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label class="lbl" for="eventDate">사고일 또는 진단일</label>
+          <input id="eventDate" type="date" value="2025-06-10">
+          <div class="sub-lbl" style="margin-top:6px;">시효는 원칙적으로 이 날(보험사고가 발생한 때)부터 진행합니다.</div>
+        </div>
+
+        <div class="field">
+          <label class="lbl">현재 지급 상태</label>
+          <div class="seg" id="statusSeg">
+            <button type="button" data-status="before" aria-pressed="false">아직 청구 전</button>
+            <button type="button" data-status="partial" class="active" aria-pressed="true">일부 지급 · 삭감</button>
+            <button type="button" data-status="denied" aria-pressed="false">부지급 통보</button>
+          </div>
+        </div>
+
+        <div class="field two-col" style="margin-bottom:0;">
+          <div>
+            <label class="lbl" for="claimAmt">청구 금액 (원)</label>
+            <input id="claimAmt" type="number" min="0" step="10000" value="3500000">
+          </div>
+          <div>
+            <label class="lbl" for="paidAmt">지급받은 금액 (원)</label>
+            <input id="paidAmt" type="number" min="0" step="10000" value="1200000">
+          </div>
+        </div>
+      </section>
+
+      <section class="card">
+        <div class="card-title">
+          <span><span class="step-no">2</span> 부지급·삭감 사유 자가진단</span>
+          <span class="sub-lbl" id="issueCount">0 / 7</span>
+        </div>
+        <p style="margin:-4px 0 14px; font-size:12.3px; color:#475569; line-height:1.6;">
+          보험사가 말한 이유, 또는 의심되는 항목을 눌러 표시하세요. 표시한 쟁점의 준비 서류가 아래 결과에 모입니다.
+        </p>
+        <div id="issueList" style="display:grid; gap:9px;"></div>
+      </section>
+
+      <section class="card info-card">
+        <div class="card-title">
+          <span><span class="step-no">✓</span> 계산 기준과 한계</span>
+          <span class="sub-lbl">2026.12</span>
+        </div>
+        <ul class="info-list">
+          <li><b>상법 제662조</b><span>보험금청구권은 3년간 행사하지 않으면 시효 완성으로 소멸합니다(2014년 전부개정).</span></li>
+          <li><b>기산점</b><span>특별한 사정이 없으면 보험사고가 발생한 때부터 진행합니다(대법 96다19666).</span></li>
+          <li><b>제3자 직접청구권</b><span>자동차 대인배상처럼 피해자가 보험사에 직접 청구하는 권리는 손해배상청구권이라 '손해 및 가해자를 안 날'부터 3년입니다(대법 2003다6774).</span></li>
+          <li><b>금감원 분쟁조정</b><span>조정 신청만으로는 소멸시효가 중단되지 않습니다. 임박하면 내용증명·지급명령을 함께 검토하세요.</span></li>
+        </ul>
+        <p class="info-note">입력한 날짜와 금액은 서버로 전송되지 않고 이 브라우저 안에서만 계산·표시됩니다.</p>
+      </section>
+    </div>
+
+    <section class="card result-card" id="resultCard">
+      <div class="card-title">
+        <span><span class="step-no">3</span> 시효와 대응 결과</span>
+        <span class="sub-lbl" id="typeTag">실손의료비</span>
+      </div>
+
+      <div class="print-only print-head">
+        <b>리턴키 ReturnKey · 보험금 청구 점검 요약</b>
+        <span id="printDate"></span>
+      </div>
+
+      <div class="dday-hero">
+        <div class="dday-top">
+          <span class="dday-label">청구권 소멸시효까지</span>
+          <span class="level-chip" id="levelChip">여유</span>
+        </div>
+        <div class="dday-num mono" id="ddayOut">D-0</div>
+        <div class="dday-sub" id="ddaySub">사고일과 오늘을 비교해 남은 기간을 계산합니다.</div>
+        <div class="timeline" style="margin-top:12px;">
+          <div class="tl-bar"><i id="tlMark" style="left:0%"></i></div>
+          <div class="tl-labels">
+            <span id="tlStart">사고일</span>
+            <span>1년</span>
+            <span>2년</span>
+            <span id="tlEnd">3년 만료</span>
+          </div>
+        </div>
+        <div class="basis-row">
+          <span class="basis-label">법적 근거</span>
+          <span class="basis-badge gold">상법 제662조 (3년)</span>
+          <span class="basis-badge">민법 제766조</span>
+          <span class="basis-badge">대법 2003다6774</span>
+        </div>
+      </div>
+
+      <div class="print-only" id="printSpec"></div>
+
+      <div class="sum-grid">
+        <div class="sm-item">
+          <span>청구 금액</span>
+          <b class="mono" id="sumClaim">—</b>
+        </div>
+        <div class="sm-item">
+          <span>지급받은 금액</span>
+          <b class="mono" id="sumPaid">—</b>
+        </div>
+        <div class="sm-item">
+          <span>다툴 금액</span>
+          <b class="mono is-danger" id="sumGap">—</b>
+        </div>
+      </div>
+
+      <div class="callout callout-warn" id="statusAlert">
+        <strong>삭감·부지급 통보를 받았다면</strong>
+        사유를 서면으로 받아 두세요. 구두 안내는 나중에 증거가 되지 않습니다. 이의제기서에는 약관 조문과 지급 기준을 함께 적어 회신 기한을 정하는 것이 효과적입니다.
+      </div>
+
+      <div class="callout callout-danger" id="expireAlert" style="display:none;">
+        <strong>시효가 지났거나 임박했습니다</strong>
+        <span id="expireText"></span>
+      </div>
+
+      <div class="doc-title">표시한 쟁점의 준비 서류</div>
+      <ul class="doc-list" id="docList"></ul>
+
+      <div class="res-toolbar">
+        <button type="button" class="btn btn-primary" id="copySummary">결과 요약 복사</button>
+        <button type="button" class="btn btn-ghost" id="printBtn">A4 인쇄 / PDF 저장</button>
+      </div>
+    </section>
+  </div>
+
+  <section class="card print-hide" style="margin-top:16px;">
+    <div class="card-title">
+      <span><span class="step-no">4</span> 서면으로 받아내는 7단계</span>
+      <span class="sub-lbl">전화 항의 다음</span>
+    </div>
+    <p style="margin:-4px 0 14px; font-size:12.3px; color:#475569; line-height:1.6;">
+      결과를 바꾸는 것은 항의의 강도가 아니라, 약관 조문을 서면으로 받아 내고 그 요건에 맞는 자료를 붙이는 일입니다.
+    </p>
+    <ol class="step-list">
+      <li><b>보험증권과 약관부터 확보</b>가입 시점의 약관(세대별 실손 특약 포함)을 PDF로 받습니다. 지급 기준과 면책 조항을 조문 단위로 표시해 두세요.</li>
+      <li><b>거절 사유를 서면으로 요구</b>전화로 들은 사유는 남지 않습니다. 담당자에게 판단 근거와 적용 조문을 문서로 달라고 요청하고, 접수번호와 회신일을 기록합니다.</li>
+      <li><b>손해사정서 사본 교부 요청</b>보험사가 어떤 기준으로 얼마를 계산했는지 확인해야 삭감 항목을 반박할 수 있습니다.</li>
+      <li><b>의무기록·진료비 세부내역서로 재확인</b>진단서의 상병명과 약관의 질병분류표가 맞는지, 비급여·자기부담금 계산이 맞는지 직접 대조합니다.</li>
+      <li><b>이의제기서 제출</b>약관 조문, 지급 기준, 첨부 자료를 번호로 정리하고 회신 기한(보통 14일)을 명시합니다.</li>
+      <li><b>금융감독원 금융분쟁조정 신청</b>보험사 회신에 동의할 수 없으면 분쟁조정을 신청합니다. 다만 조정 신청은 시효 중단 효력이 없으니, 시효가 임박했다면 7단계를 함께 준비하세요.</li>
+      <li><b>시효가 임박하면 내용증명·지급명령</b>내용증명으로 청구 의사를 남기고, 금액이 크지 않으면 지급명령(독촉절차)도 선택지입니다. 판단이 어려우면 대한법률구조공단(132) 상담을 이용하세요.</li>
+    </ol>
+  </section>
+
+  <section class="card print-hide" style="margin-top:16px;">
+    <div class="card-title">
+      <span><span class="step-no">5</span> 금융감독원 민원 전 체크포인트</span>
+      <span class="sub-lbl">6개</span>
+    </div>
+    <ul class="checklist" id="finalList" style="list-style:none; margin:0; padding:0; display:grid; gap:0;"></ul>
+  </section>
+
+  <div class="promo-band">
+    <div class="kit-banner">
+      <div class="kit-top">
+        <span class="kit-tag">포스타입 스터디센스 · 12,000P</span>
+        <b>보험금 청구·분쟁 대응 실무 키트 (60쪽)</b>
+      </div>
+      <p>부지급·삭감 사유를 조문으로 받아내는 7단계와 서식 6종(이의제기서·의료자문 의견서·손해사정서 교부요청서·분쟁조정 신청서·의무기록 보완요청서·내용증명), 자기부담금 계산기와 청구시효 D-day 트래커 엑셀 3시트를 담았습니다.</p>
+      <div class="kit-actions">
+        <a class="cta-btn" href="https://www.postype.com/@studysense/post/23859028" target="_blank" rel="noopener">보험금 청구·분쟁 대응 키트 보기 →</a>
+        <a class="kit-note" href="https://returnkey.tistory.com/category/%EB%B3%B4%ED%97%98%C2%B7%EC%86%90%ED%95%B4%EC%82%AC%EC%A0%95" target="_blank" rel="noopener" style="text-decoration:none;">블로그 보험 실무 가이드 →</a>
+      </div>
+    </div>
+
+    <p class="disclaimer">
+      <strong>법적 고지</strong> — 본 도구는 공개된 법령·판례를 정리한 <strong>참고용 체크 도구</strong>입니다. 개별 사건에 대한 손해사정·법률 자문이나 대행이 아니며, 지급 여부와 금액을 보장하지 않습니다. 시효 기산점과 지급 기준은 사건마다 다르므로, 금액이 크거나 시효가 임박했다면 변호사·손해사정사 등 전문가의 검토를 받으세요.
+      <br>입력한 날짜·금액은 <strong>서버로 전송되지 않고 이 브라우저 안에서만</strong> 처리되며, 저장·수집하는 개인정보는 0건입니다.
+    </p>
+  </div>
+
+  <footer class="site-footer">
+    <div class="footer-brand">
+      <span class="brand-mark">RK</span>
+      <b>리턴키 <em>ReturnKey</em></b>
+    </div>
+    <p class="footer-desc">생활 속 법률·보험 문제를 스스로 정리할 수 있도록 돕는 계산·서식 도구 모음입니다. 복잡한 서류와 숫자를 입력 몇 번으로 확인하세요.</p>
+    <div class="footer-tools">
+      <a href="/">교통사고 합의금 계산기</a>
+      <a href="/real-estate.html">전세·임대차 특약 체크기</a>
+      <a href="/notice.html">내용증명 작성기</a>
+      <a href="/severance.html">퇴직금·실업급여 계산기</a>
+      <a href="/insurance.html" class="now" aria-current="page">보험금 청구 시효 체크기</a>
+    </div>
+    <div class="footer-links">
+      <a href="https://returnkey.tistory.com/category/%EB%B3%B4%ED%97%98%C2%B7%EC%86%90%ED%95%B4%EC%82%AC%EC%A0%95" target="_blank" rel="noopener">보험·손해사정 실무 가이드</a>
+      <a href="https://www.postype.com/@studysense/post/23859028" target="_blank" rel="noopener">포스타입 보험금 청구 키트</a>
+    </div>
+    <p class="footer-note">
+      <b>2026.12 현행 법령 기준</b> · 일반 법률 정보 안내이며 법률 자문이 아닙니다.<br>
+      본 페이지의 도구는 공개된 법령·판례를 정리한 참고용 정보로, 개별 사건의 손해사정·법률 상담을 대신하지 않습니다.
+    </p>
+    <p class="footer-copy">© 2026 ReturnKey · 리턴키</p>
+  </footer>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function () {
+  'use strict';
+
+  var $ = function (id) { return document.getElementById(id); };
+  var SYNC_YEARS = 3;
+
+  var state = { status: 'partial', issues: {} };
+
+  var ISSUES = [
+    {
+      id: 'i1',
+      t: '가입 전 병력·직업을 알리지 않았다는 통보를 받았다',
+      h: '고지의무 위반은 안 날부터 1개월, 계약일부터 3년 안에만 해지할 수 있습니다(상법 제651조).',
+      docs: ['보험청약서 사본', '계약 전 진료기록', '주치의 인과관계 소견서']
+    },
+    {
+      id: 'i2',
+      t: '진단서의 병명이 약관의 지급 대상과 다르다고 한다',
+      h: '약관의 질병분류표와 진단서 상병코드를 직접 대조해야 합니다.',
+      docs: ['보험증권·약관(질병분류표)', '상병코드가 적힌 진단서', '검사 결과지·영상 판독문']
+    },
+    {
+      id: 'i3',
+      t: '기존 질병(기왕증)이라며 삭감·부지급했다',
+      h: '기왕증과 이번 사고 사이의 인과관계가 쟁점입니다.',
+      docs: ['최초 진단일이 확인되는 자료', '수술·투약 기록', '건강검진 이력', '인과관계 의학 소견']
+    },
+    {
+      id: 'i4',
+      t: '실손 자기부담금·비급여·한도 계산이 맞지 않는 것 같다',
+      h: '세대별 특약마다 자기부담률과 한도가 다릅니다.',
+      docs: ['진료비 세부내역서', '영수증', '약관의 자기부담률·한도 조항', '보험금 지급내역서']
+    },
+    {
+      id: 'i5',
+      t: '청구 서류가 빠졌거나 기한이 임박했다',
+      h: '서류 누락은 보완으로 해결되지만, 3년 시효는 기다려 주지 않습니다.',
+      docs: ['진단서', '입퇴원확인서', '진료비 세부내역서·영수증', '청구서·신분증 사본']
+    },
+    {
+      id: 'i6',
+      t: '후유장해 장해율이 실제보다 낮게 산정됐다',
+      h: '장해율 산정 기준(맥브라이드·AMC)과 신체감정 결과를 비교합니다.',
+      docs: ['장해진단서(기준 명시)', '영상자료', '신체감정 결과', '노동능력상실률 산정 근거']
+    },
+    {
+      id: 'i7',
+      t: '면책 조항(음주·무면허·고의 등)을 이유로 거절했다',
+      h: '면책 조항의 문언과 사고 경위가 실제로 맞는지 확인해야 합니다.',
+      docs: ['약관 면책 조항 발췌', '사고사실확인원·교통사고보고서', '수사기록 또는 처분 결과']
+    }
+  ];
+
+  var FINAL_CHECKS = [
+    { t: '보험사 이의제기 접수번호와 회신일을 기록했다', h: '전화 통화 일시·담당자 이름도 함께' },
+    { t: '약관의 지급·면책 조문을 발췌해 두었다', h: '가입 시점 약관이 기준입니다' },
+    { t: '진단서·의무기록·세부내역서 사본을 갖췄다', h: '원본은 따로 보관하세요' },
+    { t: '손해사정서 사본을 받았다', h: '삭감 항목과 계산 근거 확인' },
+    { t: '다툴 금액을 숫자로 정리했다', h: '청구액 − 지급액 = 다툴 금액' },
+    { t: '시효 만료일까지 남은 기간을 확인했다', h: '임박하면 내용증명·지급명령 병행' }
+  ];
+
+  function num(v) {
+    var n = Number(String(v == null ? '' : v).replace(/[^0-9.\-]/g, ''));
+    return isFinite(n) ? n : 0;
+  }
+  function won(n) {
+    return Math.round(n).toLocaleString('ko-KR') + '원';
+  }
+  function parseDate(v) {
+    if (!v) return null;
+    var p = String(v).split('-');
+    if (p.length !== 3) return null;
+    var y = Number(p[0]), m = Number(p[1]), d = Number(p[2]);
+    if (!y || m < 1 || m > 12 || d < 1 || d > 31) return null;
+    return Date.UTC(y, m - 1, d);
+  }
+  function addYears(ts, n) {
+    var d = new Date(ts);
+    var y = d.getUTCFullYear() + n, m = d.getUTCMonth(), day = d.getUTCDate();
+    var out = Date.UTC(y, m, day);
+    /* 2월 29일 보정 */
+    var chk = new Date(out);
+    if (chk.getUTCMonth() !== m) out = Date.UTC(y, m + 1, 0);
+    return out;
+  }
+  function daysBetween(a, b) {
+    return Math.round((b - a) / 86400000);
+  }
+  function fmtDate(ts) {
+    var d = new Date(ts);
+    return d.getUTCFullYear() + '. ' + (d.getUTCMonth() + 1) + '. ' + d.getUTCDate() + '.';
+  }
+  function todayUTC() {
+    var d = new Date();
+    return Date.UTC(d.getFullYear(), d.getMonth(), d.getDate());
+  }
+
+  /* ---------------- 쟁점 체크 ---------------- */
+  function renderIssues() {
+    var wrap = $('issueList');
+    wrap.innerHTML = ISSUES.map(function (it, i) {
+      var on = state.issues[it.id] ? ' on' : '';
+      return '<button type="button" class="check-row' + on + '" data-issue="' + it.id + '" aria-pressed="' + (state.issues[it.id] ? 'true' : 'false') + '" style="text-align:left;font-family:inherit;cursor:pointer;display:block;width:100%;">'
+        + '<b>' + (i + 1) + '. ' + it.t + '</b>'
+        + '<div class="hint">' + it.h + '</div>'
+        + '</button>';
+    }).join('');
+    wrap.querySelectorAll('[data-issue]').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var id = btn.getAttribute('data-issue');
+        state.issues[id] = !state.issues[id];
+        btn.classList.toggle('on', !!state.issues[id]);
+        btn.setAttribute('aria-pressed', state.issues[id] ? 'true' : 'false');
+        renderDocs();
+      });
+    });
+  }
+
+  function renderDocs() {
+    var picked = ISSUES.filter(function (it) { return state.issues[it.id]; });
+    $('issueCount').textContent = picked.length + ' / ' + ISSUES.length;
+
+    if (!picked.length) {
+      $('docList').innerHTML = '<li>아직 표시한 쟁점이 없습니다. 위에서 해당하는 항목을 눌러 주세요.</li>';
+    } else {
+      var seen = {};
+      var merged = [];
+      picked.forEach(function (it) {
+        it.docs.forEach(function (d) {
+          if (!seen[d]) { seen[d] = 1; merged.push(d); }
+        });
+      });
+      $('docList').innerHTML = merged.map(function (d) { return '<li>' + d + '</li>'; }).join('');
+    }
+    $('docList').setAttribute('data-count', String(picked.length));
+    updatePrintSpec();
+  }
+
+  function renderFinal() {
+    $('finalList').innerHTML = FINAL_CHECKS.map(function (c) {
+      return '<li style="display:flex;gap:10px;padding:11px 2px;border-bottom:1px solid #F1F5F9;">'
+        + '<span style="flex:0 0 20px;height:20px;border-radius:6px;background:#ECFDF5;border:1px solid #A7F3D0;color:#047857;font-size:11px;font-weight:900;display:flex;align-items:center;justify-content:center;">✓</span>'
+        + '<span><b style="display:block;font-size:12.6px;">' + c.t + '</b>'
+        + '<span style="font-size:11.3px;color:#64748B;">' + c.h + '</span></span>'
+        + '</li>';
+    }).join('');
+  }
+
+  /* ---------------- 계산 ---------------- */
+  var TYPE_LABEL = {
+    loss: '실손의료비', diagnosis: '진단비', disability: '후유장해', death: '상해·사망', auto: '자동차 대인배상'
+  };
+
+  function calc() {
+    var ev = parseDate($('eventDate').value);
+    var type = $('insType').value;
+    var claim = Math.max(0, num($('claimAmt').value));
+    var paid = Math.max(0, num($('paidAmt').value));
+    var gap = Math.max(0, claim - paid);
+
+    $('typeTag').textContent = TYPE_LABEL[type] || '보험금';
+
+    if (!ev) {
+      $('ddayOut').textContent = 'D-?';
+      $('ddaySub').textContent = '사고일 또는 진단일을 입력하세요.';
+      $('sumClaim').textContent = won(claim);
+      $('sumPaid').textContent = won(paid);
+      $('sumGap').textContent = won(gap);
+      updatePrintSpec();
+      return;
+    }
+
+    var expire = addYears(ev, SYNC_YEARS);
+    var today = todayUTC();
+    var remain = daysBetween(today, expire);
+    var span = Math.max(1, daysBetween(ev, expire));
+    var pct = Math.min(100, Math.max(0, (today - ev) / span * 100));
+
+    var tone, label;
+    if (remain < 0) { tone = 'danger'; label = '시효 도과'; }
+    else if (remain <= 30) { tone = 'danger'; label = '임박'; }
+    else if (remain <= 180) { tone = 'warn'; label = '주의'; }
+    else { tone = 'ok'; label = '여유'; }
+
+    var numEl = $('ddayOut');
+    numEl.textContent = remain >= 0 ? 'D-' + remain.toLocaleString('ko-KR') : 'D+' + Math.abs(remain).toLocaleString('ko-KR');
+    numEl.setAttribute('data-tone', tone);
+    var chip = $('levelChip');
+    chip.textContent = label;
+    chip.className = 'level-chip' + (tone === 'warn' ? ' warn' : (tone === 'danger' ? ' danger' : ''));
+
+    $('tlMark').style.left = pct + '%';
+    $('tlMark').className = tone === 'danger' ? 'danger' : (tone === 'warn' ? 'warn' : 'ok');
+    $('tlStart').textContent = fmtDate(ev);
+    $('tlEnd').textContent = fmtDate(expire) + ' 만료';
+
+    var gasan = type === 'auto'
+      ? '자동차 대인배상의 제3자 직접청구권은 손해 및 가해자를 안 날부터 3년입니다(대법 2003다6774). 사고일이 아니라 그 무렵부터 세는 것이 유리할 수 있습니다.'
+      : '시효는 원칙적으로 보험사고가 발생한 때부터 진행합니다(대법 96다19666). 후유장해는 장해가 확정된 때부터로 다투는 경우가 있어, 보수적으로는 사고일부터 세는 편이 안전합니다.';
+
+    $('ddaySub').textContent = remain >= 0
+      ? '만료일 ' + fmtDate(expire) + ' · ' + gasan
+      : fmtDate(expire) + '에 시효가 만료되었습니다. 기산점을 다툴 여지가 있으니 서둘러 전문가 검토를 받으세요.';
+
+    $('sumClaim').textContent = won(claim);
+    $('sumPaid').textContent = won(paid);
+    $('sumGap').textContent = won(gap);
+
+    $('expireAlert').style.display = (remain <= 30) ? 'block' : 'none';
+    $('expireText').textContent = remain < 0
+      ? '시효가 이미 완료되었습니다. 다만 기산점(사고일·장해 확정일·손해를 안 날)에 대한 판례가 사안별로 달라, 포기하기 전에 상담을 받아 보세요.'
+      : (remain <= 30
+        ? '남은 기간이 ' + remain + '일뿐입니다. 내용증명·지급명령은 시효 중단 효과가 있으니, 분쟁조정만 기다리지 말고 함께 준비하세요.'
+        : '');
+
+    $('statusAlert').style.display = state.status === 'before' ? 'none' : 'block';
+
+    updatePrintSpec();
+  }
+
+  function updatePrintSpec() {
+    var ev = parseDate($('eventDate').value);
+    var expire = ev ? addYears(ev, SYNC_YEARS) : null;
+    var picked = ISSUES.filter(function (it) { return state.issues[it.id]; }).length;
+    var rows = [
+      ['보험 종류', TYPE_LABEL[$('insType').value] || '—'],
+      ['사고·진단일', ev ? fmtDate(ev) : '—'],
+      ['시효 만료일', expire ? fmtDate(expire) : '—'],
+      ['남은 기간', $('ddayOut').textContent],
+      ['다툴 금액', $('sumGap').textContent],
+      ['표시한 쟁점', picked + '개']
+    ];
+    $('printSpec').innerHTML = '<div class="print-spec">' + rows.map(function (r) {
+      return '<div><b>' + r[0] + '</b><span>' + r[1] + '</span></div>';
+    }).join('') + '</div>';
+  }
+
+  /* ---------------- 이벤트 ---------------- */
+  ['eventDate', 'insType', 'claimAmt', 'paidAmt'].forEach(function (id) {
+    $(id).addEventListener('input', calc);
+    $(id).addEventListener('change', calc);
+  });
+
+  document.querySelectorAll('[data-status]').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      state.status = btn.getAttribute('data-status');
+      document.querySelectorAll('[data-status]').forEach(function (b) {
+        var on = b === btn;
+        b.classList.toggle('active', on);
+        b.setAttribute('aria-pressed', on ? 'true' : 'false');
+      });
+      if (state.status === 'denied') {
+        $('paidAmt').value = '0';
+      }
+      calc();
+    });
+  });
+
+  var EXAMPLES = {
+    car: { type: 'auto', date: '2024-09-18', status: 'partial', claim: 12000000, paid: 3500000, issues: ['i3', 'i6'] },
+    loss: { type: 'loss', date: '2026-08-05', status: 'denied', claim: 1800000, paid: 0, issues: ['i4', 'i5'] }
+  };
+
+  document.querySelectorAll('[data-example]').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var ex = EXAMPLES[btn.getAttribute('data-example')];
+      if (!ex) return;
+      $('insType').value = ex.type;
+      $('eventDate').value = ex.date;
+      $('claimAmt').value = ex.claim;
+      $('paidAmt').value = ex.paid;
+      state.status = ex.status;
+      state.issues = {};
+      ex.issues.forEach(function (id) { state.issues[id] = true; });
+      document.querySelectorAll('[data-status]').forEach(function (b) {
+        b.classList.toggle('active', b.getAttribute('data-status') === ex.status);
+      });
+      renderIssues();
+      renderDocs();
+      calc();
+      toast('예시 값으로 점검했습니다');
+      if (window.innerWidth < 900) {
+        $('resultCard').scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    });
+  });
+
+  /* ---------------- 토스트 · 복사 · 인쇄 ---------------- */
+  var toastTimer = null;
+  function toast(msg) {
+    var el = $('toast');
+    if (!el) return;
+    el.textContent = msg;
+    el.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { el.classList.remove('show'); }, 2600);
+  }
+
+  function buildSummary() {
+    var picked = ISSUES.filter(function (it) { return state.issues[it.id]; });
+    var docs = [];
+    picked.forEach(function (it) { it.docs.forEach(function (d) { if (docs.indexOf(d) < 0) docs.push(d); }); });
+    return [
+      '[리턴키] 보험금 청구 점검 요약',
+      '· 보험 ' + (TYPE_LABEL[$('insType').value] || '—') + ' · 사고·진단일 ' + $('tlStart').textContent,
+      '· 시효 만료일 ' + $('tlEnd').textContent + ' · 남은 기간 ' + $('ddayOut').textContent,
+      '· 청구액 ' + $('sumClaim').textContent + ' · 지급액 ' + $('sumPaid').textContent + ' · 다툴 금액 ' + $('sumGap').textContent,
+      '',
+      '· 표시한 쟁점 ' + picked.length + '개',
+      picked.map(function (it) { return '  - ' + it.t; }).join('\n'),
+      '',
+      '· 준비 서류: ' + (docs.length ? docs.join(', ') : '없음'),
+      '',
+      '※ 상법 제662조 3년 시효 기준 참고용 점검입니다. 손해사정·법률 자문이 아닙니다.',
+      '출처: https://returnkey-rab.github.io/insurance.html'
+    ].join('\n');
+  }
+
+  function copyToClipboard(text) {
+    return new Promise(function (resolve) {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(function () { resolve(true); }, function () { resolve(fallbackCopy(text)); });
+        return;
+      }
+      resolve(fallbackCopy(text));
+    });
+  }
+  function fallbackCopy(text) {
+    var ta = document.createElement('textarea');
+    ta.value = text;
+    ta.setAttribute('readonly', '');
+    ta.style.position = 'fixed';
+    ta.style.top = '-1000px';
+    ta.style.opacity = '0';
+    document.body.appendChild(ta);
+    ta.select();
+    var ok = false;
+    try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
+    document.body.removeChild(ta);
+    return ok;
+  }
+
+  $('copySummary').addEventListener('click', function () {
+    copyToClipboard(buildSummary()).then(function (ok) {
+      toast(ok ? '결과 요약을 복사했습니다' : '복사가 차단되었습니다 · 인쇄를 이용하세요');
+    });
+  });
+  $('printBtn').addEventListener('click', function () { window.print(); });
+
+  /* ---------------- 초기화 ---------------- */
+  renderIssues();
+  renderFinal();
+  renderDocs();
+  calc();
+
+  var d = new Date();
+  $('printDate').textContent = d.getFullYear() + '. ' + (d.getMonth() + 1) + '. ' + d.getDate() + '. 기준 출력';
+})();
+</script>
+</body>
+</html>
