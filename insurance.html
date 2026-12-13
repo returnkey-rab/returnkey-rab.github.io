@@ -618,7 +618,8 @@
     var today = todayUTC();
     var remain = daysBetween(today, expire);
     var span = Math.max(1, daysBetween(ev, expire));
-    var pct = Math.min(100, Math.max(0, (today - ev) / span * 100));
+    var elapsed = Math.max(0, daysBetween(ev, today));
+    var pct = Math.min(100, Math.max(0, elapsed / span * 100));
 
     var tone, label;
     if (remain < 0) { tone = 'danger'; label = '시효 도과'; }
@@ -634,7 +635,6 @@
     chip.className = 'level-chip' + (tone === 'warn' ? ' warn' : (tone === 'danger' ? ' danger' : ''));
 
     $('tlMark').style.left = pct.toFixed(2) + '%';
-    $('tlMark').setAttribute('data-dbg', [ev, expire, today, span, pct].join('|'));
     $('tlMark').className = tone === 'danger' ? 'danger' : (tone === 'warn' ? 'warn' : 'ok');
     $('tlStart').textContent = fmtDate(ev);
     $('tlEnd').textContent = fmtDate(expire) + ' 만료';
