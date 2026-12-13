@@ -633,7 +633,8 @@
     chip.textContent = label;
     chip.className = 'level-chip' + (tone === 'warn' ? ' warn' : (tone === 'danger' ? ' danger' : ''));
 
-    $('tlMark').style.left = pct + '%';
+    $('tlMark').style.left = pct.toFixed(2) + '%';
+    $('tlMark').setAttribute('data-dbg', [ev, expire, today, span, pct].join('|'));
     $('tlMark').className = tone === 'danger' ? 'danger' : (tone === 'warn' ? 'warn' : 'ok');
     $('tlStart').textContent = fmtDate(ev);
     $('tlEnd').textContent = fmtDate(expire) + ' 만료';
@@ -717,7 +718,9 @@
       state.issues = {};
       ex.issues.forEach(function (id) { state.issues[id] = true; });
       document.querySelectorAll('[data-status]').forEach(function (b) {
-        b.classList.toggle('active', b.getAttribute('data-status') === ex.status);
+        var on = b.getAttribute('data-status') === ex.status;
+        b.classList.toggle('active', on);
+        b.setAttribute('aria-pressed', on ? 'true' : 'false');
       });
       renderIssues();
       renderDocs();

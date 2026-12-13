@@ -352,7 +352,7 @@
           <li><b>퇴직금</b><span>계속근로 1년 이상·주 15시간 이상이면, 평균임금 30일분 × 재직일수/365 (근로자퇴직급여 보장법 제8조).</span></li>
           <li><b>평균임금</b><span>퇴직 전 3개월 임금총액을 그 기간 총일수(89~92일)로 나눈 금액. 이 도구는 92일로 계산합니다.</span></li>
           <li><b>해고예고수당</b><span>30일 전 예고 없이 해고하면 통상임금 30일분 이상 (근로기준법 제26조). 계속근로 3개월 미만은 제외.</span></li>
-          <li><b>실업금여</b><span>2026년 이직자 기준 1일 상한 68,100원(기초일액 113,500원×60%), 하한 66,048원(최저임금 10,320원×8시간×80%).</span></li>
+          <li><b>실업급여</b><span>2026년 이직자 기준 1일 상한 68,100원(기초일액 113,500원×60%), 하한 66,048원(최저임금 10,320원×8시간×80%).</span></li>
         </ul>
         <p class="info-note">입력값은 서버로 전송되지 않고 이 브라우저 안에서만 계산·표시됩니다.</p>
       </section>
@@ -820,13 +820,19 @@
       state.notice = 'no';
       state.base = 'ok';
       document.querySelectorAll('[data-reason]').forEach(function (b) {
-        b.classList.toggle('active', b.getAttribute('data-reason') === ex.reason);
+        var on = b.getAttribute('data-reason') === ex.reason;
+        b.classList.toggle('active', on);
+        b.setAttribute('aria-pressed', on ? 'true' : 'false');
       });
       document.querySelectorAll('[data-notice]').forEach(function (b) {
-        b.classList.toggle('active', b.getAttribute('data-notice') === 'no');
+        var on = b.getAttribute('data-notice') === 'no';
+        b.classList.toggle('active', on);
+        b.setAttribute('aria-pressed', on ? 'true' : 'false');
       });
       document.querySelectorAll('[data-base]').forEach(function (b) {
-        b.classList.toggle('active', b.getAttribute('data-base') === 'ok');
+        var on = b.getAttribute('data-base') === 'ok';
+        b.classList.toggle('active', on);
+        b.setAttribute('aria-pressed', on ? 'true' : 'false');
       });
       $('noticeField').style.display = ex.reason === 'dismissal' ? 'block' : 'none';
       calc();
