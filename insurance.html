@@ -610,7 +610,15 @@
 
     if (!ev) {
       $('ddayOut').textContent = 'D-?';
-      $('ddaySub').textContent = '사고일 또는 진단일을 입력하세요.';
+      $('ddayOut').setAttribute('data-tone', 'warn');
+      $('levelChip').textContent = '날짜 확인';
+      $('levelChip').className = 'level-chip warn';
+      $('ddaySub').textContent = '사고일 또는 진단일을 올바른 날짜로 입력하세요.';
+      $('tlMark').style.left = '0%';
+      $('tlMark').className = '';
+      $('tlStart').textContent = '사고일';
+      $('tlEnd').textContent = '3년 만료';
+      $('expireAlert').style.display = 'none';
       $('sumClaim').textContent = won(claim);
       $('sumPaid').textContent = won(paid);
       $('sumGap').textContent = won(gap);
