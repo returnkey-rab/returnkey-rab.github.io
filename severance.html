@@ -559,8 +559,12 @@
     var p = String(v).split('-');
     if (p.length !== 3) return null;
     var y = Number(p[0]), m = Number(p[1]), d = Number(p[2]);
-    if (!y || m < 1 || m > 12 || d < 1 || d > 31) return null;
-    return Date.UTC(y, m - 1, d);
+    if (!y || y < 1900 || y > 2100) return null;
+    if (!m || m < 1 || m > 12 || !d || d < 1 || d > 31) return null;
+    var ts = Date.UTC(y, m - 1, d);
+    var chk = new Date(ts);
+    if (chk.getUTCFullYear() !== y || chk.getUTCMonth() !== m - 1 || chk.getUTCDate() !== d) return null;
+    return ts;
   }
   function daysBetween(a, b) {
     return Math.round((b - a) / 86400000);

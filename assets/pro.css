@@ -1546,3 +1546,6 @@ table.receipt td.fault-amt.has-fault { color: var(--red); font-weight: 900; }
 @media (max-width: 380px) {
   .navtabs a { font-size: 10.5px; padding: 6px 7px; }
 }
+
+/* 산출 내역 금액이 좁은 화면에서 두 줄로 쪼개지지 않도록 */
+table.receipt td:last-child { white-space: nowrap; }
