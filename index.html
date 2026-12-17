@@ -3,1067 +3,677 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<title>교통사고 예상 합의금 자동 계산기 | 리턴키 ReturnKey</title>
-<meta name="description" content="2026년 개정 자동차보험 표준약관 기준. 상해등급·과실비율·입원·통원일수·소득 조건만 넣으면 부상 위자료, 휴업손해, 통원교통비와 과실상계 후 예상 합의금을 바로 계산합니다.">
+<title>리턴키 ReturnKey · 생활법률·보험 무료 도구와 실무·학습 자료</title>
+<meta name="description" content="교통사고 예상 합의금 계산기, 부동산 계약 특약 생성기, 내용증명 작성기, 퇴직금·실업급여 계산기, 보험금 소멸시효 체크기, 2027 쇼핑 빅세일 캘린더를 무료로 씁니다. 크몽과 포스타입에는 법률·보험 실무 키트와 한능검·중·고등 내신 자료를 정리해 두었습니다.">
 <meta name="author" content="리턴키 ReturnKey">
 <meta name="google-site-verification" content="pl47LonXbltU9lDH3T9-WNnmF0QXgfFYGVqvsCPk_ys">
 <meta name="robots" content="index, follow">
 <link rel="canonical" href="https://returnkey-rab.github.io/">
-<meta name="theme-color" content="#0F172A">
+<meta name="theme-color" content="#111111">
 
 <!-- Open Graph -->
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="리턴키 ReturnKey">
 <meta property="og:locale" content="ko_KR">
-<meta property="og:title" content="교통사고 예상 합의금 자동 계산기 | 리턴키">
-<meta property="og:description" content="상해등급·과실비율·입원일수만 넣으면 2026년 표준약관 기준 예상 합의금이 바로 나옵니다. 합의 전에 확인할 점검 항목까지 함께.">
+<meta property="og:title" content="리턴키 ReturnKey · 무료 도구부터 실무·학습 자료까지">
+<meta property="og:description" content="생활법률·보험·수험 자료를 도구와 PDF 키트로 정리했습니다. 무료 웹도구 6종, 크몽·포스타입의 실무 키트와 스터디센스 학습 자료를 한곳에.">
 <meta property="og:url" content="https://returnkey-rab.github.io/">
-<meta property="og:image" content="https://returnkey-rab.github.io/og-image.png">
+<meta property="og:image" content="https://returnkey-rab.github.io/og-home.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="리턴키 교통사고 예상 합의금 자동 계산기">
+<meta property="og:image:alt" content="리턴키 ReturnKey · 생활법률·보험·수험 자료">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="교통사고 예상 합의금 자동 계산기 | 리턴키">
-<meta name="twitter:description" content="2026년 개정 자동차보험 표준약관 기준 예상 합의금을 30초 안에 계산합니다.">
-<meta name="twitter:image" content="https://returnkey-rab.github.io/og-image.png">
+<meta name="twitter:title" content="리턴키 ReturnKey · 무료 도구부터 실무·학습 자료까지">
+<meta name="twitter:description" content="무료 웹도구 6종과 법률·보험 실무 키트, 한능검·중·고등 내신 자료를 한곳에 정리했습니다.">
+<meta name="twitter:image" content="https://returnkey-rab.github.io/og-home.png">
 
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230F172A'/%3E%3Cpath d='M14 46V18h7c6 0 10 3.4 10 9 0 4-2.2 7-5.9 8.2L32 46h-8l-5-9.4V46h-5zm5-14h2.2c3 0 4.8-1.5 4.8-4.2s-1.8-4.2-4.8-4.2H19V32z' fill='%235EEAD4'/%3E%3Cpath d='M37 46V18h5v11l9-11h6.4L46.6 30.2 57.8 46h-6.6l-7.8-11.2-1.4 1.7V46h-5z' fill='%23FFFFFF'/%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23059669'/%3E%3Cpath d='M14 46V18h7c6 0 10 3.4 10 9 0 4-2.2 7-5.9 8.2L32 46h-8l-5-9.4V46h-5zm5-14h2.2c3 0 4.8-1.5 4.8-4.2s-1.8-4.2-4.8-4.2H19V32z' fill='%23FFFFFF'/%3E%3Cpath d='M37 46V18h5v11l9-11h6.4L46.6 30.2 57.8 46h-6.6l-7.8-11.2-1.4 1.7V46h-5z' fill='%23ECFDF5'/%3E%3C/svg%3E">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "WebApplication",
-  "name": "교통사고 예상 합의금 자동 계산기",
+  "@type": "WebSite",
+  "name": "리턴키 ReturnKey",
   "url": "https://returnkey-rab.github.io/",
-  "applicationCategory": "FinanceApplication",
-  "operatingSystem": "All",
   "inLanguage": "ko",
-  "description": "2026년 개정 자동차보험 표준약관 별표 1 지급기준을 바탕으로 상해등급·과실비율·입원·통원일수·소득 조건에 따른 예상 합의금을 계산하는 참고용 도구입니다.",
-  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "KRW" },
-  "publisher": { "@type": "Organization", "name": "리턴키 ReturnKey", "url": "https://returnkey.tistory.com/" }
+  "description": "생활법률·보험·수험 자료를 무료 웹도구와 실무·학습 PDF 키트로 정리한 리턴키 홈페이지입니다.",
+  "publisher": { "@type": "Organization", "name": "리턴키 ReturnKey", "url": "https://returnkey.tistory.com/" },
+  "hasPart": [
+    { "@type": "WebApplication", "name": "교통사고 예상 합의금 진단기", "url": "https://returnkey-rab.github.io/accident.html", "applicationCategory": "FinanceApplication", "operatingSystem": "All", "offers": { "@type": "Offer", "price": "0", "priceCurrency": "KRW" } },
+    { "@type": "WebApplication", "name": "부동산 계약 위험·특약 자동 생성기", "url": "https://returnkey-rab.github.io/real-estate.html", "applicationCategory": "BusinessApplication", "operatingSystem": "All", "offers": { "@type": "Offer", "price": "0", "priceCurrency": "KRW" } },
+    { "@type": "WebApplication", "name": "내용증명 자동 작성기", "url": "https://returnkey-rab.github.io/notice.html", "applicationCategory": "BusinessApplication", "operatingSystem": "All", "offers": { "@type": "Offer", "price": "0", "priceCurrency": "KRW" } },
+    { "@type": "WebApplication", "name": "퇴직금·해고예고수당·실업급여 자동 계산기", "url": "https://returnkey-rab.github.io/severance.html", "applicationCategory": "FinanceApplication", "operatingSystem": "All", "offers": { "@type": "Offer", "price": "0", "priceCurrency": "KRW" } },
+    { "@type": "WebApplication", "name": "보험금 청구 소멸시효·부지급 대응 체크기", "url": "https://returnkey-rab.github.io/insurance.html", "applicationCategory": "FinanceApplication", "operatingSystem": "All", "offers": { "@type": "Offer", "price": "0", "priceCurrency": "KRW" } },
+    { "@type": "WebPage", "name": "2027 연간 쇼핑 빅세일 캘린더", "url": "https://returnkey-rab.github.io/sale-calendar.html" }
+  ]
 }
 </script>
 
 <style>
   :root {
-    --bg: #F4F6F9;
-    --surface: #FFFFFF;
-    --surface-2: #F8FAFC;
-    --border: #E2E8F0;
-    --text: #0F172A;
-    --text-muted: #64748B;
-    --navy: #1E293B;
-    --accent: #0F766E;
-    --accent-soft: #CCFBF1;
-    --warn: #B45309;
-    --warn-bg: #FEF3C7;
-    --danger: #B91C1C;
-    --danger-bg: #FEE2E2;
-    --radius: 16px;
-    --shadow: 0 4px 20px rgba(15, 23, 42, 0.06);
+    --paper: #FFFFFF;
+    --paper-2: #F7F6F2;
+    --paper-3: #EFEDE6;
+    --ink: #111111;
+    --ink-2: #34322E;
+    --muted: #6E6B64;
+    --faint: #A3A099;
+    --line: #E3E1DA;
+    --line-dark: #2A2926;
+    --accent: #FF5722;
+    --accent-deep: #E64A19;
+    --accent-soft: #FFF1EB;
+    --max: 1080px;
+    --disp: 'Gowun Batang', 'Nanum Myeongjo', 'Noto Serif KR', 'Batang', serif;
+    --body: 'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif;
   }
   * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
-  html, body {
-    margin: 0; padding: 0;
-    background: var(--bg); color: var(--text);
-    font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Malgun Gothic', 'Apple SD Gothic Neo', sans-serif;
-    line-height: 1.5;
-    -webkit-text-size-adjust: 100%;
+  html { scroll-behavior: smooth; scroll-padding-top: 78px; -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0; background: var(--paper); color: var(--ink);
+    font-family: var(--body); font-size: 15px; line-height: 1.62; letter-spacing: -0.01em;
+    word-break: keep-all; overflow-wrap: break-word;
   }
-  a { color: var(--accent); }
+  a { color: inherit; }
+  a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 2px; }
+  .skip { position: absolute; left: -9999px; top: 0; background: var(--ink); color: #fff; padding: 10px 16px; z-index: 99; font-size: 13px; }
+  .skip:focus { left: 12px; top: 12px; }
 
-  /* ---------- 브랜드 상단바 ---------- */
-  .topbar {
-    background: var(--surface);
-    border-bottom: 1px solid var(--border);
-  }
-  .topbar-inner {
-    max-width: 960px;
-    margin: 0 auto;
-    padding: 12px 16px;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 12px;
-  }
-  .brand {
-    display: inline-flex;
-    align-items: center;
-    gap: 10px;
-    text-decoration: none;
-    color: var(--text);
-  }
+  /* ---------- 상단바 ---------- */
+  .top { position: sticky; top: 0; z-index: 50; background: rgba(255,255,255,.94); backdrop-filter: saturate(1.1) blur(10px); border-bottom: 1px solid var(--line); }
+  .top-in { max-width: var(--max); margin: 0 auto; padding: 11px 22px; display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+  .brand { display: inline-flex; align-items: center; gap: 10px; text-decoration: none; }
   .brand-mark {
-    width: 34px; height: 34px;
-    flex: 0 0 34px;
-    border-radius: 10px;
-    background: linear-gradient(135deg, #0F172A 0%, #1E3A5F 100%);
-    color: #5EEAD4;
-    font-weight: 900;
-    font-size: 13px;
-    letter-spacing: -0.03em;
-    display: flex;
-    align-items: center;
-    justify-content: center;
+    width: 34px; height: 34px; flex: 0 0 34px; border-radius: 10px;
+    background: linear-gradient(148deg, #10B981 0%, #059669 48%, #047857 100%);
+    color: #fff; font-weight: 900; font-size: 12px; letter-spacing: -.02em;
+    display: flex; align-items: center; justify-content: center;
   }
-  .brand-name {
-    display: flex;
-    flex-direction: column;
-    line-height: 1.15;
-  }
-  .brand-name b {
-    font-size: 15px;
-    font-weight: 800;
-    letter-spacing: -0.02em;
-  }
-  .brand-name span {
-    font-size: 10.5px;
-    font-weight: 600;
-    letter-spacing: 0.14em;
-    text-transform: uppercase;
-    color: var(--text-muted);
-  }
-  .topnav {
-    display: flex;
-    align-items: center;
-    gap: 16px;
-  }
-  .topnav a {
-    font-size: 12.5px;
-    font-weight: 600;
-    color: var(--text-muted);
-    text-decoration: none;
-    white-space: nowrap;
-  }
-  .topnav a:hover, .topnav a:focus { color: var(--accent); }
-  .topnav a.active { color: var(--accent); font-weight: 800; }
-  .topnav a.nav-cta {
-    color: var(--accent);
-    border: 1px solid var(--accent);
-    border-radius: 999px;
-    padding: 5px 11px;
-  }
+  .brand b { font-size: 16px; font-weight: 800; letter-spacing: -.02em; }
+  .brand i { font-style: normal; font-size: 10px; font-weight: 700; letter-spacing: .14em; color: var(--muted); text-transform: uppercase; margin-left: 6px; }
+  .top-nav { display: flex; align-items: center; gap: 22px; }
+  .top-nav a { font-size: 13px; font-weight: 700; text-decoration: none; color: var(--ink-2); padding: 6px 0; border-bottom: 2px solid transparent; white-space: nowrap; }
+  .top-nav a:hover { border-bottom-color: var(--accent); color: var(--ink); }
+  .top-nav a.top-blog { color: var(--muted); font-weight: 600; }
 
-  .wrap {
-    max-width: 960px;
-    margin: 0 auto;
-    padding: 16px 16px calc(32px + env(safe-area-inset-bottom));
+  /* ---------- 히어로 ---------- */
+  .hero { max-width: var(--max); margin: 0 auto; padding: 56px 22px 46px; display: grid; grid-template-columns: 1.35fr .95fr; gap: 44px; align-items: end; }
+  .kicker { margin: 0 0 18px; font-size: 11.5px; font-weight: 800; letter-spacing: .18em; color: var(--muted); text-transform: uppercase; }
+  .kicker span { color: var(--accent); }
+  .hero h1 { font-family: var(--disp); font-weight: 700; font-size: clamp(30px, 4.4vw, 52px); line-height: 1.24; letter-spacing: -.035em; margin: 0 0 20px; color: var(--ink); }
+  .hero h1 em { font-style: normal; color: var(--accent); }
+  .lede { margin: 0; max-width: 560px; font-size: 15.5px; line-height: 1.75; color: var(--ink-2); }
+  .hero-index { border-top: 2px solid var(--ink); display: grid; }
+  .hero-index a { display: grid; grid-template-columns: auto 1fr auto; gap: 14px; align-items: center; padding: 15px 2px; border-bottom: 1px solid var(--line); text-decoration: none; transition: background .15s ease, padding .15s ease; }
+  .hero-index a:hover { background: var(--paper-2); padding-left: 10px; padding-right: 10px; }
+  .hero-index .idx { font-family: var(--disp); font-size: 22px; font-weight: 700; color: var(--faint); line-height: 1; }
+  .hero-index a:hover .idx { color: var(--accent); }
+  .hero-index b { display: block; font-family: var(--disp); font-size: 19px; letter-spacing: -.02em; line-height: 1.3; }
+  .hero-index small { display: block; font-size: 12px; color: var(--muted); margin-top: 3px; line-height: 1.45; }
+  .hero-index .arr { font-size: 18px; line-height: 1; color: var(--ink); }
+
+  /* ---------- 섹션 공통 ---------- */
+  .sec { max-width: var(--max); margin: 0 auto; padding: 62px 22px 66px; }
+  .band { background: var(--paper-2); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); padding: 62px 0 66px; }
+  .band-in { max-width: var(--max); margin: 0 auto; padding: 0 22px; }
+  .sec-head { border-top: 2px solid var(--ink); padding-top: 18px; margin-bottom: 28px; }
+  .sec-meta { margin: 0 0 8px; font-size: 11.5px; font-weight: 800; letter-spacing: .14em; color: var(--muted); }
+  .sec-head h2 { font-family: var(--disp); font-size: clamp(25px, 3.2vw, 35px); line-height: 1.25; letter-spacing: -.03em; margin: 0 0 8px; }
+  .sec-head h2 small { font-family: var(--body); font-size: 12.5px; font-weight: 700; color: var(--muted); letter-spacing: 0; margin-left: 10px; white-space: nowrap; }
+  .sec-desc { margin: 0; max-width: 700px; font-size: 14.5px; line-height: 1.72; color: var(--ink-2); }
+  .sec-note { margin: 18px 0 0; font-size: 12px; line-height: 1.6; color: var(--muted); }
+
+  /* ---------- 무료 도구 ---------- */
+  .tool-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+  .tool {
+    display: flex; flex-direction: column; min-height: 210px;
+    padding: 22px 22px 17px; background: var(--paper);
+    border: 1px solid var(--line); border-radius: 4px; text-decoration: none;
+    transition: border-color .15s ease, transform .15s ease, box-shadow .15s ease;
   }
-  header.hero {
-    background: linear-gradient(135deg, #0F172A 0%, #1E3A5F 100%);
-    color: #FFFFFF;
-    border-radius: var(--radius);
-    padding: 20px 20px 18px;
-    margin-bottom: 16px;
-    box-shadow: var(--shadow);
+  .tool:hover { border-color: var(--ink); transform: translateY(-2px); box-shadow: 0 16px 30px -24px rgba(17,17,17,.5); }
+  .tool-top { display: flex; align-items: center; gap: 8px; margin-bottom: 13px; }
+  .tool-num { font-family: var(--disp); font-size: 14px; font-weight: 700; color: var(--faint); }
+  .tool-tag { font-size: 10.5px; font-weight: 800; letter-spacing: .06em; color: var(--ink); background: var(--paper-3); padding: 3px 8px; border-radius: 3px; }
+  .tool h3 { font-family: var(--disp); font-size: 21px; line-height: 1.35; letter-spacing: -.02em; margin: 0 0 8px; }
+  .tool p { margin: 0 0 18px; font-size: 13.5px; line-height: 1.68; color: var(--muted); }
+  .tool-foot { margin-top: auto; padding-top: 12px; border-top: 1px solid var(--line); display: flex; align-items: center; justify-content: space-between; gap: 10px; font-size: 11.5px; font-weight: 600; color: var(--muted); }
+  .tool-foot .go { color: var(--ink); font-weight: 800; white-space: nowrap; }
+  .tool:hover .go { color: var(--accent); }
+
+  .cal {
+    display: grid; grid-template-columns: 1fr auto; gap: 22px; align-items: center;
+    margin-top: 14px; padding: 26px 26px 26px 24px; background: var(--paper);
+    border: 1px solid var(--ink); border-left: 8px solid var(--accent); border-radius: 0;
+    text-decoration: none; transition: background .15s ease;
   }
-  .badge {
-    display: inline-block;
-    font-size: 11px;
-    font-weight: 700;
-    letter-spacing: 0.02em;
-    padding: 4px 10px;
-    border-radius: 999px;
-    background: rgba(45, 212, 191, 0.2);
-    color: #5EEAD4;
-    margin-bottom: 10px;
-  }
-  header.hero h1 {
-    margin: 0 0 6px;
-    font-size: 20px;
-    font-weight: 800;
-    letter-spacing: -0.02em;
-  }
-  header.hero p {
-    margin: 0;
-    font-size: 13px;
-    color: #CBD5E1;
-  }
-  .grid {
-    display: grid;
-    grid-template-columns: 1fr;
-    gap: 16px;
-  }
-  @media (min-width: 760px) {
-    .grid { grid-template-columns: 1.05fr 0.95fr; align-items: start; }
-  }
-  .card {
-    background: var(--surface);
-    border: 1px solid var(--border);
-    border-radius: var(--radius);
-    padding: 18px;
-    box-shadow: var(--shadow);
-  }
-  .card-title {
-    font-size: 15px;
-    font-weight: 700;
-    margin: 0 0 14px;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 8px;
-  }
-  .field { margin-bottom: 16px; }
-  .field:last-child { margin-bottom: 0; }
-  label.lbl {
-    display: block;
-    font-size: 13px;
-    font-weight: 600;
-    margin-bottom: 6px;
-    color: var(--text);
-  }
-  .sub-lbl {
-    font-size: 12px;
-    color: var(--text-muted);
-    font-weight: 400;
-  }
-  select, input[type="number"] {
-    width: 100%;
-    padding: 11px 12px;
-    border-radius: 10px;
-    border: 1px solid var(--border);
-    background: var(--surface-2);
-    color: var(--text);
-    font-size: 14px;
-    font-family: inherit;
-    outline: none;
-  }
-  select:focus, input[type="number"]:focus {
-    border-color: var(--accent);
-  }
-  .seg {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 6px;
-  }
-  .seg-2 { grid-template-columns: repeat(2, 1fr); }
-  .seg-4 { grid-template-columns: repeat(4, 1fr); }
-  .seg button {
-    padding: 9px 6px;
-    border-radius: 10px;
-    border: 1px solid var(--border);
-    background: var(--surface-2);
-    color: var(--text-muted);
-    font-size: 13px;
-    font-weight: 600;
-    font-family: inherit;
-    cursor: pointer;
-    transition: all 0.15s ease;
-  }
-  .seg button.active {
-    background: var(--accent-soft);
-    border-color: var(--accent);
-    color: var(--accent);
-  }
-  .two-col {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 10px;
-  }
-  .range-row {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-  }
-  input[type="range"] {
-    flex: 1;
-    accent-color: var(--accent);
-  }
-  .mono {
-    font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
-    font-variant-numeric: tabular-nums;
-  }
-  .pill-val {
-    min-width: 52px;
-    text-align: right;
-    font-weight: 700;
-    font-size: 14px;
-    color: var(--accent);
-  }
-  .result-hero {
-    background: var(--surface-2);
-    border: 1px solid var(--border);
-    border-radius: 14px;
-    padding: 16px;
-    margin-bottom: 14px;
-  }
-  .result-hero .kicker {
-    font-size: 12px;
-    color: var(--text-muted);
-    margin-bottom: 4px;
-  }
-  .result-hero .big-num {
-    font-size: 28px;
-    font-weight: 800;
-    color: var(--accent);
-    letter-spacing: -0.02em;
-  }
-  .result-hero .note {
-    font-size: 12px;
-    color: var(--text-muted);
-    margin-top: 6px;
-  }
-  table.receipt {
-    width: 100%;
-    border-collapse: collapse;
-    font-size: 13.5px;
-    margin-bottom: 14px;
-  }
-  table.receipt td {
-    padding: 8px 0;
-    border-bottom: 1px dashed var(--border);
-  }
-  table.receipt td:last-child {
-    text-align: right;
-    font-weight: 600;
-  }
-  table.receipt tr.total td {
-    border-bottom: none;
-    padding-top: 12px;
-    font-weight: 800;
-    font-size: 15px;
-  }
-  .callout {
-    border-radius: 12px;
-    padding: 12px 14px;
-    font-size: 12.5px;
-    margin-bottom: 12px;
-  }
-  .callout-warn {
-    background: var(--warn-bg);
-    color: var(--warn);
-  }
-  .callout-danger {
-    background: var(--danger-bg);
-    color: var(--danger);
-  }
-  .callout strong { display: block; margin-bottom: 3px; font-size: 13px; }
-  .cta-box {
-    border: 1.5px dashed var(--accent);
-    background: var(--accent-soft);
-    border-radius: 14px;
-    padding: 14px;
-    margin-top: 14px;
-  }
-  .cta-box .cta-title {
-    font-size: 13.5px;
-    font-weight: 700;
-    color: var(--accent);
-    margin-bottom: 4px;
-  }
-  .cta-box p {
-    margin: 0 0 10px;
-    font-size: 12.5px;
-    color: var(--text);
-  }
-  .cta-btn {
-    display: block;
-    width: 100%;
-    text-align: center;
-    padding: 11px 14px;
-    border-radius: 10px;
-    background: var(--accent);
-    color: #FFFFFF;
-    font-weight: 700;
-    font-size: 13.5px;
-    text-decoration: none;
-  }
-  .disclaimer {
-    margin-top: 14px;
-    font-size: 11.5px;
-    color: var(--text-muted);
-    line-height: 1.5;
-  }
+  .cal:hover { background: var(--accent-soft); }
+  .cal-k { display: block; margin: 0 0 8px; font-size: 11px; font-weight: 800; letter-spacing: .13em; color: var(--accent-deep); }
+  .cal h3 { font-family: var(--disp); font-size: clamp(22px, 2.6vw, 29px); line-height: 1.3; letter-spacing: -.02em; margin: 0 0 8px; }
+  .cal h3 em { font-style: normal; color: var(--accent); }
+  .cal p { margin: 0; max-width: 690px; font-size: 13.5px; line-height: 1.65; color: var(--ink-2); }
+  .cal-go { display: inline-flex; align-items: center; gap: 6px; padding: 13px 20px; background: var(--ink); color: #fff; font-size: 13.5px; font-weight: 800; border-radius: 999px; white-space: nowrap; transition: background .15s ease; }
+  .cal:hover .cal-go { background: var(--accent); }
+
+  /* ---------- 리턴키 실무 ---------- */
+  .feature { display: grid; grid-template-columns: 1.08fr .92fr; background: var(--ink); color: #fff; border-radius: 18px; overflow: hidden; margin-bottom: 26px; }
+  .feature-l { padding: 30px 30px 28px; }
+  .feature-tag { display: inline-block; margin-bottom: 16px; padding: 4px 9px; background: var(--accent); color: #fff; font-size: 10.5px; font-weight: 800; letter-spacing: .06em; border-radius: 3px; }
+  .feature h3 { font-family: var(--disp); font-weight: 700; font-size: clamp(24px, 3vw, 32px); line-height: 1.32; letter-spacing: -.02em; color: #fff; margin: 0 0 12px; }
+  .feature-l p { margin: 0; max-width: 470px; font-size: 13.5px; line-height: 1.72; color: #C9C6BF; }
+  .feature-r { padding: 28px 30px 28px; border-left: 1px solid var(--line-dark); display: flex; flex-direction: column; justify-content: center; }
+  .price-list { list-style: none; margin: 0 0 14px; padding: 0; }
+  .price-list li { display: grid; grid-template-columns: 86px 1fr auto; gap: 10px; align-items: baseline; padding: 11px 0; border-bottom: 1px solid var(--line-dark); font-size: 12.5px; color: #B8B4AC; }
+  .price-list li:first-child { border-top: 1px solid var(--line-dark); }
+  .price-list b { font-size: 10.5px; font-weight: 800; letter-spacing: .09em; color: #8F8B83; }
+  .price-list strong { font-family: var(--disp); font-size: 17px; font-weight: 700; color: #fff; white-space: nowrap; letter-spacing: -.01em; }
+  .feature-note { margin: 0 0 18px; font-size: 11.5px; line-height: 1.65; color: #8F8B83; }
+  .btn-accent { align-self: flex-start; display: inline-flex; align-items: center; gap: 8px; padding: 13px 21px; background: var(--accent); color: #fff; font-size: 14px; font-weight: 800; text-decoration: none; border-radius: 999px; transition: background .15s ease, color .15s ease; }
+  .btn-accent:hover { background: #fff; color: var(--ink); }
+
+  .lab-cols { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; align-items: start; }
+  .panel { background: var(--paper); border: 1px solid var(--line); border-radius: 4px; padding: 24px 24px 20px; }
+  .panel-head { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; padding-bottom: 12px; border-bottom: 2px solid var(--ink); }
+  .panel-head h3 { font-family: var(--disp); font-size: 19px; letter-spacing: -.02em; margin: 0; line-height: 1.3; }
+  .panel-head span { font-size: 11px; font-weight: 700; color: var(--muted); letter-spacing: .04em; white-space: nowrap; }
+  .sub-k { margin: 20px 0 0; padding-bottom: 6px; font-size: 11px; font-weight: 800; letter-spacing: .1em; color: var(--muted); border-bottom: 1px solid var(--line); }
+  .row { display: flex; align-items: flex-start; justify-content: space-between; gap: 14px; padding: 13px 0; border-bottom: 1px solid var(--line); text-decoration: none; }
+  .row-main { min-width: 0; }
+  .row h4 { margin: 0; font-size: 14.5px; font-weight: 700; line-height: 1.45; letter-spacing: -.015em; }
+  .row p { margin: 3px 0 0; font-size: 12px; line-height: 1.55; color: var(--muted); }
+  .row .price { flex: 0 0 auto; font-family: var(--disp); font-size: 15px; font-weight: 700; white-space: nowrap; color: var(--ink); line-height: 1.5; }
+  .row:hover h4 { text-decoration: underline; text-decoration-color: var(--accent); text-decoration-thickness: 2px; text-underline-offset: 4px; }
+  .row:hover .price { color: var(--accent-deep); }
+  .row-links { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+  .row-links a { display: inline-flex; align-items: center; gap: 4px; padding: 4px 9px; border: 1px solid var(--line); border-radius: 999px; font-size: 11.5px; font-weight: 700; text-decoration: none; color: var(--ink-2); background: var(--paper); }
+  .row-links a:hover { border-color: var(--ink); background: var(--paper-2); }
+  .row-links a.km { border-color: var(--ink); }
+  .row-links a.km:hover { background: var(--ink); color: #fff; }
+
+  .chip-list { display: flex; flex-wrap: wrap; gap: 7px; padding: 14px 0 4px; }
+  .chip { display: inline-flex; align-items: center; gap: 5px; padding: 6px 11px; border: 1px solid var(--line); border-radius: 999px; font-size: 12px; font-weight: 600; text-decoration: none; color: var(--ink-2); background: var(--paper); }
+  .chip b { font-weight: 800; }
+  .chip:hover { border-color: var(--ink); background: var(--paper-2); }
+  .panel-foot { display: inline-flex; align-items: center; gap: 6px; margin-top: 16px; font-size: 12.5px; font-weight: 800; text-decoration: none; color: var(--ink); border-bottom: 2px solid var(--ink); padding-bottom: 2px; }
+  .panel-foot:hover { color: var(--accent-deep); border-bottom-color: var(--accent); }
+
+  /* ---------- 스터디센스 ---------- */
+  .study-cols { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; align-items: start; }
+  .soon { display: grid; grid-template-columns: 1.05fr .95fr; gap: 26px; margin-top: 22px; padding: 26px 28px; background: var(--paper-2); border: 1px dashed #C9C5BA; border-radius: 4px; }
+  .soon-k { display: block; margin-bottom: 8px; font-size: 11px; font-weight: 800; letter-spacing: .1em; color: var(--muted); }
+  .soon h3 { font-family: var(--disp); font-size: 22px; letter-spacing: -.02em; line-height: 1.35; margin: 0 0 8px; }
+  .soon p { margin: 0; font-size: 13px; line-height: 1.7; color: var(--ink-2); }
+  .soon-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; }
+  .soon-list li { display: grid; grid-template-columns: 108px 1fr; gap: 12px; align-items: baseline; padding-bottom: 12px; border-bottom: 1px solid var(--line); }
+  .soon-list li:last-child { border-bottom: 0; padding-bottom: 0; }
+  .soon-list b { font-family: var(--disp); font-size: 15px; letter-spacing: -.01em; }
+  .soon-list span { font-size: 12.5px; line-height: 1.6; color: var(--muted); }
+
+  .channels { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin-top: 22px; }
+  .channel { display: grid; gap: 2px; padding: 17px 18px; border: 1px solid var(--line); border-radius: 4px; text-decoration: none; background: var(--paper); transition: border-color .15s ease, background .15s ease; }
+  .channel:hover { border-color: var(--ink); background: var(--paper-2); }
+  .channel .ch-k { font-size: 10.5px; font-weight: 800; letter-spacing: .1em; color: var(--muted); }
+  .channel b { font-family: var(--disp); font-size: 17px; letter-spacing: -.02em; }
+  .channel span.ch-d { font-size: 12px; color: var(--muted); }
+  .channel .ch-go { margin-top: 8px; font-size: 12px; font-weight: 800; color: var(--ink); }
+  .channel:hover .ch-go { color: var(--accent-deep); }
 
   /* ---------- 푸터 ---------- */
-  .site-footer {
-    margin-top: 20px;
-    background: var(--surface);
-    border: 1px solid var(--border);
-    border-radius: var(--radius);
-    padding: 18px;
-  }
-  .footer-brand {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    margin-bottom: 10px;
-  }
-  .footer-brand .brand-mark {
-    width: 30px; height: 30px; flex-basis: 30px;
-    font-size: 12px; border-radius: 9px;
-    color: #5EEAD4; letter-spacing: -0.03em;
-  }
-  .footer-brand b { font-size: 14px; font-weight: 800; letter-spacing: -0.01em; }
-  .footer-brand em {
-    font-style: normal;
-    font-size: 11px;
-    font-weight: 600;
-    letter-spacing: 0.12em;
-    text-transform: uppercase;
-    color: var(--text-muted);
-  }
-  .footer-desc {
-    margin: 0 0 12px;
-    font-size: 12.5px;
-    color: var(--text-muted);
-    line-height: 1.55;
-  }
-  .footer-tools {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 8px;
-    margin-bottom: 14px;
-  }
-  .footer-tools a, .footer-tools span {
-    font-size: 11.5px;
-    font-weight: 600;
-    color: var(--text-muted);
-    border: 1px solid var(--border);
-    border-radius: 999px;
-    padding: 5px 10px;
-    text-decoration: none;
-  }
-  .footer-tools a:hover { color: var(--accent); border-color: var(--accent); }
-  .footer-tools .now { 
-    color: var(--accent);
-    border-color: var(--accent);
-    background: var(--accent-soft);
-  }
-  .footer-links {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 14px;
-    padding: 12px 0;
-    border-top: 1px solid var(--border);
-  }
-  .footer-links a {
-    font-size: 12.5px;
-    font-weight: 600;
-    text-decoration: none;
-  }
-  .footer-note {
-    margin: 0 0 10px;
-    padding-top: 12px;
-    border-top: 1px solid var(--border);
-    font-size: 11.5px;
-    color: var(--text-muted);
-    line-height: 1.55;
-  }
-  .footer-copy {
-    margin: 0;
-    font-size: 11px;
-    color: var(--text-muted);
-    letter-spacing: 0.02em;
-  }
-  @media (max-width: 600px) {
-    .topbar-inner { flex-wrap: wrap; padding: 10px 14px; }
-    .topnav { width: 100%; justify-content: space-between; gap: 6px; }
-    .topnav a { font-size: 11px; }
-    .topnav a.nav-cta { display: none; }
-  }
+  .foot { background: var(--ink); color: #E9E6DF; margin-top: 0; }
+  .foot-in { max-width: var(--max); margin: 0 auto; padding: 46px 22px 34px; }
+  .foot-top { display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: 26px; padding-bottom: 26px; border-bottom: 1px solid var(--line-dark); }
+  .foot-brand { display: flex; align-items: center; gap: 12px; }
+  .foot-brand b { display: block; font-family: var(--disp); font-size: 19px; letter-spacing: -.02em; color: #fff; }
+  .foot-brand p { margin: 3px 0 0; font-size: 12px; color: #A7A39B; }
+  .foot-links { display: flex; flex-wrap: wrap; gap: 8px 20px; max-width: 560px; }
+  .foot-links a { font-size: 12.5px; font-weight: 600; color: #D6D2CA; text-decoration: none; padding: 3px 0; border-bottom: 1px solid transparent; }
+  .foot-links a:hover { color: #fff; border-bottom-color: var(--accent); }
+  .foot-note { margin: 22px 0 18px; font-size: 11.5px; line-height: 1.7; color: #9B978F; }
+  .foot-bottom { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 16px; font-size: 11px; color: #8F8B83; letter-spacing: .01em; }
 
-  /* ---------- 2027 빅세일 캘린더 배너 ---------- */
-  .cal-band {
-    display: grid;
-    gap: 3px;
-    padding: 17px 19px 16px;
-    border: 1px solid #A7F3D0;
-    border-left: 4px solid #059669;
-    border-radius: 16px;
-    background:
-      radial-gradient(340px 150px at 100% 0%, rgba(16, 185, 129, .13), transparent 72%),
-      linear-gradient(135deg, #FFFFFF 0%, #F2FBF7 100%);
-    text-decoration: none;
-    color: inherit;
-    box-shadow: 0 1px 2px rgba(15, 23, 42, .04), 0 14px 34px -26px rgba(5, 150, 105, .6);
+  /* ---------- 반응형 ---------- */
+  @media (max-width: 880px) {
+    .hero { grid-template-columns: 1fr; gap: 30px; padding: 40px 20px 36px; }
+    .feature { grid-template-columns: 1fr; }
+    .feature-r { border-left: 0; border-top: 1px solid var(--line-dark); }
+    .lab-cols, .study-cols { grid-template-columns: 1fr; }
+    .soon { grid-template-columns: 1fr; gap: 18px; }
+    .channels { grid-template-columns: 1fr; }
   }
-  .cal-band:hover, .cal-band:focus-visible { border-color: #059669; }
-  .cal-band-tag {
-    font-size: 10px;
-    font-weight: 800;
-    letter-spacing: .07em;
-    color: #047857;
+  @media (max-width: 640px) {
+    .top-in { flex-wrap: wrap; padding: 10px 16px 8px; gap: 6px 12px; }
+    .top-nav { width: 100%; justify-content: space-between; gap: 6px; overflow-x: auto; }
+    .top-nav a { font-size: 12px; }
+    .hero h1 { letter-spacing: -.03em; }
+    .lede { font-size: 14.5px; }
+    .sec, .band { padding-top: 44px; padding-bottom: 48px; }
+    .sec, .band-in { padding-left: 16px; padding-right: 16px; }
+    .sec { padding-left: 16px; padding-right: 16px; }
+    .tool-grid { grid-template-columns: 1fr; }
+    .tool { min-height: 0; }
+    .cal { grid-template-columns: 1fr; gap: 16px; padding: 22px 18px 22px 16px; }
+    .cal-go { justify-self: start; }
+    .feature-l, .feature-r { padding: 24px 20px 22px; }
+    .price-list li { grid-template-columns: 78px 1fr auto; gap: 8px; font-size: 11.5px; }
+    .panel { padding: 20px 18px 16px; }
+    .panel-head { flex-wrap: wrap; gap: 2px 10px; }
+    .row { gap: 10px; }
+    .row .price { font-size: 14px; }
+    .soon { padding: 22px 18px; }
+    .soon-list li { grid-template-columns: 1fr; gap: 2px; }
+    .foot-in { padding: 38px 16px 28px; }
+    .sec-head h2 small { display: block; margin: 6px 0 0; }
   }
-  .cal-band-t {
-    font-size: 15.5px;
-    font-weight: 800;
-    letter-spacing: -.02em;
-    line-height: 1.35;
-    color: #0F172A;
-  }
-  .cal-band-hot { color: #FF5722; }
-  .cal-band-d {
-    margin-top: 2px;
-    font-size: 12px;
-    line-height: 1.6;
-    color: #64748B;
-  }
-  .cal-band-go {
-    justify-self: start;
-    display: inline-block;
-    margin-top: 9px;
-    padding: 6px 12px;
-    border-radius: 8px;
-    background: #FF5722;
-    color: #FFFFFF;
-    font-size: 12px;
-    font-weight: 800;
-    line-height: 1.2;
-    transition: background .16s ease;
-  }
-  .cal-band:hover .cal-band-go, .cal-band:focus-visible .cal-band-go { background: #E64A19; }
 </style>
-<link rel="stylesheet" href="/assets/pro.css?v=20261214b">
 </head>
-<body class="page-home">
+<body>
+<a class="skip" href="#main">본문으로 건너뛰기</a>
 
-<header class="site-head">
-  <div class="head-inner">
+<header class="top">
+  <div class="top-in">
     <a class="brand" href="/" aria-label="리턴키 홈">
-      <span class="brand-mark">RK</span>
-      <span class="brand-name">
-        <b>리턴키 <i>ReturnKey</i></b>
-        <span>생활법률 <span class="dot-accent">·</span> 실무 계산기</span>
-      </span>
+      <span class="brand-mark" aria-hidden="true">RK</span>
+      <span><b>리턴키</b><i>ReturnKey</i></span>
     </a>
-    <nav class="navtabs" aria-label="주요 메뉴">
-      <a href="/" class="active" aria-current="page">홈</a>
-      <a href="/real-estate.html">전세·임대차</a>
-      <a href="/notice.html">내용증명·소멸시효</a>
-      <a href="/severance.html">퇴직금</a>
-      <a href="/insurance.html">보험금</a>
+    <nav class="top-nav" aria-label="주요 영역">
+      <a href="#tools">무료 도구</a>
+      <a href="#lab">리턴키 실무</a>
+      <a href="#study">스터디센스</a>
+      <a class="top-blog" href="https://returnkey.tistory.com/" target="_blank" rel="noopener">티스토리 <span aria-hidden="true">↗</span></a>
     </nav>
   </div>
 </header>
 
-<div class="wrap">
-  <header class="hero">
-    <span class="hero-eyebrow">2026 개정 자동차보험 표준약관 반영</span>
-    <h1>교통사고 예상 합의금 <span class="dot-accent">·</span> 대응 진단기</h1>
-    <p>상해등급·과실비율·소득 조건만 넣으면 부상 위자료·휴업손해·통원교통비와 과실상계 후 예상 합의금이 바로 나옵니다. 합의 전에 확인할 점검 항목까지 함께 정리합니다.</p>
-    <ul class="hero-facts">
-      <li><b>30초</b> 입력</li>
-      <li><b>0원</b> 무료 · 회원가입 없음</li>
-      <li><b>서버 전송 없음</b> 브라우저 안에서만 계산</li>
-      <li><b>2026.12</b> 현행 약관 기준</li>
-    </ul>
-  </header>
+<main id="main">
 
-  <div class="grid" id="tool">
-    <div class="stack print-hide">
-    <section class="card">
-      <div class="card-title">
-        <span><span class="step-no">1</span> 사고 · 피해 정보 입력</span>
-        <span class="sub-lbl">자동 계산</span>
-      </div>
+  <!-- ===== 히어로 ===== -->
+  <section class="hero" aria-labelledby="hero-h">
+    <div class="hero-copy">
+      <p class="kicker">RETURNKEY LAB <span>·</span> 리턴키랩</p>
+      <h1 id="hero-h">생활법률·보험·수험 자료,<br><em>무료 도구</em>부터 실무 키트까지</h1>
+      <p class="lede">리턴키는 막막한 서류와 시험을 스스로 정리하게 돕는 자료실입니다. 계산기와 작성기 5종, 2027 빅세일 캘린더는 회원가입 없이 무료로 열리고 법률·보험 실무 키트와 학습 자료는 크몽과 포스타입에서 판매합니다.</p>
+    </div>
+    <nav class="hero-index" aria-label="세 영역 바로가기">
+      <a href="#tools">
+        <span class="idx">01</span>
+        <span><b>무료 도구</b><small>계산기·작성기 5종 · 2027 빅세일 캘린더</small></span>
+        <span class="arr" aria-hidden="true">→</span>
+      </a>
+      <a href="#lab">
+        <span class="idx">02</span>
+        <span><b>리턴키 실무</b><small>문서 편집 대행 · 법률·보험 키트 · 2027 정보형 달력</small></span>
+        <span class="arr" aria-hidden="true">→</span>
+      </a>
+      <a href="#study">
+        <span class="idx">03</span>
+        <span><b>스터디센스</b><small>한능검 · 공인중개사 · 중·고등 내신 · 대학생 과제</small></span>
+        <span class="arr" aria-hidden="true">→</span>
+      </a>
+    </nav>
+  </section>
 
-      <div class="try-row">
-        <span class="try-label">예시로 1초 체험하기</span>
-        <div class="try-chips">
-          <button type="button" class="try-chip" data-example="rear">추돌 · 12급 · 과실 0%</button>
-          <button type="button" class="try-chip" data-example="bike">이륜차 · 9급 · 과실 20%</button>
-        </div>
-      </div>
-
-      <div class="field">
-        <label class="lbl" for="grade">진단 상해등급 <span class="sub-lbl">(자배법 시행령 별표 1)</span></label>
-        <select id="grade">
-          <option value="14" selected>14급 — 팔다리 단순 타박·염좌 (위자료 15만 원)</option>
-          <option value="13">13급 — 흉부 타박·단순 고막 파열 (위자료 15만 원)</option>
-          <option value="12">12급 — 척추 염좌·경추부 염좌 (위자료 15만 원)</option>
-          <option value="11">11급 — 뇌진탕·코뼈 비수술 골절 (위자료 20만 원)</option>
-          <option value="10">10급 — 회전근개 파열(비수술) 등 (위자료 20만 원)</option>
-          <option value="9">9급 — 추간판 탈출증·갈비뼈 골절 (위자료 25만 원)</option>
-          <option value="8">8급 — 복합 중등도 상해 (위자료 30만 원)</option>
-          <option value="7">7급 — 척추 압박골절 등 (위자료 40만 원)</option>
-          <option value="6">6급 — 무릎관절 탈구 비수술 등 (위자료 50만 원)</option>
-          <option value="5">5급 — 십자인대 파열·안정성 골절 (위자료 75만 원)</option>
-          <option value="4">4급 — 무릎관절 탈구 수술 등 (위자료 128만 원)</option>
-          <option value="3">3급 — 대퇴부·정강이뼈 골절 등 (위자료 152만 원)</option>
-          <option value="2">2급 — 고관절·무릎 골절 수술 등 (위자료 176만 원)</option>
-          <option value="1">1급 — 척수손상·고도 뇌손상 (위자료 200만 원)</option>
-        </select>
-      </div>
-
-      <div class="field">
-        <label class="lbl">내 과실비율 <span class="sub-lbl">(0% = 무과실 피해자)</span></label>
-        <div class="range-row">
-          <input id="fault" type="range" min="0" max="80" step="10" value="0" aria-label="내 과실비율">
-          <span class="pill-val mono" id="faultVal">0%</span>
-        </div>
-        <div class="seg seg-4" style="margin-top:8px;">
-          <button type="button" data-fault="0" class="active">0%</button>
-          <button type="button" data-fault="20">20%</button>
-          <button type="button" data-fault="30">30%</button>
-          <button type="button" data-fault="50">50%</button>
-        </div>
-      </div>
-
-      <div class="field two-col">
-        <div>
-          <label class="lbl" for="hospDays">입원일수 (일)</label>
-          <input id="hospDays" type="number" min="0" max="180" value="3">
-        </div>
-        <div>
-          <label class="lbl" for="outDays">통원일수 (일)</label>
-          <input id="outDays" type="number" min="0" max="365" value="10">
-        </div>
-      </div>
-
-      <div class="field">
-        <label class="lbl">피해자 소득 구분 <span class="sub-lbl">(휴업손해 85% 기준)</span></label>
-        <div class="seg" id="jobSeg">
-          <button type="button" data-job="worker" class="active">직장·사업자</button>
-          <button type="button" data-job="homemaker">전업주부</button>
-          <button type="button" data-job="none">무직·학생</button>
-        </div>
-      </div>
-
-      <div class="field" id="incomeField">
-        <label class="lbl" for="monthlyIncome">세후 월 소득 (만 원) <span class="sub-lbl">입원 중 급여 미지급 기준</span></label>
-        <input id="monthlyIncome" type="number" min="0" max="5000" value="350">
-      </div>
-
-      <div class="field">
-        <label class="lbl">가해차량 보험 계약시기 <span class="sub-lbl">(2026 개정 약관)</span></label>
-        <div class="seg seg-2" id="policySeg">
-          <button type="button" data-policy="after" class="active">2026.10.25 이후</button>
-          <button type="button" data-policy="before">이전 계약</button>
-        </div>
-      </div>
-    </section>
-
-    <section class="card info-card">
-      <div class="card-title">
-        <span><span class="step-no">✓</span> 계산 기준과 한계</span>
-        <span class="sub-lbl">2026.12</span>
-      </div>
-      <ul class="info-list">
-        <li><b>자동차보험 표준약관 별표 1</b><span>상해급수별 위자료 정액, 휴업손해 85%, 통원 1일 8,000원을 적용합니다.</span></li>
-        <li><b>치료비는 별도</b><span>병원에 지급되는 대인배상 치료비는 이 합계에 포함되지 않습니다.</span></li>
-        <li><b>1~11급은 협의 대상</b><span>향후치료비·간병비·후유장애는 감정과 별도 협의로 정해집니다.</span></li>
-      </ul>
-      <p class="info-note">입력값은 서버로 전송되지 않고 이 브라우저 안에서만 계산·표시됩니다.</p>
-    </section>
+  <!-- ===== 01 무료 도구 & 캘린더 ===== -->
+  <section class="sec" id="tools" aria-labelledby="tools-h">
+    <div class="sec-head">
+      <p class="sec-meta">01 <span aria-hidden="true">/</span> FREE TOOLS</p>
+      <h2 id="tools-h">무료 실무 도구와 캘린더</h2>
+      <p class="sec-desc">숫자와 날짜를 넣으면 계산과 초안이 브라우저 안에서 끝납니다. 입력한 내용은 서버로 보내지 않고, 로그인도 필요 없습니다.</p>
     </div>
 
-    <section class="card result-card" id="resultCard">
-      <div class="card-title">
-        <span><span class="step-no">2</span> 표준약관 예상 산출 내역</span>
-        <span class="sub-lbl" id="gradeTag">14급 기준</span>
-      </div>
-
-      <div class="print-only print-head">
-        <b>리턴키 ReturnKey · 교통사고 예상 합의금 산출 요약</b>
-        <span id="printDate"></span>
-      </div>
-
-      <div class="result-hero">
-        <div class="kicker">
-          <span>직접 수령 예상 합계</span>
-          <span class="rh-tag">치료비 병원 지급분 제외</span>
-        </div>
-        <div class="big-num mono" id="totalOut">0원</div>
-        <div class="note" id="heroNote">약관 기준 항목 합계이며, 1~11급 향후치료비는 별도 협의 대상입니다.</div>
-        <div class="basis-row">
-          <span class="basis-label">법적 근거</span>
-          <span class="basis-badge gold">자동차보험 표준약관 별표 1</span>
-          <span class="basis-badge">자배법 시행령 별표 1</span>
-          <span class="basis-badge">민법 제766조 · 소멸시효 3년</span>
-        </div>
-      </div>
-
-      <div class="gauge">
-        <div class="gauge-head">
-          <b>보상 항목 구성</b>
-          <span id="mixTotal">—</span>
-        </div>
-        <div class="stack-bar" id="mixBar">
-          <i class="seg-alimony" id="mixAlimony"></i>
-          <i class="seg-loss" id="mixLoss"></i>
-          <i class="seg-commute" id="mixCommute"></i>
-        </div>
-        <ul class="legend">
-          <li><i class="lg-alimony"></i>부상 위자료 <b class="mono" id="mixAlimonyVal">0원</b></li>
-          <li><i class="lg-loss"></i>휴업손해 <b class="mono" id="mixLossVal">0원</b></li>
-          <li><i class="lg-commute"></i>통원교통비 <b class="mono" id="mixCommuteVal">0원</b></li>
-        </ul>
-      </div>
-
-      <div class="gauge">
-        <div class="gauge-head">
-          <b>과실 반영 후 실제 수령률</b>
-          <span id="rateVal">100%</span>
-        </div>
-        <div class="split-bar">
-          <i class="keep" id="rateKeepBar"></i>
-          <i class="cut" id="rateCutBar"></i>
-        </div>
-        <ul class="legend">
-          <li><i class="lg-keep" id="lgKeep"></i>내 수령 <b id="rateKeepVal">100%</b></li>
-          <li><i class="lg-cut" id="lgCut"></i>과실 공제 <b id="rateCutVal">0%</b></li>
-        </ul>
-      </div>
-
-      <div class="print-only" id="printSpec"></div>
-
-      <table class="receipt">
-        <tbody>
-          <tr>
-            <td>부상 위자료 <span class="sub-lbl">(상해급수 정액)</span></td>
-            <td class="mono" id="rAlimony">0원</td>
-          </tr>
-          <tr>
-            <td>휴업손해 <span class="sub-lbl">(입원기간 수입감소 85%)</span></td>
-            <td class="mono" id="rLoss">0원</td>
-          </tr>
-          <tr>
-            <td>통원 교통비 <span class="sub-lbl">(1일 8,000원)</span></td>
-            <td class="mono" id="rCommute">0원</td>
-          </tr>
-          <tr id="rowAfterCare">
-            <td>향후치료비 <span class="sub-lbl">(추가 치료 협의분)</span></td>
-            <td class="mono" id="rFuture">별도 협의</td>
-          </tr>
-          <tr>
-            <td>내 과실상계 반영 <span class="sub-lbl" id="rFaultLabel">(0% 공제)</span></td>
-            <td class="mono fault-amt" id="rFaultDeduct">-0원</td>
-          </tr>
-          <tr class="total">
-            <td>과실 반영 후 예상액</td>
-            <td class="mono" id="rFinal">0원</td>
-          </tr>
-        </tbody>
-      </table>
-
-      <div class="callout callout-warn" id="policyAlert">
-        <strong>2026.10.25 이후 계약 · 12~14급 경상환자 주의</strong>
-        개정 약관으로 12~14급은 향후치료비 대신 실제 치료비만 보장되며, 사고일 기준 8주 초과 치료 시 장기치료 심의가 필요합니다.
-      </div>
-
-      <div class="callout callout-danger" id="tipAlert">
-        <strong>합의 전 필수 점검</strong>
-        치료가 끝나기 전(특히 2~3주 이내) 보험사 첫 제시액에 바로 합의하면 이후 추가 치료비는 본인 부담이 됩니다. 대인배상 소멸시효는 3년입니다.
-      </div>
-
-      <div class="res-toolbar">
-        <button type="button" class="btn btn-primary" id="copySummary">결과 요약 복사</button>
-        <button type="button" class="btn btn-ghost" id="printBtn">A4 인쇄 / PDF 저장</button>
-      </div>
-
-      <div class="cta-box print-hide" style="margin-top:16px;">
-        <div class="cta-title">📄 바로 작성하는 합의서 표준 양식 (1,500원)</div>
-        <p>계산 결과를 들고 보험사와 만날 때 쓰는 서식입니다. 자동차사고 합의서 표준 양식 2종(DOCX·HWPX)과 보험사 합의 전 7대 체크리스트, 작성 안내를 담았습니다.</p>
-        <a class="cta-btn" href="https://www.postype.com/@returnkeynote/post/23868565" target="_blank" rel="noopener">합의서·체크리스트 받기 (1,500원) →</a>
-        <p style="margin:9px 0 0;font-size:11.5px;color:var(--text-muted);line-height:1.5;">포스타입에서 결제 즉시 ZIP 다운로드 · 1,500원 · 카드·휴대폰 결제 · 치료비·합의금 구분과 부제소 문구까지</p>
-      </div>
-    </section>
-  </div>
-
-  <div class="promo-band">
-      <a class="cal-band" href="/sale-calendar.html">
-        <span class="cal-band-tag">2027 쇼핑 캘린더</span>
-        <b class="cal-band-t">쿠팡·올리브영·네이버·SSG <span class="cal-band-hot">빅세일 31건</span>, 한 장에 정리했습니다</b>
-        <span class="cal-band-d">3·6·9·12월 올영세일, 7·11월 와우 멤버스데이, 5·11월 빅스마일데이까지. 12개월 달력과 회차별 준비 순서, 플랫폼 필터.</span>
-        <span class="cal-band-go">캘린더 열기 →</span>
+    <div class="tool-grid">
+      <a class="tool" href="/accident.html">
+        <span class="tool-top"><span class="tool-num">01</span><span class="tool-tag">계산기</span></span>
+        <h3>교통사고 예상 합의금 진단기</h3>
+        <p>상해등급·과실비율·입원·통원일수를 넣으면 부상 위자료, 휴업손해, 통원 교통비를 과실 공제까지 반영해 계산합니다.</p>
+        <span class="tool-foot"><span>2026.10.25 개정 표준약관 반영</span><span class="go">열기 →</span></span>
       </a>
 
-      <div class="kit-banner">
-        <div class="kit-top">
-          <span class="kit-tag">포스타입 리턴키 실무노트 · 12,000P</span>
-          <b>보험금 청구·분쟁 대응 실무 키트 (60쪽)</b>
+      <a class="tool" href="/real-estate.html">
+        <span class="tool-top"><span class="tool-num">02</span><span class="tool-tag">생성기</span></span>
+        <h3>부동산 계약 위험·특약 생성기</h3>
+        <p>전세·월세·매매의 근저당과 선순위 비율, 위험 항목 7개를 0~100점으로 진단하고 상황별 특약 문구를 만들어 복사하게 합니다.</p>
+        <span class="tool-foot"><span>전세·월세·매매 · 특약 4~6개</span><span class="go">열기 →</span></span>
+      </a>
+
+      <a class="tool" href="/notice.html">
+        <span class="tool-top"><span class="tool-num">03</span><span class="tool-tag">작성기</span></span>
+        <h3>내용증명 자동 작성기</h3>
+        <p>임대차 보증금 반환, 가계약금, 미수금, 하자 보수까지 상황별 서면 초안을 만들고 A4로 인쇄하거나 전체를 복사합니다.</p>
+        <span class="tool-foot"><span>6가지 유형 · A4 인쇄</span><span class="go">열기 →</span></span>
+      </a>
+
+      <a class="tool" href="/severance.html">
+        <span class="tool-top"><span class="tool-num">04</span><span class="tool-tag">계산기</span></span>
+        <h3>퇴직금·해고예고수당·실업급여 계산기</h3>
+        <p>퇴직금과 해고예고수당, 실업급여 1일액과 소정급여일수를 2026년 최저임금 10,320원 기준으로 계산합니다.</p>
+        <span class="tool-foot"><span>2026 최저임금 기준 · 상한 68,100원</span><span class="go">열기 →</span></span>
+      </a>
+
+      <a class="tool" href="/insurance.html">
+        <span class="tool-top"><span class="tool-num">05</span><span class="tool-tag">체크기</span></span>
+        <h3>보험금 청구 소멸시효·부지급 체크기</h3>
+        <p>상법 제662조 3년 소멸시효 D-day와 부지급·삭감 사유 7개를 점검하고 쟁점별 준비 서류를 정리합니다.</p>
+        <span class="tool-foot"><span>3년 시효 · 부지급 사유 7개</span><span class="go">열기 →</span></span>
+      </a>
+    </div>
+
+    <a class="cal" href="/sale-calendar.html">
+      <div class="cal-copy">
+        <span class="cal-k">2027 SHOPPING CALENDAR</span>
+        <h3>2027 쇼핑 빅세일 <em>31건</em>, 12개월 달력으로</h3>
+        <p>쿠팡 와우 멤버스데이, 올리브영 올영세일, 네이버·SSG·G마켓의 정기 세일을 2026년 실제 일정을 근거로 정리했습니다. 회차별 준비 순서와 플랫폼 필터까지 한 페이지에 있습니다.</p>
+      </div>
+      <span class="cal-go">캘린더 열기 →</span>
+    </a>
+
+    <p class="sec-note">무료 도구 6종은 모두 참고용 정보입니다. 손해사정·법률 자문이나 개별 사건의 대리를 대신하지 않습니다.</p>
+  </section>
+
+  <!-- ===== 02 리턴키 실무 ===== -->
+  <section class="band" id="lab" aria-labelledby="lab-h">
+    <div class="band-in">
+      <div class="sec-head">
+        <p class="sec-meta">02 <span aria-hidden="true">/</span> RETURNKEY PRACTICE</p>
+        <h2 id="lab-h">리턴키 실무 <small>법률 · 보험 · 문서편집</small></h2>
+        <p class="sec-desc">법령과 약관을 조문 단위로 대조해 만든 실무 자료입니다. 결제와 파일 전달은 크몽과 포스타입에서 진행하고 문서 편집은 크몽에서 1:1로 맡길 수 있습니다.</p>
+      </div>
+
+      <article class="feature">
+        <div class="feature-l">
+          <span class="feature-tag">크몽 판매중 · 문서 편집 대행</span>
+          <h3>한글·워드 공문·보고서·표 서식,<br>1:1 편집 대행</h3>
+          <p>내용은 그대로 두고 서식만 다시 잡습니다. 글꼴과 줄간격, 표 넘김과 머리글 반복, 장·절 번호와 목차, 인쇄 미리보기까지 순서대로 맞춥니다.</p>
         </div>
-        <p>합의 뒤에 남는 일은 청구입니다. 부지급·삭감 사유를 조문으로 받아내는 7단계와 서식 6종(이의제기서·손해사정서 교부요청서·분쟁조정 신청서 등), 자기부담금 계산기와 청구시효 D-day 트래커를 담았습니다.</p>
-        <div class="kit-actions">
-          <a class="cta-btn" href="https://www.postype.com/@returnkeynote/post/23867206" target="_blank" rel="noopener">보험금 청구·분쟁 대응 키트 보기 →</a>
-          <a class="kit-note" href="https://returnkey.tistory.com/category/%EB%B3%B4%ED%97%98%C2%B7%EC%86%90%ED%95%B4%EC%82%AC%EC%A0%95" target="_blank" rel="noopener" style="text-decoration:none;">교통사고·보험 실무 가이드 →</a>
+        <div class="feature-r">
+          <ul class="price-list" aria-label="편집 대행 패키지">
+            <li><b>STANDARD</b><span>1~5쪽 · 수정 1회</span><strong>15,000원</strong></li>
+            <li><b>DELUXE</b><span>6~15쪽 · 수정 2회</span><strong>35,000원</strong></li>
+            <li><b>PREMIUM</b><span>16~30쪽 · 수정 2회 · 제출용 PDF</span><strong>70,000원</strong></li>
+          </ul>
+          <p class="feature-note">평균 응답 10분 내 · 작업 1~3일 · 법률·세무 내용 작성, 새 글 집필, 그래픽 디자인은 범위에서 빠집니다.</p>
+          <a class="btn-accent" href="https://kmong.com/gig/916591" target="_blank" rel="noopener">크몽에서 의뢰하기 <span aria-hidden="true">↗</span></a>
+        </div>
+      </article>
+
+      <div class="lab-cols">
+        <div class="panel">
+          <div class="panel-head">
+            <h3>크몽 실무 키트</h3>
+            <span>판매중 3종</span>
+          </div>
+          <a class="row" href="https://kmong.com/gig/895621" target="_blank" rel="noopener">
+            <span class="row-main">
+              <h4>교통사고 합의금 후려치기 막는 계산+서식 키트</h4>
+              <p>보험사 통화 스크립트 15선 + 합의금 계산 엑셀 + 서식 6종 (29쪽)</p>
+            </span>
+            <span class="price">24,000원</span>
+          </a>
+          <a class="row" href="https://kmong.com/gig/895646" target="_blank" rel="noopener">
+            <span class="row-main">
+              <h4>경찰 출석요구서 받고 떨릴 때 조사 생존 가이드</h4>
+              <p>2026년 개정 형사소송법 대응 서식과 진술 대비 (49쪽)</p>
+            </span>
+            <span class="price">19,000원</span>
+          </a>
+          <a class="row" href="https://kmong.com/gig/895661" target="_blank" rel="noopener">
+            <span class="row-main">
+              <h4>돈 떼이고 잠 못 잘 때 바로 보내는 내용증명</h4>
+              <p>상황별 문구 40선 + 발송 절차와 다음 단계 서식 (32쪽)</p>
+            </span>
+            <span class="price">19,000원</span>
+          </a>
+          <a class="panel-foot" href="https://kmong.com/@%EB%A6%AC%ED%84%B4%ED%82%A4" target="_blank" rel="noopener">크몽 리턴키 스토어 전체 보기 <span aria-hidden="true">↗</span></a>
+        </div>
+
+        <div class="panel">
+          <div class="panel-head">
+            <h3>포스타입 리턴키 실무노트</h3>
+            <span>@returnkeynote</span>
+          </div>
+
+          <p class="sub-k">실무 키트 · 12,000P</p>
+          <a class="row" href="https://www.postype.com/@returnkeynote/post/23867206" target="_blank" rel="noopener">
+            <span class="row-main">
+              <h4>보험금 청구·분쟁 대응 실무 키트</h4>
+              <p>부지급·삭감 사유를 조문으로 받아내는 7단계와 서식 6종 (60쪽)</p>
+            </span>
+            <span class="price">12,000P</span>
+          </a>
+          <a class="row" href="https://www.postype.com/@returnkeynote/post/23889969" target="_blank" rel="noopener">
+            <span class="row-main">
+              <h4>상속·행정 정리 키트</h4>
+              <p>부고 후 3개월, 편집 서식 6종 + 엑셀 3종 (50쪽)</p>
+            </span>
+            <span class="price">12,000P</span>
+          </a>
+          <a class="row" href="https://www.postype.com/@returnkeynote/post/23876991" target="_blank" rel="noopener">
+            <span class="row-main">
+              <h4>운전자 내 차 점검·과잉정비 방지 키트</h4>
+              <p>정비소 점검표 + 차계부 엑셀 3종</p>
+            </span>
+            <span class="price">12,000P</span>
+          </a>
+
+          <p class="sub-k">2027 정보형 달력 · 2,900~3,900P</p>
+          <a class="row" href="https://www.postype.com/@returnkeynote/post/23874855" target="_blank" rel="noopener">
+            <span class="row-main">
+              <h4>2027 절세 비서 달력 2종</h4>
+              <p>네이비 기본판 + 개업·재물운 선물용 그린 에디션</p>
+            </span>
+            <span class="price">3,900P</span>
+          </a>
+          <a class="row" href="https://www.postype.com/@returnkeynote/post/23876984" target="_blank" rel="noopener">
+            <span class="row-main">
+              <h4>2027 6080 인생후반전 전국판</h4>
+              <p>부모님 거실에 붙이는 큰글씨 건강·생활 달력 A2 + A3 14쪽</p>
+            </span>
+            <span class="price">2,900P</span>
+          </a>
+          <a class="row" href="https://www.postype.com/@returnkeynote/post/23880848" target="_blank" rel="noopener">
+            <span class="row-main">
+              <h4>2027 자영업 세금·노무·지원금 달력</h4>
+              <p>가산세·과태료를 막는 월별 신고·지원금 체크</p>
+            </span>
+            <span class="price">2,900P</span>
+          </a>
+
+          <p class="sub-k">1,500P 단품</p>
+          <div class="chip-list">
+            <a class="chip" href="https://www.postype.com/@returnkeynote/post/23868565" target="_blank" rel="noopener">자동차사고 합의서 표준 양식</a>
+            <a class="chip" href="https://www.postype.com/@returnkeynote/post/23876850" target="_blank" rel="noopener">새벽 3시 위기 대응 1장</a>
+            <a class="chip" href="https://www.postype.com/@returnkeynote/post/23901324" target="_blank" rel="noopener">직장인 치트시트</a>
+            <a class="chip" href="https://www.postype.com/@returnkeynote/post/23875154" target="_blank" rel="noopener">경력기술서 문장 30선</a>
+            <a class="chip" href="https://www.postype.com/@returnkeynote/post/23875224" target="_blank" rel="noopener">공무직·4050 이력서</a>
+            <a class="chip" href="https://www.postype.com/@returnkeynote/post/23895969" target="_blank" rel="noopener">신입 1년 업무지도</a>
+            <a class="chip" href="https://www.postype.com/@returnkeynote/post/23890607" target="_blank" rel="noopener">자동 가계부 엑셀</a>
+            <a class="chip" href="https://www.postype.com/@returnkeynote/post/23893893" target="_blank" rel="noopener">6070 추억 컬러링 10선</a>
+          </div>
+          <a class="panel-foot" href="https://www.postype.com/@returnkeynote" target="_blank" rel="noopener">포스타입 리턴키 실무노트 전체 보기 <span aria-hidden="true">↗</span></a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== 03 스터디센스 ===== -->
+  <section class="sec" id="study" aria-labelledby="study-h">
+    <div class="sec-head">
+      <p class="sec-meta">03 <span aria-hidden="true">/</span> STUDY SENSE</p>
+      <h2 id="study-h">스터디센스 <small>학습 · 자격증</small></h2>
+      <p class="sec-desc">시험 준비와 내신을 혼자 정리할 수 있게 만든 요약노트와 예상문제입니다. 지금 판매 중인 자료만 크몽과 포스타입에 연결했고 한능검 1급과 공인중개사 1차는 판매를 준비하고 있습니다.</p>
+    </div>
+
+    <div class="study-cols">
+      <div class="panel">
+        <div class="panel-head">
+          <h3>한능검 · 중·고등 내신</h3>
+          <span>판매중 4종</span>
+        </div>
+        <div class="row">
+          <div class="row-main">
+            <h4>한능검 3급 6주 벼락치기 핵심+기출 비밀노트</h4>
+            <p>2027년 9급 공채 한국사 대체 대비 · 6주 압축 플랜과 OX 점검 (34쪽)</p>
+            <span class="row-links">
+              <a class="km" href="https://kmong.com/gig/895639" target="_blank" rel="noopener">크몽 14,000원 ↗</a>
+              <a href="https://www.postype.com/@studysense/post/23830328" target="_blank" rel="noopener">포스타입 12,000P ↗</a>
+            </span>
+          </div>
+        </div>
+        <div class="row">
+          <div class="row-main">
+            <h4>예비 중1 수학 1학기 선행 4종</h4>
+            <p>2022 개정 교육과정 · 소인수분해부터 좌표평면과 그래프까지 PDF 4종 (80쪽)</p>
+            <span class="row-links">
+              <a class="km" href="https://kmong.com/gig/905558" target="_blank" rel="noopener">크몽 9,000원 ↗</a>
+              <a href="https://www.postype.com/@studysense/post/23829862" target="_blank" rel="noopener">포스타입 12,000P ↗</a>
+            </span>
+          </div>
+        </div>
+        <div class="row">
+          <div class="row-main">
+            <h4>예비 중2 수학 1학기 선행 4종</h4>
+            <p>2022 개정 교육과정 · 유리수와 순환소수부터 일차함수까지 PDF 4종</p>
+            <span class="row-links">
+              <a class="km" href="https://kmong.com/gig/905634" target="_blank" rel="noopener">크몽 9,000원 ↗</a>
+              <a href="https://www.postype.com/@studysense/post/23830037" target="_blank" rel="noopener">포스타입 12,000P ↗</a>
+            </span>
+          </div>
+        </div>
+        <div class="row">
+          <div class="row-main">
+            <h4>예비 중3 수학 1학기 선행 4종</h4>
+            <p>2022 개정 교육과정 · 실수와 계산부터 이차함수까지 PDF 4종 (72쪽)</p>
+            <span class="row-links">
+              <a class="km" href="https://kmong.com/gig/905460" target="_blank" rel="noopener">크몽 9,000원 ↗</a>
+              <a href="https://www.postype.com/@studysense/post/23829544" target="_blank" rel="noopener">포스타입 12,000P ↗</a>
+            </span>
+          </div>
         </div>
       </div>
 
-      <p class="disclaimer">
-        ※ 본 계산기는 자동차보험 표준약관 별표 1 지급기준을 바탕으로 한 참고용 모의 계산 도구입니다. 손해사정사·변호사의 개별 사건 검토나 법률 자문이 아니며, 실제 지급액은 기왕증·직업별 소득 증빙·간병비·후유장애 여부에 따라 달라집니다. 합의·소송 여부는 반드시 전문가와 상의하세요.
-      </p>
+      <div class="panel">
+        <div class="panel-head">
+          <h3>대학생 과제 · 교사</h3>
+          <span>판매중 5종</span>
+        </div>
+        <div class="row">
+          <div class="row-main">
+            <h4>대학생 올인원 3종 풀패키지</h4>
+            <p>레포트·AI 과제 검증·발표 팀플 3권 + 파일 28종 + 15주 통합 로드맵</p>
+            <span class="row-links">
+              <a class="km" href="https://kmong.com/gig/907011" target="_blank" rel="noopener">크몽 49,000원 ↗</a>
+            </span>
+          </div>
+        </div>
+        <div class="row">
+          <div class="row-main">
+            <h4>레포트 A+ 키트</h4>
+            <p>교수님이 감점하는 형식 12유형 · 채점표 점검 (본문 68쪽)</p>
+            <span class="row-links">
+              <a class="km" href="https://kmong.com/gig/906990" target="_blank" rel="noopener">크몽 19,000원 ↗</a>
+              <a href="https://www.postype.com/@studysense/post/23834085" target="_blank" rel="noopener">포스타입 12,000P ↗</a>
+            </span>
+          </div>
+        </div>
+        <div class="row">
+          <div class="row-main">
+            <h4>AI 과제 검증 키트</h4>
+            <p>가짜논문·AI티 표절 예방 5단 검증법 (본문 64쪽)</p>
+            <span class="row-links">
+              <a class="km" href="https://kmong.com/gig/907000" target="_blank" rel="noopener">크몽 19,000원 ↗</a>
+              <a href="https://www.postype.com/@studysense/post/23834145" target="_blank" rel="noopener">포스타입 12,000P ↗</a>
+            </span>
+          </div>
+        </div>
+        <div class="row">
+          <div class="row-main">
+            <h4>발표 PPT·팀플 완성키트</h4>
+            <p>15장 압축 PPT 뼈대 + 교수님 질문 20선 (본문 62쪽)</p>
+            <span class="row-links">
+              <a class="km" href="https://kmong.com/gig/907007" target="_blank" rel="noopener">크몽 19,000원 ↗</a>
+              <a href="https://www.postype.com/@studysense/post/23834184" target="_blank" rel="noopener">포스타입 12,000P ↗</a>
+            </span>
+          </div>
+        </div>
+        <div class="row">
+          <div class="row-main">
+            <h4>3월 1일 발령, 교무실에서 안 헤매는 1년 업무지도</h4>
+            <p>담임·보직별 하루·한 달·분기·1년 업무 패턴 1장</p>
+            <span class="row-links">
+              <a href="https://www.postype.com/@studysense/post/23896076" target="_blank" rel="noopener">포스타입 1,500P ↗</a>
+            </span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="soon">
+      <div>
+        <span class="soon-k">준비 중인 라인</span>
+        <h3>한능검 1급 · 공인중개사 1차 · 고등 일반사회</h3>
+        <p>회독노트와 예상문제를 만들고 있습니다. 강의를 듣지 않고 혼자 정리할 수 있게 60주제씩 잘라 담았습니다. 판매를 시작하면 이 자리와 스터디센스 채널에 먼저 올립니다.</p>
+      </div>
+      <ul class="soon-list">
+        <li><b>한능검 1급</b><span>시대별 흐름도 · 2단 회독노트 · 예상문제 180제</span></li>
+        <li><b>공인중개사 1차</b><span>민법 · 부동산학개론 · 중개사법령 · 공법 · 세법 회독노트와 예상문제</span></li>
+        <li><b>중·고등 내신</b><span>예비 중1·2·3 수학 선행은 판매 중이고 고등 일반사회 회독노트는 등록을 준비하고 있습니다.</span></li>
+      </ul>
+    </div>
+
+    <div class="channels">
+      <a class="channel" href="https://kmong.com/@%EB%A6%AC%ED%84%B4%ED%82%A4" target="_blank" rel="noopener">
+        <span class="ch-k">크몽</span>
+        <b>리턴키 스토어</b>
+        <span class="ch-d">실무 키트와 학습 자료 전체</span>
+        <span class="ch-go">스토어 열기 ↗</span>
+      </a>
+      <a class="channel" href="https://www.postype.com/@studysense" target="_blank" rel="noopener">
+        <span class="ch-k">포스타입</span>
+        <b>스터디센스</b>
+        <span class="ch-d">한능검 · 내신 · 대학생 과제 전체</span>
+        <span class="ch-go">채널 열기 ↗</span>
+      </a>
+      <a class="channel" href="https://www.postype.com/@returnkeynote" target="_blank" rel="noopener">
+        <span class="ch-k">포스타입</span>
+        <b>리턴키 실무노트</b>
+        <span class="ch-d">실무 키트 · 2027 정보형 달력 전체</span>
+        <span class="ch-go">채널 열기 ↗</span>
+      </a>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="foot-in">
+    <div class="foot-top">
+      <div class="foot-brand">
+        <span class="brand-mark" aria-hidden="true">RK</span>
+        <div>
+          <b>리턴키 ReturnKey</b>
+          <p>생활법률·보험·학습 자료를 도구와 PDF로 정리합니다.</p>
+        </div>
+      </div>
+      <nav class="foot-links" aria-label="채널 연결">
+        <a href="https://returnkey.tistory.com/" target="_blank" rel="noopener">티스토리 블로그 ↗</a>
+        <a href="https://www.threads.com/@ogk0791" target="_blank" rel="noopener">스레드 @ogk0791 ↗</a>
+        <a href="/sale-calendar.html">2027 빅세일 캘린더</a>
+        <a href="https://kmong.com/@%EB%A6%AC%ED%84%B4%ED%82%A4" target="_blank" rel="noopener">크몽 리턴키 ↗</a>
+        <a href="https://www.postype.com/@returnkeynote" target="_blank" rel="noopener">포스타입 리턴키 실무노트 ↗</a>
+        <a href="https://www.postype.com/@studysense" target="_blank" rel="noopener">포스타입 스터디센스 ↗</a>
+        <a href="https://zerofee.kr/profile/returnkey" target="_blank" rel="noopener">제로피 상점 ↗</a>
+      </nav>
+    </div>
+    <p class="foot-note">본 사이트의 도구와 자료는 공개된 법령·약관을 정리한 참고용 정보이며 특정 사건에 대한 손해사정·법률 상담이 아닙니다. 실제 지급액과 처분은 개별 사정에 따라 달라집니다.</p>
+    <div class="foot-bottom">
+      <span>© 2026 ReturnKey · 리턴키</span>
+      <span>개인정보를 수집하지 않습니다 · 입력값은 서버로 전송되지 않습니다</span>
+    </div>
   </div>
+</footer>
 
-  <footer class="site-footer">
-    <div class="footer-brand">
-      <span class="brand-mark">RK</span>
-      <b>리턴키 <em>ReturnKey</em></b>
-    </div>
-    <p class="footer-desc">생활 속 법률·보험 문제를 스스로 정리할 수 있도록 돕는 계산·서식 도구 모음입니다. 복잡한 서류와 숫자를 입력 몇 번으로 확인하세요.</p>
-    <div class="footer-tools">
-      <a href="/" class="now" aria-current="page">교통사고 합의금 계산기</a>
-      <a href="/real-estate.html">전세·임대차 특약 체크기</a>
-      <a href="/notice.html">내용증명 작성기</a>
-      <a href="/severance.html">퇴직금·실업급여 계산기</a>
-      <a href="/insurance.html">보험금 청구 시효 체크기</a>
-      <a href="/sale-calendar.html">2027 빅세일 캘린더</a>
-    </div>
-    <div class="footer-links">
-      <a href="https://returnkey.tistory.com/category/%EB%B3%B4%ED%97%98%C2%B7%EC%86%90%ED%95%B4%EC%82%AC%EC%A0%95" target="_blank" rel="noopener">교통사고·보험 실무 가이드</a>
-      <a href="https://returnkey.tistory.com/category/%EB%B6%80%EB%8F%99%EC%82%B0" target="_blank" rel="noopener">부동산 계약·가계약금 가이드</a>
-    </div>
-    <p class="footer-note">
-      <b>2026.12 현행 법령·약관 기준</b> · 일반 법률 정보 안내이며 법률 자문이 아닙니다.<br>
-      본 페이지의 모든 도구는 공개된 법령·약관을 정리한 참고용 정보로, 특정 사건에 대한 손해사정·법률 상담을 대신하지 않습니다.
-    </p>
-    <p class="footer-copy">© 2026 ReturnKey · 리턴키</p>
-  </footer>
-</div>
-
-<div class="toast" id="toast" role="status" aria-live="polite"></div>
-
-<script>
-const ALIMONY = {
-  1: 2000000, 2: 1760000, 3: 1520000, 4: 1280000, 5: 750000,
-  6: 500000, 7: 400000, 8: 300000, 9: 250000, 10: 200000,
-  11: 200000, 12: 150000, 13: 150000, 14: 150000
-};
-const DAILY_HOMEMAKER = 115000;
-
-let state = {
-  grade: 14,
-  fault: 0,
-  hospDays: 3,
-  outDays: 10,
-  job: 'worker',
-  monthlyIncome: 350,
-  policy: 'after'
-};
-
-const $ = id => document.getElementById(id);
-const fmt = n => Math.round(n).toLocaleString('ko-KR') + '원';
-
-function calc() {
-  const grade = Number($('grade').value);
-  const fault = Number($('fault').value);
-  const hospDays = Math.max(0, Number($('hospDays').value) || 0);
-  const outDays = Math.max(0, Number($('outDays').value) || 0);
-  const monthly = Math.max(0, Number($('monthlyIncome').value) || 0);
-
-  const alimony = ALIMONY[grade] || 150000;
-  let dailyIncome = 0;
-  if (state.job === 'worker') {
-    dailyIncome = (monthly * 10000) / 30;
-  } else if (state.job === 'homemaker') {
-    dailyIncome = DAILY_HOMEMAKER;
-  }
-  const loss = dailyIncome * hospDays * 0.85;
-  const commute = outDays * 8000;
-
-  const subtotal = alimony + loss + commute;
-  const deduct = subtotal * (fault / 100);
-  const finalAmt = Math.max(0, subtotal - deduct);
-
-  $('gradeTag').textContent = `${grade}급 기준`;
-  $('faultVal').textContent = `${fault}%`;
-  $('rAlimony').textContent = fmt(alimony);
-  $('rLoss').textContent = fmt(loss);
-  $('rCommute').textContent = fmt(commute);
-  $('rFaultLabel').textContent = `(${fault}% 공제)`;
-  $('rFaultDeduct').textContent = '-' + fmt(deduct);
-  $('rFaultDeduct').className = 'mono fault-amt' + (fault > 0 ? ' has-fault' : '');
-  $('rFinal').textContent = fmt(finalAmt);
-  $('totalOut').textContent = fmt(finalAmt);
-
-  if (grade >= 12 && state.policy === 'after') {
-    $('rFuture').textContent = '미인정(실제 치료비 보장)';
-    $('policyAlert').style.display = 'block';
-    $('heroNote').textContent = '2026.10.25 이후 계약은 12~14급 향후치료비 대신 치료 완료 시까지 실제 치료비를 보장합니다.';
-  } else if (grade >= 12 && state.policy === 'before') {
-    $('rFuture').textContent = '조기합의 시 협의 가능';
-    $('policyAlert').style.display = 'none';
-    $('heroNote').textContent = '이전 계약은 조기 합의 시 향후치료비 명목 협의 여지가 있으나, 완치 전 섣부른 합의는 주의해야 합니다.';
-  } else {
-    $('rFuture').textContent = '1~11급 객관적 치료비 별도';
-    $('policyAlert').style.display = 'none';
-    $('heroNote').textContent = '1~11급은 위 항목 외에 향후치료비 및(1~5급 시) 간병비가 추가 산정될 수 있습니다.';
-  }
-
-  renderExtras(alimony, loss, commute, fault, subtotal, finalAmt);
-}
-
-$('grade').addEventListener('change', calc);
-$('hospDays').addEventListener('input', calc);
-$('outDays').addEventListener('input', calc);
-$('monthlyIncome').addEventListener('input', calc);
-
-$('fault').addEventListener('input', e => {
-  document.querySelectorAll('[data-fault]').forEach(b => {
-    b.classList.toggle('active', Number(b.dataset.fault) === Number(e.target.value));
-  });
-  calc();
-});
-
-document.querySelectorAll('[data-fault]').forEach(btn => {
-  btn.addEventListener('click', () => {
-    $('fault').value = btn.dataset.fault;
-    document.querySelectorAll('[data-fault]').forEach(b => b.classList.remove('active'));
-    btn.classList.add('active');
-    calc();
-  });
-});
-
-document.querySelectorAll('[data-job]').forEach(btn => {
-  btn.addEventListener('click', () => {
-    state.job = btn.dataset.job;
-    document.querySelectorAll('[data-job]').forEach(b => b.classList.remove('active'));
-    btn.classList.add('active');
-    $('incomeField').style.display = state.job === 'worker' ? 'block' : 'none';
-    calc();
-  });
-});
-
-document.querySelectorAll('[data-policy]').forEach(btn => {
-  btn.addEventListener('click', () => {
-    state.policy = btn.dataset.policy;
-    document.querySelectorAll('[data-policy]').forEach(b => b.classList.remove('active'));
-    btn.classList.add('active');
-    calc();
-  });
-});
-
-/* ---------------- 결과 게이지 · 인쇄 조건 ---------------- */
-function renderExtras(alimony, loss, commute, fault, subtotal, finalAmt) {
-  const base = subtotal > 0 ? subtotal : 1;
-  $('mixAlimony').style.width = (alimony / base * 100) + '%';
-  $('mixLoss').style.width = (loss / base * 100) + '%';
-  $('mixCommute').style.width = (commute / base * 100) + '%';
-  $('mixTotal').textContent = '항목 합계 ' + fmt(subtotal);
-  $('mixAlimonyVal').textContent = fmt(alimony);
-  $('mixLossVal').textContent = fmt(loss);
-  $('mixCommuteVal').textContent = fmt(commute);
-
-  const keep = 100 - fault;
-  const safe = fault === 0;
-  $('rateKeepBar').style.width = keep + '%';
-  $('rateCutBar').style.width = fault + '%';
-  $('rateKeepBar').className = safe ? 'keep safe' : 'keep';
-  $('lgKeep').className = safe ? 'lg-keep safe' : 'lg-keep';
-  $('rateVal').textContent = safe ? keep + '% 수령 · 무과실' : keep + '% 수령';
-  $('rateVal').className = safe ? 'tone-ok' : '';
-  $('rateKeepVal').textContent = keep + '%';
-  $('rateKeepVal').className = safe ? 'is-ok' : '';
-  $('rateCutVal').textContent = fault + '%';
-  $('rateCutVal').className = fault > 0 ? 'is-danger' : '';
-
-  const jobLabel = state.job === 'worker' ? '직장·사업자' : (state.job === 'homemaker' ? '전업주부' : '무직·학생');
-  const incomePart = state.job === 'worker' ? ' · 월 ' + (Number($('monthlyIncome').value) || 0).toLocaleString('ko-KR') + '만 원' : '';
-  const rows = [
-    ['상해등급', $('grade').value + '급'],
-    ['내 과실', fault + '%'],
-    ['입원·통원', (Number($('hospDays').value) || 0) + '일 · ' + (Number($('outDays').value) || 0) + '일'],
-    ['소득 구분', jobLabel + incomePart],
-    ['보험 계약', state.policy === 'after' ? '2026.10.25 이후' : '이전 계약'],
-    ['예상 수령액', fmt(finalAmt)]
-  ];
-  $('printSpec').innerHTML = '<div class="print-spec">' + rows.map(r =>
-    '<div><b>' + r[0] + '</b><span>' + r[1] + '</span></div>'
-  ).join('') + '</div>';
-}
-
-/* ---------------- 예시로 1초 체험 ---------------- */
-const EXAMPLES = {
-  rear: { grade: 12, fault: 0, hosp: 7, out: 35, job: 'worker', income: 320, policy: 'after', label: '추돌 · 12급' },
-  bike: { grade: 9, fault: 20, hosp: 14, out: 30, job: 'worker', income: 280, policy: 'before', label: '이륜차 · 9급' }
-};
-
-document.querySelectorAll('[data-example]').forEach(btn => {
-  btn.addEventListener('click', () => {
-    const ex = EXAMPLES[btn.dataset.example];
-    if (!ex) return;
-    $('grade').value = String(ex.grade);
-    $('fault').value = String(ex.fault);
-    $('hospDays').value = String(ex.hosp);
-    $('outDays').value = String(ex.out);
-    $('monthlyIncome').value = String(ex.income);
-    state.job = ex.job;
-    state.policy = ex.policy;
-    document.querySelectorAll('[data-fault]').forEach(b => b.classList.toggle('active', Number(b.dataset.fault) === ex.fault));
-    document.querySelectorAll('[data-job]').forEach(b => b.classList.toggle('active', b.dataset.job === ex.job));
-    document.querySelectorAll('[data-policy]').forEach(b => b.classList.toggle('active', b.dataset.policy === ex.policy));
-    $('incomeField').style.display = ex.job === 'worker' ? 'block' : 'none';
-    calc();
-    toast(ex.label + ' 예시로 계산했습니다');
-    if (window.innerWidth < 900) {
-      $('resultCard').scrollIntoView({ behavior: 'smooth', block: 'start' });
-    }
-  });
-});
-
-/* ---------------- 토스트 · 복사 · 인쇄 ---------------- */
-let toastTimer = null;
-function toast(msg) {
-  const el = $('toast');
-  if (!el) return;
-  el.textContent = msg;
-  el.classList.add('show');
-  clearTimeout(toastTimer);
-  toastTimer = setTimeout(() => el.classList.remove('show'), 2600);
-}
-
-function buildSummary() {
-  const grade = $('grade').value;
-  const fault = Number($('fault').value) || 0;
-  const jobLabel = state.job === 'worker' ? '직장·사업자' : (state.job === 'homemaker' ? '전업주부' : '무직·학생');
-  const income = state.job === 'worker' ? ' · 월 ' + (Number($('monthlyIncome').value) || 0).toLocaleString('ko-KR') + '만 원' : '';
-  return [
-    '[리턴키] 교통사고 예상 합의금 요약',
-    '· 상해등급 ' + grade + '급 · 내 과실 ' + fault + '%',
-    '· 입원 ' + (Number($('hospDays').value) || 0) + '일 · 통원 ' + (Number($('outDays').value) || 0) + '일 · ' + jobLabel + income,
-    '· 보험계약 ' + (state.policy === 'after' ? '2026.10.25 이후' : '이전 계약'),
-    '',
-    '· 부상 위자료 ' + $('rAlimony').textContent,
-    '· 휴업손해 ' + $('rLoss').textContent,
-    '· 통원 교통비 ' + $('rCommute').textContent,
-    '· 과실 공제 ' + $('rFaultDeduct').textContent,
-    '= 과실 반영 후 예상액 ' + $('rFinal').textContent,
-    '',
-    '※ 2026 자동차보험 표준약관 기준 참고용 계산입니다. 법률·손해사정 자문이 아닙니다.',
-    '출처: https://returnkey-rab.github.io/'
-  ].join('\n');
-}
-
-function copyToClipboard(text) {
-  return new Promise(resolve => {
-    if (navigator.clipboard && navigator.clipboard.writeText) {
-      navigator.clipboard.writeText(text).then(() => resolve(true), () => resolve(fallbackCopy(text)));
-      return;
-    }
-    resolve(fallbackCopy(text));
-  });
-}
-
-function fallbackCopy(text) {
-  const ta = document.createElement('textarea');
-  ta.value = text;
-  ta.setAttribute('readonly', '');
-  ta.style.position = 'fixed';
-  ta.style.top = '-1000px';
-  ta.style.opacity = '0';
-  document.body.appendChild(ta);
-  ta.select();
-  let ok = false;
-  try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
-  document.body.removeChild(ta);
-  return ok;
-}
-
-$('copySummary').addEventListener('click', () => {
-  copyToClipboard(buildSummary()).then(ok => {
-    toast(ok ? '결과 요약을 복사했습니다' : '복사가 차단되었습니다 · 인쇄나 직접 선택을 이용하세요');
-  });
-});
-
-$('printBtn').addEventListener('click', () => { window.print(); });
-
-(function initPrintDate() {
-  const d = new Date();
-  $('printDate').textContent = d.getFullYear() + '. ' + (d.getMonth() + 1) + '. ' + d.getDate() + '. 기준 출력';
-})();
-
-calc();
-</script>
 </body>
 </html>
