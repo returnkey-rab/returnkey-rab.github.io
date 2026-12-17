@@ -462,6 +462,48 @@
     .topnav a { font-size: 11px; }
     .topnav a.nav-cta { display: none; }
   }
+
+  /* ---------- 2027 빅세일 캘린더 배너 ---------- */
+  .cal-band {
+    display: grid;
+    gap: 3px;
+    padding: 17px 19px 16px;
+    border: 1px solid #A7F3D0;
+    border-left: 4px solid #059669;
+    border-radius: 16px;
+    background:
+      radial-gradient(340px 150px at 100% 0%, rgba(16, 185, 129, .13), transparent 72%),
+      linear-gradient(135deg, #FFFFFF 0%, #F2FBF7 100%);
+    text-decoration: none;
+    color: inherit;
+    box-shadow: 0 1px 2px rgba(15, 23, 42, .04), 0 14px 34px -26px rgba(5, 150, 105, .6);
+  }
+  .cal-band:hover, .cal-band:focus-visible { border-color: #059669; }
+  .cal-band-tag {
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: .07em;
+    color: #047857;
+  }
+  .cal-band-t {
+    font-size: 15.5px;
+    font-weight: 800;
+    letter-spacing: -.02em;
+    line-height: 1.35;
+    color: #0F172A;
+  }
+  .cal-band-d {
+    margin-top: 2px;
+    font-size: 12px;
+    line-height: 1.6;
+    color: #64748B;
+  }
+  .cal-band-go {
+    margin-top: 7px;
+    font-size: 12px;
+    font-weight: 800;
+    color: #1D4ED8;
+  }
 </style>
 <link rel="stylesheet" href="/assets/pro.css?v=20261214b">
 </head>
@@ -711,6 +753,13 @@
   </div>
 
   <div class="promo-band">
+      <a class="cal-band" href="/sale-calendar.html">
+        <span class="cal-band-tag">2027 쇼핑 캘린더</span>
+        <b class="cal-band-t">쿠팡·올리브영·네이버·SSG 빅세일 31건, 한 장에 정리했습니다</b>
+        <span class="cal-band-d">3·6·9·12월 올영세일, 7·11월 와우 멤버스데이, 5·11월 빅스마일데이까지. 12개월 달력과 회차별 준비 순서, 플랫폼 필터.</span>
+        <span class="cal-band-go">캘린더 열기 →</span>
+      </a>
+
       <div class="kit-banner">
         <div class="kit-top">
           <span class="kit-tag">포스타입 리턴키 실무노트 · 12,000P</span>
@@ -740,6 +789,7 @@
       <a href="/notice.html">내용증명 작성기</a>
       <a href="/severance.html">퇴직금·실업급여 계산기</a>
       <a href="/insurance.html">보험금 청구 시효 체크기</a>
+      <a href="/sale-calendar.html">2027 빅세일 캘린더</a>
     </div>
     <div class="footer-links">
       <a href="https://returnkey.tistory.com/category/%EB%B3%B4%ED%97%98%C2%B7%EC%86%90%ED%95%B4%EC%82%AC%EC%A0%95" target="_blank" rel="noopener">교통사고·보험 실무 가이드</a>
