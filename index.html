@@ -102,10 +102,10 @@
   .top-nav a.top-blog { color: var(--muted); font-weight: 600; }
 
   /* ---------- 히어로 ---------- */
-  .hero { max-width: var(--max); margin: 0 auto; padding: 56px 22px 46px; display: grid; grid-template-columns: 1.35fr .95fr; gap: 44px; align-items: end; }
+  .hero { max-width: var(--max); margin: 0 auto; padding: 56px 22px 46px; display: grid; grid-template-columns: 1.46fr .84fr; gap: 44px; align-items: end; }
   .kicker { margin: 0 0 18px; font-size: 11.5px; font-weight: 800; letter-spacing: .18em; color: var(--muted); text-transform: uppercase; }
   .kicker span { color: var(--accent); }
-  .hero h1 { font-family: var(--disp); font-weight: 700; font-size: clamp(30px, 4.4vw, 52px); line-height: 1.24; letter-spacing: -.035em; margin: 0 0 20px; color: var(--ink); }
+  .hero h1 { font-family: var(--disp); font-weight: 700; font-size: clamp(30px, 4.2vw, 48px); line-height: 1.24; letter-spacing: -.035em; margin: 0 0 20px; color: var(--ink); }
   .hero h1 em { font-style: normal; color: var(--accent); }
   .lede { margin: 0; max-width: 560px; font-size: 15.5px; line-height: 1.75; color: var(--ink-2); }
   .hero-index { border-top: 2px solid var(--ink); display: grid; }
@@ -145,6 +145,7 @@
   .tool-foot { margin-top: auto; padding-top: 12px; border-top: 1px solid var(--line); display: flex; align-items: center; justify-content: space-between; gap: 10px; font-size: 11.5px; font-weight: 600; color: var(--muted); }
   .tool-foot .go { color: var(--ink); font-weight: 800; white-space: nowrap; }
   .tool:hover .go { color: var(--accent); }
+  .tool-wide { grid-column: 1 / -1; min-height: 0; }
 
   .cal {
     display: grid; grid-template-columns: 1fr auto; gap: 22px; align-items: center;
@@ -256,6 +257,7 @@
     .sec { padding-left: 16px; padding-right: 16px; }
     .tool-grid { grid-template-columns: 1fr; }
     .tool { min-height: 0; }
+    .tool-wide { grid-column: auto; }
     .cal { grid-template-columns: 1fr; gap: 16px; padding: 22px 18px 22px 16px; }
     .cal-go { justify-self: start; }
     .feature-l, .feature-r { padding: 24px 20px 22px; }
@@ -354,7 +356,7 @@
         <span class="tool-foot"><span>2026 최저임금 기준 · 상한 68,100원</span><span class="go">열기 →</span></span>
       </a>
 
-      <a class="tool" href="/insurance.html">
+      <a class="tool tool-wide" href="/insurance.html">
         <span class="tool-top"><span class="tool-num">05</span><span class="tool-tag">체크기</span></span>
         <h3>보험금 청구 소멸시효·부지급 체크기</h3>
         <p>상법 제662조 3년 소멸시효 D-day와 부지급·삭감 사유 7개를 점검하고 쟁점별 준비 서류를 정리합니다.</p>
@@ -403,82 +405,84 @@
       <div class="lab-cols">
         <div class="panel">
           <div class="panel-head">
-            <h3>크몽 실무 키트</h3>
-            <span>판매중 3종</span>
+            <h3>실무 키트</h3>
+            <span>크몽 · 포스타입</span>
           </div>
+
+          <p class="sub-k">크몽 · 판매중 3종</p>
           <a class="row" href="https://kmong.com/gig/895621" target="_blank" rel="noopener">
-            <span class="row-main">
+            <div class="row-main">
               <h4>교통사고 합의금 후려치기 막는 계산+서식 키트</h4>
               <p>보험사 통화 스크립트 15선 + 합의금 계산 엑셀 + 서식 6종 (29쪽)</p>
-            </span>
+            </div>
             <span class="price">24,000원</span>
           </a>
           <a class="row" href="https://kmong.com/gig/895646" target="_blank" rel="noopener">
-            <span class="row-main">
+            <div class="row-main">
               <h4>경찰 출석요구서 받고 떨릴 때 조사 생존 가이드</h4>
               <p>2026년 개정 형사소송법 대응 서식과 진술 대비 (49쪽)</p>
-            </span>
+            </div>
             <span class="price">19,000원</span>
           </a>
           <a class="row" href="https://kmong.com/gig/895661" target="_blank" rel="noopener">
-            <span class="row-main">
+            <div class="row-main">
               <h4>돈 떼이고 잠 못 잘 때 바로 보내는 내용증명</h4>
               <p>상황별 문구 40선 + 발송 절차와 다음 단계 서식 (32쪽)</p>
-            </span>
+            </div>
             <span class="price">19,000원</span>
+          </a>
+
+          <p class="sub-k">포스타입 리턴키 실무노트 · 12,000P</p>
+          <a class="row" href="https://www.postype.com/@returnkeynote/post/23867206" target="_blank" rel="noopener">
+            <div class="row-main">
+              <h4>보험금 청구·분쟁 대응 실무 키트</h4>
+              <p>부지급·삭감 사유를 조문으로 받아내는 7단계와 서식 6종 (60쪽)</p>
+            </div>
+            <span class="price">12,000P</span>
+          </a>
+          <a class="row" href="https://www.postype.com/@returnkeynote/post/23889969" target="_blank" rel="noopener">
+            <div class="row-main">
+              <h4>상속·행정 정리 키트</h4>
+              <p>부고 후 3개월, 편집 서식 6종 + 엑셀 3종 (50쪽)</p>
+            </div>
+            <span class="price">12,000P</span>
+          </a>
+          <a class="row" href="https://www.postype.com/@returnkeynote/post/23876991" target="_blank" rel="noopener">
+            <div class="row-main">
+              <h4>운전자 내 차 점검·과잉정비 방지 키트</h4>
+              <p>정비소 점검표 + 차계부 엑셀 3종</p>
+            </div>
+            <span class="price">12,000P</span>
           </a>
           <a class="panel-foot" href="https://kmong.com/@%EB%A6%AC%ED%84%B4%ED%82%A4" target="_blank" rel="noopener">크몽 리턴키 스토어 전체 보기 <span aria-hidden="true">↗</span></a>
         </div>
 
         <div class="panel">
           <div class="panel-head">
-            <h3>포스타입 리턴키 실무노트</h3>
-            <span>@returnkeynote</span>
+            <h3>2027 정보형 달력과 단품</h3>
+            <span>포스타입 @returnkeynote</span>
           </div>
-
-          <p class="sub-k">실무 키트 · 12,000P</p>
-          <a class="row" href="https://www.postype.com/@returnkeynote/post/23867206" target="_blank" rel="noopener">
-            <span class="row-main">
-              <h4>보험금 청구·분쟁 대응 실무 키트</h4>
-              <p>부지급·삭감 사유를 조문으로 받아내는 7단계와 서식 6종 (60쪽)</p>
-            </span>
-            <span class="price">12,000P</span>
-          </a>
-          <a class="row" href="https://www.postype.com/@returnkeynote/post/23889969" target="_blank" rel="noopener">
-            <span class="row-main">
-              <h4>상속·행정 정리 키트</h4>
-              <p>부고 후 3개월, 편집 서식 6종 + 엑셀 3종 (50쪽)</p>
-            </span>
-            <span class="price">12,000P</span>
-          </a>
-          <a class="row" href="https://www.postype.com/@returnkeynote/post/23876991" target="_blank" rel="noopener">
-            <span class="row-main">
-              <h4>운전자 내 차 점검·과잉정비 방지 키트</h4>
-              <p>정비소 점검표 + 차계부 엑셀 3종</p>
-            </span>
-            <span class="price">12,000P</span>
-          </a>
 
           <p class="sub-k">2027 정보형 달력 · 2,900~3,900P</p>
           <a class="row" href="https://www.postype.com/@returnkeynote/post/23874855" target="_blank" rel="noopener">
-            <span class="row-main">
+            <div class="row-main">
               <h4>2027 절세 비서 달력 2종</h4>
               <p>네이비 기본판 + 개업·재물운 선물용 그린 에디션</p>
-            </span>
+            </div>
             <span class="price">3,900P</span>
           </a>
           <a class="row" href="https://www.postype.com/@returnkeynote/post/23876984" target="_blank" rel="noopener">
-            <span class="row-main">
+            <div class="row-main">
               <h4>2027 6080 인생후반전 전국판</h4>
               <p>부모님 거실에 붙이는 큰글씨 건강·생활 달력 A2 + A3 14쪽</p>
-            </span>
+            </div>
             <span class="price">2,900P</span>
           </a>
           <a class="row" href="https://www.postype.com/@returnkeynote/post/23880848" target="_blank" rel="noopener">
-            <span class="row-main">
+            <div class="row-main">
               <h4>2027 자영업 세금·노무·지원금 달력</h4>
               <p>가산세·과태료를 막는 월별 신고·지원금 체크</p>
-            </span>
+            </div>
             <span class="price">2,900P</span>
           </a>
 
