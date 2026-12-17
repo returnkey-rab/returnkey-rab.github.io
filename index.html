@@ -492,6 +492,7 @@
     line-height: 1.35;
     color: #0F172A;
   }
+  .cal-band-hot { color: #FF5722; }
   .cal-band-d {
     margin-top: 2px;
     font-size: 12px;
@@ -499,11 +500,19 @@
     color: #64748B;
   }
   .cal-band-go {
-    margin-top: 7px;
+    justify-self: start;
+    display: inline-block;
+    margin-top: 9px;
+    padding: 6px 12px;
+    border-radius: 8px;
+    background: #FF5722;
+    color: #FFFFFF;
     font-size: 12px;
     font-weight: 800;
-    color: #1D4ED8;
+    line-height: 1.2;
+    transition: background .16s ease;
   }
+  .cal-band:hover .cal-band-go, .cal-band:focus-visible .cal-band-go { background: #E64A19; }
 </style>
 <link rel="stylesheet" href="/assets/pro.css?v=20261214b">
 </head>
@@ -755,7 +764,7 @@
   <div class="promo-band">
       <a class="cal-band" href="/sale-calendar.html">
         <span class="cal-band-tag">2027 쇼핑 캘린더</span>
-        <b class="cal-band-t">쿠팡·올리브영·네이버·SSG 빅세일 31건, 한 장에 정리했습니다</b>
+        <b class="cal-band-t">쿠팡·올리브영·네이버·SSG <span class="cal-band-hot">빅세일 31건</span>, 한 장에 정리했습니다</b>
         <span class="cal-band-d">3·6·9·12월 올영세일, 7·11월 와우 멤버스데이, 5·11월 빅스마일데이까지. 12개월 달력과 회차별 준비 순서, 플랫폼 필터.</span>
         <span class="cal-band-go">캘린더 열기 →</span>
       </a>
