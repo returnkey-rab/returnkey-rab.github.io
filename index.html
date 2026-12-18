@@ -78,6 +78,21 @@
     --disp: 'Plus Jakarta Sans', 'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Malgun Gothic', 'Segoe UI', Roboto, sans-serif;
     --body: 'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Malgun Gothic', 'Segoe UI', Roboto, sans-serif;
   }
+
+  /* ---------- 6개 섹션 테마 컬러 (상단 메뉴 · 섹션 제목 · 형광펜) ---------- */
+  [data-theme="tools"] { --tc: #0F766E; --tc-deep: #0B5E57; --hl: #D1FAE5; --tc-soft: rgba(15,118,110,.45); --accent: var(--tc); --accent-deep: var(--tc-deep); --accent-soft: var(--hl); }
+  [data-theme="lab"]   { --tc: #1D4ED8; --tc-deep: #1A43BE; --hl: #DBEAFE; --tc-soft: rgba(29,78,216,.45);  --accent: var(--tc); --accent-deep: var(--tc-deep); --accent-soft: var(--hl); }
+  [data-theme="study"] { --tc: #6D28D9; --tc-deep: #5B21B6; --hl: #EDE9FE; --tc-soft: rgba(109,40,217,.45); --accent: var(--tc); --accent-deep: var(--tc-deep); --accent-soft: var(--hl); }
+  [data-theme="toon"]  { --tc: #C2410C; --tc-deep: #9A3412; --hl: #FFEDD5; --tc-soft: rgba(194,65,12,.42);  --accent: var(--tc); --accent-deep: var(--tc-deep); --accent-soft: var(--hl); }
+  [data-theme="blog"]  { --tc: #BE185D; --tc-deep: #9D174D; --hl: #FCE7F3; --tc-soft: rgba(190,24,93,.42);  --accent: var(--tc); --accent-deep: var(--tc-deep); --accent-soft: var(--hl); }
+  [data-theme="yt"]    { --tc: #B91C1C; --tc-deep: #991B1B; --hl: #FEE2E2; --tc-soft: rgba(185,28,28,.42);  --accent: var(--tc); --accent-deep: var(--tc-deep); --accent-soft: var(--hl); }
+  .hl {
+    color: var(--tc, var(--accent));
+    background: linear-gradient(transparent 52%, var(--hl, var(--accent-soft)) 52%);
+    padding: 0 4px; border-radius: 3px;
+    -webkit-box-decoration-break: clone; box-decoration-break: clone;
+  }
+  em.hl { font-style: normal; }
   * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
   html { scroll-behavior: smooth; scroll-padding-top: 78px; -webkit-text-size-adjust: 100%; }
   body {
@@ -104,8 +119,10 @@
   .brand b { font-family: var(--disp); font-size: 16px; font-weight: 800; letter-spacing: -.03em; }
   .brand i { font-family: var(--disp); font-style: normal; font-size: 10px; font-weight: 700; letter-spacing: .14em; color: var(--muted); text-transform: uppercase; margin-left: 6px; }
   .top-nav { display: flex; align-items: center; gap: 22px; }
-  .top-nav a { font-size: 13px; font-weight: 700; text-decoration: none; color: var(--ink-2); padding: 6px 0; border-bottom: 2px solid transparent; white-space: nowrap; }
+  .top-nav a { font-size: 13px; font-weight: 700; text-decoration: none; color: var(--ink-2); padding: 6px 0; border-bottom: 2px solid transparent; white-space: nowrap; flex: 0 0 auto; }
   .top-nav a:hover { border-bottom-color: var(--accent); color: var(--ink); }
+  .top-nav a[data-theme] { color: var(--tc); font-weight: 700; border-radius: 3px 3px 0 0; transition: background .15s ease, border-color .15s ease; }
+  .top-nav a[data-theme]:hover { color: var(--tc); border-bottom-color: var(--tc); background: linear-gradient(transparent 62%, var(--hl) 62%); }
   .top-nav a.top-blog { color: var(--muted); font-weight: 600; }
 
   /* ---------- 히어로 ---------- */
@@ -120,6 +137,9 @@
   .hero-index a:hover { background: var(--paper-2); padding-left: 10px; padding-right: 10px; }
   .hero-index .idx { font-family: var(--disp); font-size: 22px; font-weight: 700; letter-spacing: -.02em; color: var(--faint); line-height: 1; }
   .hero-index a:hover .idx { color: var(--accent); }
+  .hero-index a[data-theme] .idx, .hero-index a[data-theme] .arr { color: var(--tc); }
+  .hero-index a[data-theme]:hover { background: var(--hl); }
+  .hero-index a[data-theme]:hover .idx { color: var(--tc); }
   .hero-index b { display: block; font-family: var(--disp); font-size: 19px; font-weight: 700; letter-spacing: -.03em; line-height: 1.3; }
   .hero-index small { display: block; font-size: 12px; color: var(--muted); margin-top: 3px; line-height: 1.45; }
   .hero-index .arr { font-size: 18px; line-height: 1; color: var(--ink); }
@@ -149,7 +169,7 @@
     box-shadow: var(--sh-1);
     transition: border-color .2s ease, transform .2s ease, box-shadow .2s ease;
   }
-  .tool:hover { border-color: rgba(255,87,34,.5); transform: translateY(-2px); box-shadow: var(--sh-2); }
+  .tool:hover { border-color: var(--tc-soft); transform: translateY(-2px); box-shadow: var(--sh-2); }
   .tool-top { display: flex; align-items: center; gap: 8px; margin-bottom: 14px; }
   .tool-num { font-family: var(--disp); font-size: 14px; font-weight: 700; letter-spacing: -.01em; color: var(--accent); }
   .tool-tag { font-family: var(--disp); font-size: 9.5px; font-weight: 800; letter-spacing: .12em; color: var(--muted); background: transparent; border: 1px solid var(--line); padding: 3px 8px; border-radius: 3px; text-transform: uppercase; }
@@ -211,7 +231,7 @@
   .panel-head { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; padding-bottom: 12px; border-bottom: 2px solid var(--ink); }
   .panel-head h3 { font-family: var(--disp); font-weight: 700; font-size: 19px; letter-spacing: -.03em; margin: 0; line-height: 1.3; }
   .panel-head span { font-size: 11px; font-weight: 700; color: var(--muted); letter-spacing: .04em; white-space: nowrap; }
-  .sub-k { margin: 20px 0 0; padding-bottom: 6px; font-size: 11px; font-weight: 800; letter-spacing: .1em; color: var(--muted); border-bottom: 1px solid var(--line); }
+  .sub-k { margin: 20px 0 0; padding-bottom: 6px; font-size: 11px; font-weight: 800; letter-spacing: .1em; color: var(--tc, var(--muted)); border-bottom: 1px solid var(--line); }
   .row { display: flex; align-items: flex-start; justify-content: space-between; gap: 14px; padding: 13px 0; border-bottom: 1px solid var(--line); text-decoration: none; }
   .row-main { min-width: 0; }
   .row h4 { margin: 0; font-size: 14.5px; font-weight: 700; line-height: 1.45; letter-spacing: -.015em; }
@@ -235,7 +255,7 @@
   /* ---------- 스터디센스 ---------- */
   .study-cols { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; align-items: start; }
   .soon { display: grid; grid-template-columns: 1.05fr .95fr; gap: 26px; margin-top: 22px; padding: 26px 28px; background: var(--paper-2); border: 1px dashed #C9C5BA; border-radius: 4px; }
-  .soon-k { display: block; margin-bottom: 8px; font-size: 11px; font-weight: 800; letter-spacing: .1em; color: var(--muted); }
+  .soon-k { display: block; margin-bottom: 8px; font-size: 11px; font-weight: 800; letter-spacing: .1em; color: var(--tc, var(--muted)); }
   .soon h3 { font-family: var(--disp); font-weight: 700; font-size: 22px; letter-spacing: -.03em; line-height: 1.35; margin: 0 0 8px; }
   .soon p { margin: 0; font-size: 13px; line-height: 1.7; color: var(--ink-2); }
   .soon-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; }
@@ -246,7 +266,7 @@
 
   .channels { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin-top: 22px; }
   .channel { position: relative; display: grid; gap: 3px; padding: 17px 18px 16px; border: 1px solid var(--line-soft); border-radius: 6px; text-decoration: none; background: linear-gradient(180deg, #FFFFFF 0%, #FDFCFA 100%); box-shadow: var(--sh-1); transition: border-color .2s ease, background .2s ease, transform .2s ease, box-shadow .2s ease; }
-  .channel:hover { border-color: rgba(255,87,34,.5); transform: translateY(-2px); box-shadow: var(--sh-2); }
+  .channel:hover { border-color: var(--tc-soft); transform: translateY(-2px); box-shadow: var(--sh-2); }
   .ch-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 6px; }
   .channel .ch-k { font-family: var(--disp); font-size: 9.5px; font-weight: 800; letter-spacing: .14em; color: var(--muted); text-transform: uppercase; }
   .channel .ch-ico { width: 18px; height: 18px; flex: 0 0 18px; color: var(--faint); transition: color .2s ease; }
@@ -275,7 +295,7 @@
   .ep-list li:last-child a { border-bottom: 0; }
   .ep-list a:hover { background: var(--paper-2); }
   .ep-n { justify-self: start; padding: 3px 8px; border: 1px solid var(--line); border-radius: 3px; font-size: 9.5px; font-weight: 800; letter-spacing: .06em; color: var(--muted); white-space: nowrap; }
-  .ep-n.latest { border-color: rgba(255,87,34,.38); background: var(--accent-soft); color: var(--accent-deep); }
+  .ep-n.latest { border-color: var(--tc-soft); background: var(--accent-soft); color: var(--accent-deep); }
   .ep-list b { display: block; font-size: 13.5px; font-weight: 700; line-height: 1.45; letter-spacing: -.015em; }
   .ep-list small { display: block; margin-top: 3px; font-size: 11.5px; line-height: 1.5; color: var(--muted); }
   .ep-go { font-size: 11px; font-weight: 800; color: var(--faint); white-space: nowrap; display: inline-flex; align-items: center; gap: 3px; transition: color .18s ease, transform .18s ease; }
@@ -294,7 +314,7 @@
   /* ---------- 05 블로그·디자인 ---------- */
   .blog-cols { display: grid; grid-template-columns: 1.16fr .84fr; gap: 22px; align-items: stretch; }
   .blog-card { position: relative; display: flex; flex-direction: column; background: linear-gradient(180deg, #FFFFFF 0%, #FCFBF8 100%); border: 1px solid var(--line-soft); border-radius: 8px; padding: 26px 26px 22px; box-shadow: var(--sh-1); transition: transform .2s ease, box-shadow .2s ease, border-color .2s ease; }
-  .blog-card:hover { transform: translateY(-2px); box-shadow: var(--sh-2); border-color: rgba(255,87,34,.32); }
+  .blog-card:hover { transform: translateY(-2px); box-shadow: var(--sh-2); border-color: var(--tc-soft); }
   .blog-ico { display: inline-flex; align-items: center; justify-content: center; width: 34px; height: 34px; margin-bottom: 16px; border: 1px solid var(--line); border-radius: 9px; background: #fff; color: var(--ink); box-shadow: 0 1px 1px rgba(17,17,17,.03); }
   .blog-ico svg { width: 17px; height: 17px; }
   .blog-card h3 { font-family: var(--disp); font-weight: 700; font-size: clamp(21px, 2.4vw, 26px); line-height: 1.34; letter-spacing: -.03em; margin: 0 0 10px; }
@@ -309,7 +329,7 @@
   .miri-note { margin: auto 0 0; padding-top: 18px; font-size: 11.5px; line-height: 1.62; color: var(--muted); }
   .miri-note .pill { margin-bottom: 8px; }
   .pill { display: inline-flex; align-items: center; gap: 6px; padding: 4px 10px; border: 1px dashed var(--line); border-radius: 999px; font-size: 10px; font-weight: 800; letter-spacing: .06em; color: var(--muted); }
-  .pill.now { border-style: solid; border-color: rgba(255,87,34,.35); background: var(--accent-soft); color: var(--accent-deep); }
+  .pill.now { border-style: solid; border-color: var(--tc-soft); background: var(--accent-soft); color: var(--accent-deep); }
 
   /* ---------- 유튜브 ---------- */
   .channels.yt5 { grid-template-columns: repeat(5, minmax(0, 1fr)); margin-top: 0; }
@@ -389,12 +409,12 @@
       <span><b>리턴키 웍스</b><i>ReturnKey Works</i></span>
     </a>
     <nav class="top-nav" aria-label="주요 영역">
-      <a href="#tools">무료 도구</a>
-      <a href="#lab">리턴키 실무</a>
-      <a href="#study">스터디센스</a>
-      <a href="#toon">웹툰·만화</a>
-      <a href="#blog">블로그·디자인</a>
-      <a href="#youtube">유튜브</a>
+      <a href="#tools" data-theme="tools">무료 도구</a>
+      <a href="#lab" data-theme="lab">리턴키 실무</a>
+      <a href="#study" data-theme="study">스터디센스</a>
+      <a href="#toon" data-theme="toon">웹툰·만화</a>
+      <a href="#blog" data-theme="blog">블로그·디자인</a>
+      <a href="#youtube" data-theme="yt">유튜브</a>
       <a class="top-blog" href="https://returnkey.tistory.com/" target="_blank" rel="noopener">티스토리 <span aria-hidden="true">↗</span></a>
     </nav>
   </div>
@@ -410,32 +430,32 @@
       <p class="lede">리턴키 웍스는 막막한 서류와 시험을 스스로 정리하게 돕는 자료실입니다. 계산기와 작성기 5종, 2027 빅세일 캘린더는 회원가입 없이 무료로 열리고 법률·보험 실무 키트와 학습 자료는 크몽과 포스타입에서 판매합니다. 생활법률 컷툰은 포스타입에 무료로 연재합니다.</p>
     </div>
     <nav class="hero-index" aria-label="여섯 영역 바로가기">
-      <a href="#tools">
+      <a href="#tools" data-theme="tools">
         <span class="idx">01</span>
         <span><b>무료 도구</b><small>계산기·작성기 5종 · 2027 빅세일 캘린더</small></span>
         <span class="arr" aria-hidden="true">→</span>
       </a>
-      <a href="#lab">
+      <a href="#lab" data-theme="lab">
         <span class="idx">02</span>
         <span><b>리턴키 실무</b><small>문서 편집 대행 · 법률·보험 키트 · 2027 정보형 달력</small></span>
         <span class="arr" aria-hidden="true">→</span>
       </a>
-      <a href="#study">
+      <a href="#study" data-theme="study">
         <span class="idx">03</span>
         <span><b>스터디센스</b><small>한능검 · 공인중개사 · 중·고등 내신 · 대학생 과제</small></span>
         <span class="arr" aria-hidden="true">→</span>
       </a>
-      <a href="#toon">
+      <a href="#toon" data-theme="toon">
         <span class="idx">04</span>
         <span><b>웹툰·만화</b><small>리턴키 컷툰 무료 연재 · 도화지랩 배경 소스</small></span>
         <span class="arr" aria-hidden="true">→</span>
       </a>
-      <a href="#blog">
+      <a href="#blog" data-theme="blog">
         <span class="idx">05</span>
         <span><b>블로그·디자인</b><small>네이버 블로그 글 · 디자인허브 손글씨</small></span>
         <span class="arr" aria-hidden="true">→</span>
       </a>
-      <a href="#youtube">
+      <a href="#youtube" data-theme="yt">
         <span class="idx">06</span>
         <span><b>유튜브</b><small>쇼츠 네 채널 · 음악 한 채널</small></span>
         <span class="arr" aria-hidden="true">→</span>
@@ -447,10 +467,10 @@
   </section>
 
   <!-- ===== 01 무료 도구 & 캘린더 ===== -->
-  <section class="sec" id="tools" aria-labelledby="tools-h">
+  <section class="sec" id="tools" data-theme="tools" aria-labelledby="tools-h">
     <div class="sec-head">
       <p class="sec-meta"><b>01</b><span class="slash" aria-hidden="true">/</span> FREE TOOLS</p>
-      <h2 id="tools-h">무료 실무 도구와 캘린더</h2>
+      <h2 id="tools-h"><span class="hl">무료 실무 도구</span>와 캘린더</h2>
       <p class="sec-desc">숫자와 날짜를 넣으면 계산과 초안이 브라우저 안에서 끝납니다. 입력한 내용은 서버로 보내지 않고, 로그인도 필요 없습니다.</p>
     </div>
 
@@ -494,7 +514,7 @@
     <a class="cal" href="/sale-calendar.html">
       <div class="cal-copy">
         <span class="cal-k">2027 SHOPPING CALENDAR</span>
-        <h3>2027 쇼핑 빅세일 <em>31건</em>, 12개월 달력으로</h3>
+        <h3>2027 쇼핑 빅세일 <em class="hl">31건</em>, 12개월 달력으로</h3>
         <p>쿠팡 와우 멤버스데이, 올리브영 올영세일, 네이버·SSG·G마켓의 정기 세일을 2026년 실제 일정을 근거로 정리했습니다. 회차별 준비 순서와 플랫폼 필터까지 한 페이지에 있습니다.</p>
       </div>
       <span class="cal-go">캘린더 열기 →</span>
@@ -504,11 +524,11 @@
   </section>
 
   <!-- ===== 02 리턴키 실무 ===== -->
-  <section class="band" id="lab" aria-labelledby="lab-h">
+  <section class="band" id="lab" data-theme="lab" aria-labelledby="lab-h">
     <div class="band-in">
       <div class="sec-head">
         <p class="sec-meta"><b>02</b><span class="slash" aria-hidden="true">/</span> RETURNKEY PRACTICE</p>
-        <h2 id="lab-h">리턴키 실무 <small>법률 · 보험 · 문서편집</small></h2>
+        <h2 id="lab-h"><span class="hl">리턴키 실무</span> <small>법률 · 보험 · 문서편집</small></h2>
         <p class="sec-desc">법령과 약관을 조문 단위로 대조해 만든 실무 자료입니다. 결제와 파일 전달은 크몽과 포스타입에서 진행하고 문서 편집은 크몽에서 1:1로 맡길 수 있습니다.</p>
       </div>
 
@@ -535,7 +555,7 @@
         </div>
         <figcaption class="preview-cap">
           <p class="preview-k">실제 자료 미리보기</p>
-          <h3>받으실 PDF 원본을 그대로 보여드립니다</h3>
+          <h3>받으실 <span class="hl">PDF 원본</span>을 그대로 보여드립니다</h3>
           <p>왼쪽부터 2027 절세 비서 달력 12개월 한 장, 2027 6080 인생후반전 달력 1월, 교통사고 실전 대응 키트 표지입니다. 결제하면 같은 파일을 그대로 내려받습니다.</p>
           <ul class="preview-list">
             <li><b>2027 절세 비서 달력</b><span>세금 일정 48건 · 절세 체크 4종 · 72일 표기</span><strong>3,900P</strong></li>
@@ -651,10 +671,10 @@
   </section>
 
   <!-- ===== 03 스터디센스 ===== -->
-  <section class="sec" id="study" aria-labelledby="study-h">
+  <section class="sec" id="study" data-theme="study" aria-labelledby="study-h">
     <div class="sec-head">
       <p class="sec-meta"><b>03</b><span class="slash" aria-hidden="true">/</span> STUDY SENSE</p>
-      <h2 id="study-h">스터디센스 <small>학습 · 자격증</small></h2>
+      <h2 id="study-h"><span class="hl">스터디센스</span> <small>학습 · 자격증</small></h2>
       <p class="sec-desc">시험 준비와 내신을 혼자 정리할 수 있게 만든 요약노트와 예상문제입니다. 지금 판매 중인 자료만 크몽과 포스타입에 연결했고 한능검 1급과 공인중개사 1차는 판매를 준비하고 있습니다.</p>
     </div>
 
@@ -798,11 +818,11 @@
   </section>
 
   <!-- ===== 04 웹툰·만화 ===== -->
-  <section class="band" id="toon" aria-labelledby="toon-h">
+  <section class="band" id="toon" data-theme="toon" aria-labelledby="toon-h">
     <div class="band-in">
       <div class="sec-head">
         <p class="sec-meta"><b>04</b><span class="slash" aria-hidden="true">/</span> WEBTOON &amp; COMICS</p>
-        <h2 id="toon-h">웹툰·만화 <small>리턴키 컷툰 · 도화지랩</small></h2>
+        <h2 id="toon-h"><span class="hl">웹툰·만화</span> <small>리턴키 컷툰 · 도화지랩</small></h2>
         <p class="sec-desc">모르면 손해 보는 생활 속 법·보상 이야기를 8컷 만화로 풀었습니다. 읽는 데는 돈이 들지 않고, 만화에서 다룬 사건은 아래 무료 도구로 내 조건을 바로 대입해 볼 수 있습니다.</p>
       </div>
 
@@ -814,7 +834,7 @@
           </figure>
           <div class="toon-body">
             <span class="eyebrow">무료 연재 · 화·금 14:00 · 8컷</span>
-            <h3><em>「리턴키 컷툰」</em><br>생활법률·손해사정 웹툰</h3>
+            <h3><em class="hl">「리턴키 컷툰」</em><br>생활법률·손해사정 웹툰</h3>
             <p>가벼운 접촉사고 합의, 전세 계약서의 한 줄, 권고사직 사직서처럼 잘못 사인하면 되돌리기 어려운 순간을 실제 사례에서 각색했습니다. 포스타입에 1~3화가 전체 무료로 올라와 있습니다.</p>
           </div>
           <ul class="ep-list">
@@ -904,10 +924,10 @@
   </section>
 
   <!-- ===== 05 블로그·디자인 ===== -->
-  <section class="sec" id="blog" aria-labelledby="blog-h">
+  <section class="sec" id="blog" data-theme="blog" aria-labelledby="blog-h">
     <div class="sec-head">
       <p class="sec-meta"><b>05</b><span class="slash" aria-hidden="true">/</span> BLOG &amp; DESIGN</p>
-      <h2 id="blog-h">블로그·디자인 <small>네이버 블로그 · 미리캔버스</small></h2>
+      <h2 id="blog-h"><span class="hl">블로그·디자인</span> <small>네이버 블로그 · 미리캔버스</small></h2>
       <p class="sec-desc">자료 밖에서 쓴 글과 직접 쓴 손글씨입니다. 검색 키워드 하나에 경험을 보태는 글을 쓰고, 그 글씨와 그림은 디자인 요소로 만들어 올리고 있습니다.</p>
     </div>
 
@@ -915,7 +935,7 @@
       <article class="blog-card">
         <span class="blog-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6.5 3.5h9L19 7v13.5H6.5z"/><path d="M9.5 9h6.5"/><path d="M9.5 12.5h6.5"/><path d="M9.5 16h4"/></svg></span>
         <span class="eyebrow">NAVER BLOG · 닉네임 리턴키</span>
-        <h3>고전·인문, 자녀교육·사회,<br>사색여행·일상 <em>에세이</em></h3>
+        <h3>고전·인문, 자녀교육·사회,<br>사색여행·일상 <em class="hl">에세이</em></h3>
         <p>법률·보험 자료 너머의 이야기입니다. 책 한 권에서 시작한 생각, 아이를 키우며 겪은 일, 다녀온 길의 풍경을 키워드 하나씩 잡아 씁니다. 막힘없는 정답보다 그 자리에 있던 사람의 온도를 남기는 쪽입니다.</p>
         <ul class="kv-list">
           <li><b>고전·인문</b><span>책 한 줄에서 시작한 생각과 사람 이야기</span></li>
@@ -931,7 +951,7 @@
       <article class="blog-card">
         <span class="blog-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.5a8.5 8.5 0 1 0 0 17c1.4 0 2.2-.9 2.2-2 0-.5-.2-.9-.2-1.3 0-.9.6-1.6 1.6-1.6h1.4c2.5 0 4.5-1.9 4.5-4.4 0-4.2-4.2-7.7-9.5-7.7z"/><circle cx="8.5" cy="10" r=".9"/><circle cx="12" cy="7.6" r=".9"/><circle cx="15.6" cy="10.2" r=".9"/></svg></span>
         <span class="eyebrow mut">DESIGNHUB · 미리캔버스</span>
-        <h3>붓펜 <em>손글씨</em> 도안과<br>일러스트 요소</h3>
+        <h3>붓펜 <em class="hl">손글씨</em> 도안과<br>일러스트 요소</h3>
         <p>직접 쓴 붓펜 글씨와 직접 그린 그림을 투명 PNG·SVG 도안으로 바꿔 올립니다. 가게의 명절 카드, 감사 스티커, 가정통신문과 현수막처럼 손글씨가 필요한 자리에 쓰입니다.</p>
         <ul class="kv-list">
           <li><b>손글씨</b><span>붓펜으로 쓴 문구 도안 · 흰색·금색·빨간색 변형</span></li>
@@ -946,11 +966,11 @@
   </section>
 
   <!-- ===== 06 유튜브 다촛 채널 ===== -->
-  <section class="band" id="youtube" aria-labelledby="yt-h">
+  <section class="band" id="youtube" data-theme="yt" aria-labelledby="yt-h">
     <div class="band-in">
       <div class="sec-head">
         <p class="sec-meta"><b>06</b><span class="slash" aria-hidden="true">/</span> YOUTUBE</p>
-        <h2 id="yt-h">유튜브 <em>다섯 채널</em> <small>쇼츠 4 · 음악 1</small></h2>
+        <h2 id="yt-h"><span class="hl">유튜브 다섯 채널</span> <small>쇼츠 4 · 음악 1</small></h2>
         <p class="sec-desc">1분 남짓한 쇼츠로 살면서 한 번은 쓸 지식과 안전 수칙을 전하고, 마지막 한 채널은 공부·작업에 깔아 두는 음악을 올립니다. 아이에게 남길 이야기라는 마음으로 만듭니다.</p>
       </div>
 
