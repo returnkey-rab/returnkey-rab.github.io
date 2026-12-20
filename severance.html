@@ -165,6 +165,19 @@
     .two-col { grid-template-columns: 1fr; }
     .seg-4 { grid-template-columns: repeat(2, 1fr); }
   }
+
+  /* ---------- 실시간 방문자 수 배지 (Abacus 공개 카운터) ---------- */
+  .visits { display: inline-flex; align-items: center; gap: 8px; margin: 2px 0 12px; padding: 7px 15px 7px 12px; border: 1px solid #DBEAFE; border-radius: 999px; background: #FFFFFF; font-size: 12px; font-weight: 700; letter-spacing: -.005em; line-height: 1; color: #475569; white-space: nowrap; transition: opacity .25s ease; }
+  .visits[hidden] { display: none; }
+  .visits-dot { flex: 0 0 6px; width: 6px; height: 6px; border-radius: 50%; background: #10B981; animation: visitsPulse 2.4s ease-out infinite; }
+  @keyframes visitsPulse { 0% { box-shadow: 0 0 0 0 rgba(16,185,129,.55); } 72%, 100% { box-shadow: 0 0 0 6px rgba(16,185,129,0); } }
+  .visits-eye { flex: 0 0 15px; width: 15px; height: 15px; color: #059669; }
+  .visits-body { display: inline-flex; align-items: center; gap: 5px; }
+  .visits b { font-weight: 800; font-size: 12.5px; letter-spacing: -.01em; color: #0F172A; font-variant-numeric: tabular-nums; }
+  .visits .v-sep { color: #CBD5E1; margin: 0 2px; }
+  .visits[data-state="loading"] .visits-body { color: #94A3B8; }
+  @media (prefers-reduced-motion: reduce) { .visits-dot { animation: none; } }
+  @media print { .visits { display: none !important; } }
 </style>
 <link rel="stylesheet" href="/assets/pro.css?v=20261214b">
 <!-- Google tag (gtag.js) -->
@@ -568,6 +581,11 @@
       <b>2026.12 현행 법령 기준</b> · 일반 법률 정보 안내이며 법률 자문이 아닙니다.<br>
       본 페이지의 도구는 공개된 법령을 정리한 참고용 정보로, 개별 사건의 노무·법률 상담을 대신하지 않습니다.
     </p>
+    <div class="visits" id="visits" data-state="loading" role="status" aria-live="polite" title="오늘과 전체 방문자 수를 실시간으로 집계합니다" hidden>
+      <span class="visits-dot" aria-hidden="true"></span>
+      <svg class="visits-eye" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>
+      <span class="visits-body" id="visitsBody">방문자 집계 중</span>
+    </div>
     <p class="footer-copy">© 2026 RETURNKEY WORKS · 리턴키 웍스<br>방문 통계 분석을 위해 Google Analytics를 사용하며 개인을 식별하는 정보는 수집하지 않습니다.</p>
   </footer>
 </div>
@@ -956,6 +974,102 @@
   var d = new Date();
   $('printDate').textContent = d.getFullYear() + '. ' + (d.getMonth() + 1) + '. ' + d.getDate() + '. 기준 출력';
 })();
+</script>
+<script>
+  /* 실시간 공개 방문자 수 배지 — Abacus 공개 카운터(로그인·쿠키·개인정보 없음) */
+  (function () {
+    var el = document.getElementById('visits');
+    var body = document.getElementById('visitsBody');
+    if (!el || !body || !window.fetch) return;
+    var API = 'https://abacus.jasoncameron.dev';
+    var NS = 'returnkey-rab.github.io';
+    var KEY_TOTAL = 'total';
+    var DAY_FLAG = 'rk-visits-' + kstDateKey();
+    var TOTAL_FLAG = 'rk-visits-total';
+
+    function pad(n) { return (n < 10 ? '0' : '') + n; }
+    function kstDateKey() {
+      var k = new Date(Date.now() + 9 * 3600 * 1000);
+      return 'today-' + k.getUTCFullYear() + pad(k.getUTCMonth() + 1) + pad(k.getUTCDate());
+    }
+    function hide() {
+      el.style.opacity = '0';
+      window.setTimeout(function () { el.hidden = true; }, 260);
+    }
+    function fmt(n) {
+      n = Number(n);
+      if (!isFinite(n) || n < 0) return null;
+      return Math.floor(n).toLocaleString('ko-KR');
+    }
+    function addText(t) { body.appendChild(document.createTextNode(t)); }
+    function addNum(v) {
+      var b = document.createElement('b');
+      b.textContent = v;
+      body.appendChild(b);
+    }
+    function addSep() {
+      var s = document.createElement('span');
+      s.className = 'v-sep';
+      s.setAttribute('aria-hidden', 'true');
+      s.textContent = '·';
+      body.appendChild(s);
+    }
+    function render(today, total) {
+      var t = fmt(today), s = fmt(total);
+      if (t === null || s === null) { hide(); return; }
+      body.textContent = '';
+      addText('오늘 '); addNum(t); addSep(); addText('누적 '); addNum(s);
+      el.setAttribute('data-state', 'ready');
+    }
+    function call(mode, key) {
+      var url = API + '/' + mode + '/' + NS + '/' + key + '?_=' + Date.now();
+      var ctrl = ('AbortController' in window) ? new AbortController() : null;
+      var timer = ctrl ? window.setTimeout(function () { ctrl.abort(); }, 8000) : null;
+      return fetch(url, {
+        method: 'GET', mode: 'cors', credentials: 'omit', cache: 'no-store',
+        signal: ctrl ? ctrl.signal : undefined
+      }).then(function (res) {
+        return res.json().then(function (data) {
+          return { ok: res.ok, status: res.status, data: data };
+        }, function () {
+          return { ok: false, status: res.status, data: null };
+        });
+      }).then(function (r) {
+        if (timer) window.clearTimeout(timer);
+        return r;
+      }, function (err) {
+        if (timer) window.clearTimeout(timer);
+        throw err;
+      });
+    }
+    /* 같은 탭(세션) 안에서는 한 번만 +1, 이후 새로고침은 실제 서버 값을 읽어 표시 */
+    function track(key, flagName) {
+      var done = false;
+      try { done = window.sessionStorage.getItem(flagName) === '1'; } catch (e) {}
+      if (done) {
+        return call('get', key).then(function (r) {
+          if (r.ok && r.data && typeof r.data.value === 'number') return r.data.value;
+          if (r.status === 404 && key !== KEY_TOTAL) return 0;
+          return null;
+        });
+      }
+      return call('hit', key).then(function (r) {
+        if (r.ok && r.data && typeof r.data.value === 'number') {
+          try { window.sessionStorage.setItem(flagName, '1'); } catch (e) {}
+          return r.data.value;
+        }
+        return null;
+      });
+    }
+
+    el.hidden = false;
+    Promise.all([track(KEY_TOTAL, TOTAL_FLAG), track(kstDateKey(), DAY_FLAG)])
+      .then(function (v) {
+        if (v[0] === null || v[1] === null) { hide(); return; }
+        render(v[1], v[0]);
+      })
+      .catch(hide);
+  })();
 </script>
 </body>
 </html>
