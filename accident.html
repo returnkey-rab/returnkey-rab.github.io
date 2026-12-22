@@ -526,6 +526,18 @@
   .visits[data-state="loading"] .visits-body { color: #94A3B8; }
   @media (prefers-reduced-motion: reduce) { .visits-dot { animation: none; } }
   @media print { .visits { display: none !important; } }
+
+  /* ---------- 500P 즉시제출 1장 팩 CTA ---------- */
+  .cta-quick { position: relative; margin-top: 16px; padding: 15px 16px 15px 19px; border: 1px solid #99F6E4; border-radius: 15px; background: radial-gradient(340px 150px at 100% 0%, rgba(16,185,129,.16), transparent 72%), linear-gradient(180deg, #F0FDFA 0%, #ECFDF5 100%); overflow: hidden; }
+  .cta-quick::before { content: ""; position: absolute; left: 0; top: 14px; bottom: 14px; width: 3px; border-radius: 0 3px 3px 0; background: linear-gradient(180deg, #10B981, #0F766E); }
+  .cta-quick-top { display: flex; flex-wrap: wrap; align-items: center; gap: 7px; margin-bottom: 6px; }
+  .cta-quick-badge { display: inline-block; padding: 3px 9px; border-radius: 999px; background: #0F766E; color: #FFFFFF; font-size: 10.5px; font-weight: 800; letter-spacing: -.01em; white-space: nowrap; }
+  .cta-quick-sub { font-size: 10.5px; font-weight: 700; color: #0F766E; white-space: nowrap; }
+  .cta-quick-title { margin-bottom: 5px; font-size: 13.5px; font-weight: 800; letter-spacing: -.02em; color: #134E4A; }
+  .cta-quick p { margin: 0 0 12px; font-size: 12.3px; line-height: 1.6; color: #115E59; }
+  .cta-quick .cta-btn { display: block; width: 100%; text-align: center; border-radius: 10px; background: linear-gradient(180deg, #0D9488, #0F766E); color: #FFFFFF; font-size: 13px; font-weight: 800; padding: 11px 16px; text-decoration: none; box-shadow: 0 8px 18px -10px rgba(15, 118, 110, .9); }
+  .cta-quick .cta-btn:hover, .cta-quick .cta-btn:focus-visible { background: linear-gradient(180deg, #0F766E, #115E59); }
+  .cta-quick .cta-quick-note { margin: 9px 0 0; font-size: 11.5px; line-height: 1.5; color: #5F7C78; }
 </style>
 <link rel="stylesheet" href="/assets/pro.css?v=20261214b">
 <!-- Google tag (gtag.js) -->
@@ -795,6 +807,17 @@
       <div class="res-toolbar">
         <button type="button" class="btn btn-primary" id="copySummary">결과 요약 복사</button>
         <button type="button" class="btn btn-ghost" id="printBtn">A4 인쇄 / PDF 저장</button>
+      </div>
+
+      <div class="cta-quick print-hide">
+        <div class="cta-quick-top">
+          <span class="cta-quick-badge">500P 즉시제출 1장 팩</span>
+          <span class="cta-quick-sub">A4 1쪽 빈칸 양식 · 500P</span>
+        </div>
+        <div class="cta-quick-title">계산한 합의금, 서명 전에 쓸 1장이 필요하신가요?</div>
+        <p>「교통사고 즉시합의서 1장」 — 항목별 구성·향후치료비 유보·민·형사 특약 체크까지 한 장에. 빈칸만 채워 바로 출력합니다.</p>
+        <a class="cta-btn" href="https://www.postype.com/@returnkeynote/post/23958376" target="_blank" rel="noopener">포스타입 리턴키 실무노트에서 받기 →</a>
+        <p class="cta-quick-note">결제 즉시 ZIP 다운로드 · A4 1쪽 PDF 2종 + 편집용 DOCX 2종</p>
       </div>
 
       <div class="cta-box print-hide" style="margin-top:16px;">
