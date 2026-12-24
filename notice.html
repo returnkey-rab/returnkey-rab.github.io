@@ -609,17 +609,6 @@
   @media (prefers-reduced-motion: reduce) { .visits-dot { animation: none; } }
   @media print { .visits { display: none !important; } }
 
-  /* ---------- 500P 즉시제출 1장 팩 CTA ---------- */
-  .cta-quick { position: relative; margin-top: 16px; padding: 15px 16px 15px 19px; border: 1px solid #99F6E4; border-radius: 15px; background: radial-gradient(340px 150px at 100% 0%, rgba(16,185,129,.16), transparent 72%), linear-gradient(180deg, #F0FDFA 0%, #ECFDF5 100%); overflow: hidden; }
-  .cta-quick::before { content: ""; position: absolute; left: 0; top: 14px; bottom: 14px; width: 3px; border-radius: 0 3px 3px 0; background: linear-gradient(180deg, #10B981, #0F766E); }
-  .cta-quick-top { display: flex; flex-wrap: wrap; align-items: center; gap: 7px; margin-bottom: 6px; }
-  .cta-quick-badge { display: inline-block; padding: 3px 9px; border-radius: 999px; background: #0F766E; color: #FFFFFF; font-size: 10.5px; font-weight: 800; letter-spacing: -.01em; white-space: nowrap; }
-  .cta-quick-sub { font-size: 10.5px; font-weight: 700; color: #0F766E; white-space: nowrap; }
-  .cta-quick-title { margin-bottom: 5px; font-size: 13.5px; font-weight: 800; letter-spacing: -.02em; color: #134E4A; }
-  .cta-quick p { margin: 0 0 12px; font-size: 12.3px; line-height: 1.6; color: #115E59; }
-  .cta-quick .cta-btn { display: block; width: 100%; text-align: center; border-radius: 10px; background: linear-gradient(180deg, #0D9488, #0F766E); color: #FFFFFF; font-size: 13px; font-weight: 800; padding: 11px 16px; text-decoration: none; box-shadow: 0 8px 18px -10px rgba(15, 118, 110, .9); }
-  .cta-quick .cta-btn:hover, .cta-quick .cta-btn:focus-visible { background: linear-gradient(180deg, #0F766E, #115E59); }
-  .cta-quick .cta-quick-note { margin: 9px 0 0; font-size: 11.5px; line-height: 1.5; color: #5F7C78; }
 </style>
 <link rel="stylesheet" href="/assets/pro.css?v=20261214b">
 <!-- Google tag (gtag.js) -->
@@ -629,30 +618,6 @@
   function gtag(){dataLayer.push(arguments);}
   gtag('js', new Date());
   gtag('config', 'G-3QJQNTXQTH');
-</script>
-<script>
-  /* 외부 링크 클릭 전환 추적: 포스타입·크몽·쿠팡 */
-  (function () {
-    var targets = [
-      ['postype.com', 'outbound_postype'],
-      ['kmong.com', 'outbound_kmong'],
-      ['link.coupang.com', 'outbound_coupang'],
-      ['coupang.com', 'outbound_coupang']
-    ];
-    window.addEventListener('click', function (e) {
-      var a = e.target && e.target.closest ? e.target.closest('a[href]') : null;
-      if (!a) return;
-      var host;
-      try { host = new URL(a.href, location.href).hostname.toLowerCase(); } catch (err) { return; }
-      for (var i = 0; i < targets.length; i++) {
-        var d = targets[i][0];
-        if (host === d || host.slice(-(d.length + 1)) === '.' + d) {
-          gtag('event', targets[i][1], { link_url: a.href, page_path: location.pathname });
-          return;
-        }
-      }
-    }, true);
-  })();
 </script>
 </head>
 <body class="page-notice">
@@ -876,24 +841,6 @@
         </p>
       </section>
 
-      <div class="cta-quick print-hide">
-        <div class="cta-quick-top">
-          <span class="cta-quick-badge">500P 즉시제출 1장 팩</span>
-          <span class="cta-quick-sub">A4 1쪽 빈칸 양식 · 500P</span>
-        </div>
-        <div class="cta-quick-title">작성한 초안, 우체국 규격 1장으로 바로 출력·발송하시겠어요?</div>
-        <p>「내용증명 즉시발송 1장」 — 같은 내용 3통 출력과 배달증명 팁까지 한 장에. 빈칸만 채워 바로 출력합니다.</p>
-        <a class="cta-btn" href="https://www.postype.com/@returnkeynote/post/23958376" target="_blank" rel="noopener">포스타입 리턴키 실무노트에서 받기 →</a>
-        <p class="cta-quick-note">결제 즉시 ZIP 다운로드 · A4 1쪽 PDF 2종 + 편집용 DOCX 2종</p>
-      </div>
-
-      <div class="cta-box print-hide" style="margin-top:16px;">
-        <div class="cta-title">📄 우체국 규격 내용증명 서식 (1,500원)</div>
-        <p>여기서 만든 초안을 실제로 보낼 때 쓰는 서식입니다. 인터넷우체국 규격(여백·쪽번호)에 맞춘 빈 서식 2종(DOCX·HWPX)과 상황별 핵심 문구 5선, 발송 체크리스트를 담았습니다.</p>
-        <a class="cta-btn" href="https://www.postype.com/@returnkeynote/post/23868593" target="_blank" rel="noopener">내용증명 서식·문구 받기 (1,500원) →</a>
-        <p style="margin:9px 0 0;font-size:11.5px;color:var(--text-muted);line-height:1.5;">포스타입에서 결제 즉시 ZIP 다운로드 · 1,500원 · 카드·휴대폰 결제 · 접수 반려 사유와 반송 대응까지</p>
-      </div>
-
       <section class="card print-hide">
         <div class="card-title">
           <span>우체국 발송 실무 체크리스트</span>
@@ -960,17 +907,6 @@
       </section>
 
       <section class="card print-hide">
-        <div class="kit-banner" style="margin-top:0;">
-          <div class="kit-top">
-            <span class="kit-tag">포스타입 리턴키 실무노트</span>
-            <b>실무 서식·분쟁 대응 키트</b>
-          </div>
-          <p>내용증명 실전문구·절차 키트는 크몽 심사 중입니다. 지금은 리턴키 실무노트에서 「보험금 청구·분쟁 대응 실무 키트」(60쪽 PDF + 서식 6종 + 엑셀 3시트 · 12,000P)를 볼 수 있습니다. 내용증명 서식은 이 작성기의 결과를 그대로 쓰셔도 됩니다.</p>
-          <div class="kit-actions">
-            <a class="cta-btn" href="https://www.postype.com/@returnkeynote" target="_blank" rel="noopener">리턴키 실무노트에서 키트 보기 →</a>
-            <a class="kit-note" href="https://returnkey.tistory.com/category/%EB%B6%80%EB%8F%99%EC%82%B0" target="_blank" rel="noopener" style="text-decoration:none;">보증금 반환 글 모아 보기 →</a>
-          </div>
-        </div>
 
         <p class="disclaimer" style="margin-top:14px;">
           <strong>법적 고지</strong> — 본 도구는 공개된 법령과 우체국 안내를 정리해 <strong>서면 초안을 조립하는 참고용 도구</strong>입니다. 개별 사건에 대한 법률 자문이 아니며, 문구의 적정성·청구의 성립·분쟁 결과를 보장하지 않습니다. 금액이 크거나 복잡한 사건은 변호사 등 전문가의 검토를 받으세요.

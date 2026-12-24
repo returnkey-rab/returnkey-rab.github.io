@@ -532,17 +532,6 @@
   @media (prefers-reduced-motion: reduce) { .visits-dot { animation: none; } }
   @media print { .visits { display: none !important; } }
 
-  /* ---------- 500P 즉시제출 1장 팩 CTA ---------- */
-  .cta-quick { position: relative; margin-top: 16px; padding: 15px 16px 15px 19px; border: 1px solid #99F6E4; border-radius: 15px; background: radial-gradient(340px 150px at 100% 0%, rgba(16,185,129,.16), transparent 72%), linear-gradient(180deg, #F0FDFA 0%, #ECFDF5 100%); overflow: hidden; }
-  .cta-quick::before { content: ""; position: absolute; left: 0; top: 14px; bottom: 14px; width: 3px; border-radius: 0 3px 3px 0; background: linear-gradient(180deg, #10B981, #0F766E); }
-  .cta-quick-top { display: flex; flex-wrap: wrap; align-items: center; gap: 7px; margin-bottom: 6px; }
-  .cta-quick-badge { display: inline-block; padding: 3px 9px; border-radius: 999px; background: #0F766E; color: #FFFFFF; font-size: 10.5px; font-weight: 800; letter-spacing: -.01em; white-space: nowrap; }
-  .cta-quick-sub { font-size: 10.5px; font-weight: 700; color: #0F766E; white-space: nowrap; }
-  .cta-quick-title { margin-bottom: 5px; font-size: 13.5px; font-weight: 800; letter-spacing: -.02em; color: #134E4A; }
-  .cta-quick p { margin: 0 0 12px; font-size: 12.3px; line-height: 1.6; color: #115E59; }
-  .cta-quick .cta-btn { display: block; width: 100%; text-align: center; border-radius: 10px; background: linear-gradient(180deg, #0D9488, #0F766E); color: #FFFFFF; font-size: 13px; font-weight: 800; padding: 11px 16px; text-decoration: none; box-shadow: 0 8px 18px -10px rgba(15, 118, 110, .9); }
-  .cta-quick .cta-btn:hover, .cta-quick .cta-btn:focus-visible { background: linear-gradient(180deg, #0F766E, #115E59); }
-  .cta-quick .cta-quick-note { margin: 9px 0 0; font-size: 11.5px; line-height: 1.5; color: #5F7C78; }
 </style>
 <link rel="stylesheet" href="/assets/pro.css?v=20261214b">
 <!-- Google tag (gtag.js) -->
@@ -552,30 +541,6 @@
   function gtag(){dataLayer.push(arguments);}
   gtag('js', new Date());
   gtag('config', 'G-3QJQNTXQTH');
-</script>
-<script>
-  /* 외부 링크 클릭 전환 추적: 포스타입·크몽·쿠팡 */
-  (function () {
-    var targets = [
-      ['postype.com', 'outbound_postype'],
-      ['kmong.com', 'outbound_kmong'],
-      ['link.coupang.com', 'outbound_coupang'],
-      ['coupang.com', 'outbound_coupang']
-    ];
-    window.addEventListener('click', function (e) {
-      var a = e.target && e.target.closest ? e.target.closest('a[href]') : null;
-      if (!a) return;
-      var host;
-      try { host = new URL(a.href, location.href).hostname.toLowerCase(); } catch (err) { return; }
-      for (var i = 0; i < targets.length; i++) {
-        var d = targets[i][0];
-        if (host === d || host.slice(-(d.length + 1)) === '.' + d) {
-          gtag('event', targets[i][1], { link_url: a.href, page_path: location.pathname });
-          return;
-        }
-      }
-    }, true);
-  })();
 </script>
 </head>
 <body class="page-home">
@@ -815,23 +780,6 @@
         <button type="button" class="btn btn-ghost" id="printBtn">A4 인쇄 / PDF 저장</button>
       </div>
 
-      <div class="cta-quick print-hide">
-        <div class="cta-quick-top">
-          <span class="cta-quick-badge">500P 즉시제출 1장 팩</span>
-          <span class="cta-quick-sub">A4 1쪽 빈칸 양식 · 500P</span>
-        </div>
-        <div class="cta-quick-title">계산한 합의금, 서명 전에 쓸 1장이 필요하신가요?</div>
-        <p>「교통사고 즉시합의서 1장」 — 항목별 구성·향후치료비 유보·민·형사 특약 체크까지 한 장에. 빈칸만 채워 바로 출력합니다.</p>
-        <a class="cta-btn" href="https://www.postype.com/@returnkeynote/post/23958376" target="_blank" rel="noopener">포스타입 리턴키 실무노트에서 받기 →</a>
-        <p class="cta-quick-note">결제 즉시 ZIP 다운로드 · A4 1쪽 PDF 2종 + 편집용 DOCX 2종</p>
-      </div>
-
-      <div class="cta-box print-hide" style="margin-top:16px;">
-        <div class="cta-title">📄 바로 작성하는 합의서 표준 양식 (1,500원)</div>
-        <p>계산 결과를 들고 보험사와 만날 때 쓰는 서식입니다. 자동차사고 합의서 표준 양식 2종(DOCX·HWPX)과 보험사 합의 전 7대 체크리스트, 작성 안내를 담았습니다.</p>
-        <a class="cta-btn" href="https://www.postype.com/@returnkeynote/post/23868565" target="_blank" rel="noopener">합의서·체크리스트 받기 (1,500원) →</a>
-        <p style="margin:9px 0 0;font-size:11.5px;color:var(--text-muted);line-height:1.5;">포스타입에서 결제 즉시 ZIP 다운로드 · 1,500원 · 카드·휴대폰 결제 · 치료비·합의금 구분과 부제소 문구까지</p>
-      </div>
     </section>
   </div>
 
@@ -842,18 +790,6 @@
         <span class="cal-band-d">3·6·9·12월 올영세일, 7·11월 와우 멤버스데이, 5·11월 빅스마일데이까지. 12개월 달력과 회차별 준비 순서, 플랫폼 필터.</span>
         <span class="cal-band-go">캘린더 열기 →</span>
       </a>
-
-      <div class="kit-banner">
-        <div class="kit-top">
-          <span class="kit-tag">포스타입 리턴키 실무노트 · 12,000P</span>
-          <b>보험금 청구·분쟁 대응 실무 키트 (60쪽)</b>
-        </div>
-        <p>합의 뒤에 남는 일은 청구입니다. 부지급·삭감 사유를 조문으로 받아내는 7단계와 서식 6종(이의제기서·손해사정서 교부요청서·분쟁조정 신청서 등), 자기부담금 계산기와 청구시효 D-day 트래커를 담았습니다.</p>
-        <div class="kit-actions">
-          <a class="cta-btn" href="https://www.postype.com/@returnkeynote/post/23867206" target="_blank" rel="noopener">보험금 청구·분쟁 대응 키트 보기 →</a>
-          <a class="kit-note" href="https://returnkey.tistory.com/category/%EB%B3%B4%ED%97%98%C2%B7%EC%86%90%ED%95%B4%EC%82%AC%EC%A0%95" target="_blank" rel="noopener" style="text-decoration:none;">교통사고·보험 실무 가이드 →</a>
-        </div>
-      </div>
 
       <p class="disclaimer">
         ※ 본 계산기는 자동차보험 표준약관 별표 1 지급기준을 바탕으로 한 참고용 모의 계산 도구입니다. 손해사정사·변호사의 개별 사건 검토나 법률 자문이 아니며, 실제 지급액은 기왕증·직업별 소득 증빙·간병비·후유장애 여부에 따라 달라집니다. 합의·소송 여부는 반드시 전문가와 상의하세요.
